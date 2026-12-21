@@ -32,6 +32,11 @@ def test_trace_two_recordings_after_a_correction(datasets, recordings):
     }
 
 
+def test_datasets_can_be_validated_as_a_list(datasets):
+    values = TypeAdapter(list[Dataset]).validate_python(list(datasets))
+    assert [str(value.id) for value in values] == [data["id"] for data in datasets]
+
+
 IDS = {
     "id": "3a84e217-6e82-4c90-a154-99e328dc461b",
     "source_dataset_id": "8f129c74-2b48-4319-987f-ded7c7b25a42",

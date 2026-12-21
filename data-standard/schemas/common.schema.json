@@ -6,7 +6,7 @@
       "type": "string"
     },
     "Text": {
-      "pattern": "^(?=[\\s\\S]*\\S)[^\\u0000]+(?![\\s\\S])",
+      "pattern": "^\\s*[^\\s\\u0000][^\\u0000]*$",
       "type": "string"
     }
   }
