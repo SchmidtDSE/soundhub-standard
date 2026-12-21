@@ -1,0 +1,12 @@
+[project]
+name = "soundhub-data-standard"
+version = "0.1.0.dev0"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.12,<3"]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest", "jsonschema>=4.18"]

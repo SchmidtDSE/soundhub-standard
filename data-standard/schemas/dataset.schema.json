@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The stable, globally unique UUID of the dataset."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "A label for the dataset."
+    },
+    "description": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "Text that describes the collection."
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "Dataset",
+  "type": "object"
+}

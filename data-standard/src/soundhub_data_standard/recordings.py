@@ -1,0 +1,43 @@
+from typing import Annotated
+
+from pydantic import Field, StrictStr
+from pydantic.dataclasses import dataclass
+
+from ._pydantic import DATACLASS_CONFIG, OptionalValue, optional_field
+from .coordinates import Coordinates
+from .primitives import END_OF_STRING, DecimalValue, Identifier, Text, create_decimal_validator
+from .timestamps import Timestamp
+
+FILENAME_PATTERN = r"^(?!\.{1,2}" + END_OF_STRING + r")(?=[\s\S]*\S)[^/\\]+" + END_OF_STRING
+DURATION_PATTERN = r"^(?:[1-9][0-9]*(?:\.[0-9]{1,6})?|0\.(?!0+" + END_OF_STRING + r")[0-9]{1,6})" + END_OF_STRING
+
+Filename = Annotated[StrictStr, Field(pattern=FILENAME_PATTERN)]
+Duration = Annotated[DecimalValue, create_decimal_validator(DURATION_PATTERN)]
+
+
+@dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
+class Dataset:
+    id: Identifier = Field(description="The stable, globally unique UUID of the dataset.")
+    name: OptionalValue[Text] = optional_field("A label for the dataset.")
+    description: OptionalValue[Text] = optional_field("Text that describes the collection.")
+
+
+@dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
+class Recording:
+    id: Identifier = Field(description="The stable UUID that identifies the recording on its own.")
+    source_dataset_id: Identifier = Field(description="The UUID of the dataset that supplied the recording.")
+    contributor_reference: OptionalValue[Text] = optional_field(
+        "The contributor's own reference for this recording."
+    )
+    contributed_filename: OptionalValue[Filename] = optional_field(
+        "The filename supplied when the contributor first added the recording to its source dataset."
+    )
+    start_time: OptionalValue[Timestamp] = optional_field(
+        "The best available estimate of when capture began."
+    )
+    duration_seconds: OptionalValue[Duration] = optional_field(
+        "The best available estimate of the captured interval in seconds."
+    )
+    coordinates: OptionalValue[Coordinates] = optional_field(
+        "Capture coordinates in WGS 84 decimal degrees."
+    )
