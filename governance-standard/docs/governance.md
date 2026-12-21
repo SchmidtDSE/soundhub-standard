@@ -184,7 +184,7 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 
 ##### Representation
 
-**REP-01 — ODRL subset.** Governance agreements use a strict subset of the [W3C Open Digital Rights Language (ODRL) 2.2](https://www.w3.org/TR/odrl-model/). An ODRL profile defines the terms that ODRL lacks.
+**REP-01 — ODRL subset.** Governance agreements use a strict subset of the [W3C Open Digital Rights Language (ODRL) 2.2](https://www.w3.org/TR/odrl-model/). An ODRL profile defines the terms that ODRL lacks. There is one exception to ODRL. ODRL requires each agreement to contain at least one rule. Here, a version with an empty list of permissions gives no permission. This lets a party withdraw the last permission.
 
 **REP-02 — Unsupported terms.** An application must reject an agreement that contains a term outside the subset. It must not ignore the term.
 
@@ -198,10 +198,12 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 
 | Name | Source | Meaning |
 | --- | --- | --- |
-| `uid` | ODRL | The identifier of this version. |
+| `@context` | JSON-LD | The two addresses that define the names in the document, for ODRL and the profile. |
+| `@type` | ODRL | Always `Agreement`. |
+| `uid` | ODRL | The identifier of this version. No other version has the same identifier. |
 | `isVersionOf` | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#isVersionOf) | The identifier of the agreement. It is the same in every version. |
 | `profile` | ODRL | The version of the SoundHub profile that defines the subset. |
-| `effective` | Profile | When this version takes effect. |
+| `effective` | Profile | When this version takes effect, with the date, time and UTC offset. |
 | `fieldDefinitions` | Profile | The version of the standard or vocabulary that defines the field names. |
 | `completeness` | Profile | The issuing authority's statement about [completeness](#completeness). The subset accepts only `complete`. |
 | `permission` | ODRL | The permissions that this version gives. |
@@ -209,6 +211,8 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 | `assignee` | ODRL | The party that receives the permission. |
 | `target` | ODRL | The resource that the permission covers. |
 | `action` | ODRL | The permitted activity. Its `refinement` lists the fields the activity covers, using the profile term `metadataField`. |
+
+Every name is required. The subset does not yet include an expiry date.
 
 **REP-07 — View.** To view metadata means that members of the receiving party read the listed metadata inside an application that applies the terms. This includes sorted, filtered or summarised metadata. It does not include downloading, sharing outside the party or training a model.
 
@@ -220,7 +224,7 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 
 ##### Reference implementation
 
-The planned Python package is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. The profile, its fields, libraries and implementation details remain open.
+The [Python package](../README.md) is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. It supports the terms in [REP-06](#representation). The permanent web address of the profile remains open.
 
 **EVAL-08 — Published specification.**
 

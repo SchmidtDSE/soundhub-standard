@@ -1,0 +1,80 @@
+import json
+import re
+from datetime import datetime
+from typing import Annotated, Literal
+
+from pydantic import AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field
+
+VIEW = "https://example.org/governance/view"
+
+Context = tuple[
+    Literal["http://www.w3.org/ns/odrl.jsonld"],
+    Literal["https://example.org/governance/context.jsonld"],
+]
+DATE_TIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})")
+
+
+def parse_date_time(value):
+    # Pydantic reads a string of digits, such as "20260601", as seconds since 1970.
+    if not isinstance(value, str) or not DATE_TIME.fullmatch(value):
+        raise ValueError("Give the date, time and UTC offset, such as 2026-06-01T00:00:00Z")
+    return datetime.fromisoformat(value)
+
+
+EffectiveTime = Annotated[AwareDatetime, BeforeValidator(parse_date_time)]
+Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9+.-]*:\S+$")]
+
+
+class Term(BaseModel):
+    """Reject any name outside the supported ODRL subset."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+
+
+class Activity(Term):
+    id: Literal["https://example.org/governance/view"] = Field(alias="@id")
+
+
+class CoveredFields(Term):
+    left_operand: Literal["https://example.org/governance/metadataField"] = Field(alias="leftOperand")
+    operator: Literal["isAnyOf"]
+    right_operand: tuple[Annotated[str, Field(min_length=1)], ...] = Field(alias="rightOperand", min_length=1)
+
+
+class Action(Term):
+    activity: Activity = Field(alias="rdf:value")
+    refinement: tuple[CoveredFields]
+
+
+class Permission(Term):
+    assigner: Identifier
+    assignee: Identifier
+    target: Identifier
+    action: tuple[Action]
+
+
+class Agreement(Term):
+    """One version of a governance agreement."""
+
+    context: Context = Field(alias="@context")
+    type: Literal["Agreement"] = Field(alias="@type")
+    uid: Identifier
+    is_version_of: Identifier = Field(alias="isVersionOf")
+    profile: Literal["https://example.org/governance/0.1.0.dev1"]
+    effective: EffectiveTime
+    field_definitions: Identifier = Field(alias="fieldDefinitions")
+    completeness: Literal["complete"]
+    permission: tuple[Permission, ...]
+
+
+def _reject_repeated_names(pairs):
+    names = [name for name, _ in pairs]
+    if len(names) != len(set(names)):
+        raise ValueError("A JSON object repeats a name")
+    return dict(pairs)
+
+
+def read_agreement(document: str) -> Agreement:
+    """Read one version of an agreement and reject anything outside the supported subset."""
+    json.loads(document, object_pairs_hook=_reject_repeated_names)
+    return Agreement.model_validate_json(document)
