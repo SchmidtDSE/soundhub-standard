@@ -222,6 +222,7 @@ See [Coordinates](#coordinates) and the [open questions about field context](../
 **TEXT-01 — Recording and dataset text.** These rules apply to dataset names and descriptions, contributor references and contributed filenames.
 
 - Use Unicode text with at least one character other than whitespace. Omit unknown values.
+- Reject text that contains the NUL character (U+0000). Some databases cannot store it.
 - Preserve the supplied text, including case and leading zeros.
 - These values can repeat. The standard sets no maximum length.
 

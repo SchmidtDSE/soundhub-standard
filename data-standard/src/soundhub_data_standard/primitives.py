@@ -7,6 +7,7 @@ from pydantic import UUID4, BeforeValidator, Field, PlainSerializer, StrictStr, 
 # The end assertion also rejects a final newline, which some engines allow after $.
 END_OF_STRING = r"(?![\s\S])"
 UUID_PATTERN = r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}" + END_OF_STRING
+TEXT_PATTERN = r"^(?=[\s\S]*\S)[^\u0000]+" + END_OF_STRING
 
 
 def validate_identifier(value):
@@ -21,7 +22,7 @@ type Identifier = Annotated[
     UUID4, BeforeValidator(validate_identifier),
     WithJsonSchema({"type": "string", "pattern": UUID_PATTERN}),
 ]
-type Text = Annotated[StrictStr, Field(pattern=r"\S")]
+type Text = Annotated[StrictStr, Field(pattern=TEXT_PATTERN)]
 
 
 DecimalValue = Annotated[

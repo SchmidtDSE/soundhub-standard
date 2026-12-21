@@ -55,7 +55,8 @@ def test_independent_reader(validators):
 
 
 @pytest.mark.parametrize("changes", [
-    {"name": None}, {"name": " \n"}, {"id": DATASET["id"].upper()},
+    {"name": None}, {"name": " \n"}, {"name": "June\u0000 2025"},
+    {"id": DATASET["id"].upper()},
     {"id": DATASET["id"].replace("4319", "1319")}, {"recordings": []},
 ])
 def test_dataset_schema_rejects_invalid_data(validators, changes):
@@ -65,6 +66,7 @@ def test_dataset_schema_rejects_invalid_data(validators, changes):
 @pytest.mark.parametrize("changes", [
     {"contributed_filename": "dir/x.wav"}, {"contributed_filename": "dir\\x.wav"},
     {"contributed_filename": ".."}, {"contributed_filename": "  "},
+    {"contributed_filename": "001\u0000.wav"},
     {"duration_seconds": 1.5}, {"duration_seconds": "0.000000"},
     {"duration_seconds": "1.1234567"}, {"duration_seconds": "1e2"},
     {"duration_seconds": "01"}, {"duration_seconds": "1\n"},

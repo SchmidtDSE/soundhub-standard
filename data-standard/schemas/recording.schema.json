@@ -62,7 +62,7 @@
     },
     "contributed_filename": {
       "description": "The filename supplied when the contributor first added the recording to its source dataset.",
-      "pattern": "^(?!\\.{1,2}(?![\\s\\S]))(?=[\\s\\S]*\\S)[^/\\\\]+(?![\\s\\S])",
+      "pattern": "^(?!\\.{1,2}(?![\\s\\S]))(?=[\\s\\S]*\\S)[^/\\\\\\u0000]+(?![\\s\\S])",
       "title": "Contributed Filename",
       "type": "string"
     },

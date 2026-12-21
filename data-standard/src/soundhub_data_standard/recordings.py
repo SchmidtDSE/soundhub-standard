@@ -8,7 +8,7 @@ from .coordinates import Coordinates
 from .primitives import END_OF_STRING, DecimalValue, Identifier, Text, create_decimal_validator
 from .timestamps import Timestamp
 
-FILENAME_PATTERN = r"^(?!\.{1,2}" + END_OF_STRING + r")(?=[\s\S]*\S)[^/\\]+" + END_OF_STRING
+FILENAME_PATTERN = r"^(?!\.{1,2}" + END_OF_STRING + r")(?=[\s\S]*\S)[^/\\\u0000]+" + END_OF_STRING
 DURATION_PATTERN = r"^(?:[1-9][0-9]*(?:\.[0-9]{1,6})?|0\.(?!0+" + END_OF_STRING + r")[0-9]{1,6})" + END_OF_STRING
 
 Filename = Annotated[StrictStr, Field(pattern=FILENAME_PATTERN)]
