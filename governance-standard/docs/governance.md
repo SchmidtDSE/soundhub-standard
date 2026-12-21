@@ -203,6 +203,7 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 | `profile` | ODRL | The version of the SoundHub profile that defines the subset. |
 | `effective` | Profile | When this version takes effect. |
 | `fieldDefinitions` | Profile | The version of the standard or vocabulary that defines the field names. |
+| `completeness` | Profile | The issuing authority's statement about [completeness](#completeness). The subset accepts only `complete`. |
 | `permission` | ODRL | The permissions that this version gives. |
 | `assigner` | ODRL | The party that gives the permission. |
 | `assignee` | ODRL | The party that receives the permission. |

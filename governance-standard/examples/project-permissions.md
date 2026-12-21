@@ -16,7 +16,7 @@ A project that may not view coordinates may not filter by them or see a summary 
 
 ## Terms
 
-Each permission names Dataset A and lists the metadata it covers. The agreement identifies the version of the [data standard](../../data-standard/README.md) that defines the field names. In that version, the names are `start_time`, `duration_seconds` and `coordinates`. Anything not listed is not permitted. Each version states all the terms, and no version has an expiry date. The agreement is a complete description of the terms.
+Each permission names Dataset A and lists the metadata it covers. The agreement identifies the version of the [data standard](../../data-standard/README.md) that defines the field names. In that version, the names are `start_time`, `duration_seconds` and `coordinates`. Anything not listed is not permitted. Each version states all the terms, and no version has an expiry date. The steward states that each version is a complete description of the terms.
 
 | Version | Takes effect in 2026 | Forest Survey may view | Regional Mapping may view |
 | --- | --- | --- | --- |
