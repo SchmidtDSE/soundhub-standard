@@ -4,7 +4,7 @@
 
 The governance standard defines how parties describe and exchange the terms that govern resources and their use. Partners can use it independently of the data standard. Partner agreement remains open.
 
-Only the [Decision notes](#decision-notes) section records draft decisions. The overview, examples, review guidance and open questions set no requirements.
+Only the [Decision notes](#decision-notes) section records draft decisions. The overview, review guidance, [examples](../examples/project-permissions.md) and open questions set no requirements.
 
 **For reviewers** — Check which activities the terms permit and what changes when a party withdraws permission. Cite the rule identifier or definition when you report a disagreement.
 
@@ -132,12 +132,20 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 
 **AGR-06 — Effective dates.** An agreement version can specify when its terms take effect and when they expire. An expiry date is optional. If a date is unknown, leave it unknown.
 
+**AGR-07 — Version in effect.**
+
+- Each version states all the terms of the agreement. It replaces the whole of the previous version.
+- At any time, the version that took effect most recently applies.
+- When that version expires, its permissions end. An earlier version does not apply again.
+- If it is unknown when a version took effect, an application cannot tell which version applies. It cannot establish permission from the agreement.
+
 ### Rules across concepts
 
 #### Withdrawal and restoration
 
 **WITH-01 — Withdrawal.**
 
+- A withdrawal creates a new version of the agreement. That version no longer gives the withdrawn permission.
 - Withdrawal ends the specified permission when the withdrawal takes effect.
 - It does not change whether earlier activities were authorised.
 - The applicable governance terms determine what happens to existing copies, derived resources and outstanding obligations.
@@ -174,6 +182,35 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 
 **EVAL-05 — Compliance.** Governance terms remain in effect even when an application cannot evaluate them, verify compliance or enforce them. Parties remain responsible for complying with the terms that apply to them.
 
+##### Representation
+
+**REP-01 — ODRL subset.** Governance agreements use a strict subset of the [W3C Open Digital Rights Language (ODRL) 2.2](https://www.w3.org/TR/odrl-model/). An ODRL profile defines the terms that ODRL lacks.
+
+**REP-02 — Unsupported terms.** An application must reject an agreement that contains a term outside the subset. It must not ignore the term.
+
+**REP-03 — Metadata fields.** A permission that covers selected metadata identifies the resource and lists the fields the activity covers. The field names come from a published standard or vocabulary. It need not be the SoundHub data standard.
+
+**REP-04 — Version of field definitions.** An agreement identifies the version of the standard or vocabulary that defines its field names. Later versions do not change what the agreement covers.
+
+**REP-05 — Data in a later version.** Permission carries over to a field in a later version only when that version states that the field has the same meaning. A matching name does not establish the same meaning. Otherwise, the agreement gives no permission for the field.
+
+**REP-06 — Agreement document.** One JSON document describes one version of an agreement.
+
+| Name | Source | Meaning |
+| --- | --- | --- |
+| `uid` | ODRL | The identifier of this version. |
+| `isVersionOf` | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#isVersionOf) | The identifier of the agreement. It is the same in every version. |
+| `profile` | ODRL | The version of the SoundHub profile that defines the subset. |
+| `effective` | Profile | When this version takes effect. |
+| `fieldDefinitions` | Profile | The version of the standard or vocabulary that defines the field names. |
+| `permission` | ODRL | The permissions that this version gives. |
+| `assigner` | ODRL | The party that gives the permission. |
+| `assignee` | ODRL | The party that receives the permission. |
+| `target` | ODRL | The resource that the permission covers. |
+| `action` | ODRL | The permitted activity. Its `refinement` lists the fields the activity covers, using the profile term `metadataField`. |
+
+**REP-07 — View.** To view metadata means that members of the receiving party read the listed metadata inside an application that applies the terms. This includes sorted, filtered or summarised metadata. It does not include downloading, sharing outside the party or training a model.
+
 ##### Completeness
 
 **EVAL-06 — Issuing authority.** The issuing authority determines whether the description includes all applicable permissions, restrictions and obligations that fall within the scope of the standard.
@@ -182,7 +219,7 @@ A **condition** specifies when a permission, prohibition or obligation applies.
 
 ##### Reference implementation
 
-The planned Python package is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. Governance fields, file formats, libraries and implementation details remain open.
+The planned Python package is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. The profile, its fields, libraries and implementation details remain open.
 
 **EVAL-08 — Published specification.**
 
@@ -225,5 +262,6 @@ The planned Python package is `soundhub-governance-standard`. Its import name is
 
 ## Related material
 
+- [Example: metadata permissions for two projects](../examples/project-permissions.md)
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)
 - [Scientific retraction](../../data-standard/docs/annotations.md#retraction) · [SoundHub standards](../../README.md)
