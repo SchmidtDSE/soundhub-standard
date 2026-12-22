@@ -165,13 +165,20 @@ See [Verification](#verification).
 
 #### Metadata fields
 
-**FIELD-01 — Names for permission.** An agreement uses these names to [permit viewing](../../governance-standard/docs/governance.md#document-format). All are restricted.
+**FIELD-01 — Names for permission.** An agreement uses these names to [permit viewing](../../governance-standard/docs/governance.md#document-format). All are restricted. Each name covers only the properties listed. A property that is not listed needs its own name.
 
-| Name | What it covers |
-| --- | --- |
-| `identification` | That an annotation, assessment, review or retraction exists, and everything in it that the other rows do not cover. Also the run that produced an annotation, and that the run lists the recording. |
-| `score` | The score of a detection. |
-| `reviewer` | Who reviewed or retracted, the group they acted for, the audio they examined and the reason for a retraction. |
+| Name | Record | Properties |
+| --- | --- | --- |
+| `identification` | Annotation | `id`, `recording_id`, `segment`, `concept`, `run_id`, `review_id`, `supersedes` |
+| | Assessment | `id`, `assessed_annotation_id`, `judgement`, `review_id`, `supersedes` |
+| | Review | `id`, `protocol`, `reviewed_at` |
+| | Retraction | `id`, `retracted_id`, `retracted_at` |
+| | [Model run](models.md#model-run) | `id`, `model_name`, `model_version`, `settings`, `taxonomy_id`, `taxonomy_version`, `rule`, `started_at`, and the entries in `inputs` for recordings that the permission covers |
+| `score` | Annotation | `score` |
+| `reviewer` | Review | `reviewer_id`, `acting_for`, `audio_examined` |
+| | Retraction | `retracted_by`, `reason` |
+
+Without permission for `identification`, a party may not learn that any of these records exists. [Compatible versions](../README.md#compatible-versions) do not add properties to these names.
 
 **FIELD-02 — Hidden values.** An application that omits a restricted value says so beside the record. Otherwise the reader would take it as unknown.
 

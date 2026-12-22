@@ -154,7 +154,7 @@ A **condition** specifies when a permission applies. The draft can express only 
 
 **PERM-07 — Compliance.** Governance terms remain in effect even when an application cannot evaluate them, verify compliance or enforce them. Parties remain responsible for complying with the terms that apply to them.
 
-**PERM-08 — Unrestricted fields.** Every metadata field is restricted unless the standard that defines it marks it as unrestricted. Any permission for an entity also lets the party see the entity's unrestricted fields. A party with no permission may not see them. A party may keep an identifier that it received while it had permission, so that its own records still make sense. An agreement does not need to list them. The version of the standard that the agreement names decides which fields are unrestricted.
+**PERM-08 — Unrestricted fields.** Every metadata field is restricted unless the standard that defines it marks it as unrestricted. Any permission for an entity also lets the party see the entity's unrestricted fields. A party with no permission may not see them. A party may keep an identifier that it received while it had permission, so that its own records still make sense. An agreement does not need to list them. The definitions that the agreement names decide which fields are unrestricted.
 
 ### Withdrawal
 
@@ -206,7 +206,12 @@ Provenance describes what happened, using these relations from [PROV](https://ww
 
 **DOC-03 — Unsupported terms.** An application must reject an agreement that contains a term outside the profile. It must not ignore the term.
 
-**DOC-04 — Metadata fields.** A permission to view lists the metadata fields it covers. The agreement identifies the published standard or vocabulary, and its version, that defines the field names. It need not be the SoundHub data standard. Permission carries over to a field in a later version only when that version states that the field has the same meaning. A matching name does not establish the same meaning.
+**DOC-04 — Metadata fields.** A permission to view lists the metadata fields it covers. The agreement identifies the published standard or vocabulary that defines the field names. It need not be the SoundHub data standard.
+
+- The identifier can cover several compatible versions, such as every version 1 of a standard. Permission to view then continues across those versions.
+- Versions are compatible only if an existing agreement would not reveal a new kind of information under the later one. Each field name keeps its meaning and covers nothing more. No restricted field becomes unrestricted. A new field is restricted.
+- The standard that defines the names decides which versions are compatible. It gives each group of compatible versions its own identifier.
+- If the identifiers differ, the agreement gives no permission to view, even when the names match. A steward can issue a new version of the agreement that names the later definitions.
 
 **DOC-05 — Agreement document.** One JSON document describes one version of an agreement.
 
@@ -219,7 +224,7 @@ Provenance describes what happened, using these relations from [PROV](https://ww
 | `profile` | ODRL | The version of the SoundHub profile that the agreement uses. |
 | `issued` | Profile | When the party issued this version, with the date, the time to the second, with up to six decimal places, and the UTC offset, such as `2026-02-20T00:00:00Z`. |
 | `effective` | Profile | When this version takes effect, in the same form as `issued`. Leave it out if it is unknown. |
-| `fieldDefinitions` | Profile | The version of the standard or vocabulary that defines the field names. |
+| `fieldDefinitions` | Profile | The identifier of the definitions of the field names. It names one version, or a group of compatible versions. See DOC-04. |
 | `permission` | ODRL | The permissions that this version gives. |
 | `assigner` | ODRL | The party that gives the permission. |
 | `assignee` | ODRL | The party that receives the permission. |
@@ -235,6 +240,7 @@ The [Python package](../README.md) is `soundhub-governance-standard`. Its import
 The application must do the rest:
 
 - Work out which agreement covers an entity ([ENT-01 to ENT-03](#entities)). The package compares only the identifier of the `target`.
+- Supply the identifier of the definitions that its data uses ([DOC-04](#document-format)). The package checks only that it equals `fieldDefinitions`. It does not decide which versions are compatible.
 - Apply the unrestricted fields ([PERM-08](#permission)). The package does not know which fields are unrestricted.
 - Decide whether a person contributed the annotation or assessment that they want to retract ([PERM-06](#permission)).
 

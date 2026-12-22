@@ -58,7 +58,7 @@ fields = permitted_fields(
 may_listen = is_permitted(versions, party=project, activity=LISTEN, entity=dataset, at=now)
 ```
 
-`documents` holds the JSON text of every version of one agreement. `field_definitions` identifies the version of the standard or vocabulary that your data uses. An empty result means that the agreement gives no permission to view those fields. The party may still have permission to listen or annotate.
+`documents` holds the JSON text of every version of one agreement. `field_definitions` identifies the [definitions of the field names](docs/governance.md#document-format) that your data uses. It can cover several compatible versions. An empty result means that the agreement gives no permission to view those fields. The party may still have permission to listen or annotate.
 
 Use `ANNOTATE` in place of `LISTEN` to ask about annotating. `is_permitted` raises an error for viewing, because that depends on the field. It also raises an error for retracting, because an agreement does not decide that. Only the person who contributed an annotation or assessment [may retract it](docs/governance.md#permission), and your application must check who that is.
 
