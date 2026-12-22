@@ -1,272 +1,260 @@
 # Governance
 
-[SoundHub governance standard](../../README.md) · Draft for partner review
+[SoundHub governance standard](../README.md) · Draft for partner review
 
-The governance standard defines how parties describe and exchange the terms that govern resources and their use. Partners can use it independently of the data standard. Partner agreement remains open.
+The governance standard defines how parties describe and exchange the terms that govern entities and their use. Partners can use it independently of the data standard. It describes agreements with ODRL and activities with PROV. See [how they fit together](../README.md#built-on-prov-and-odrl). Partner agreement remains open.
 
-Only the [Decision notes](#decision-notes) section records draft decisions. The overview, review guidance, [examples](../examples/project-permissions.md) and open questions set no requirements.
+Only the [Decision notes](#decision-notes) section records draft decisions. The overview, review guidance, [examples](#related-material) and open questions set no requirements.
 
 **For reviewers** — Check which activities the terms permit and what changes when a party withdraws permission. Cite the rule identifier or definition when you report a disagreement.
 
-[Conceptual model](#conceptual-model) · [Concept specifications](#concept-specifications) · [Rules across concepts](#rules-across-concepts) · [Related material](#related-material)
+[Conceptual model](#conceptual-model) · [Decision notes](#decision-notes) · [Not yet covered](#not-yet-covered) · [Related material](#related-material)
 
 ## Conceptual model
 
-The diagram and table summarise how agreements, resources and terms relate. The dashed arrow shows an optional link.
+The diagram and table summarise how agreements, entities and terms relate. The dashed arrow shows an optional link.
 
 ```mermaid
 flowchart TD
     P[Party] -.->|may recognise or establish| A[Governance agreement]
-    A -->|covers| R[Resource or collection]
+    A -->|covers| R[Entity or collection]
     T[Governance term] -->|belongs to| A
     C[Condition] -->|specifies when a term applies| T
-    T -->|permits, prohibits or requires| U[Activity]
+    T -->|permits| U[Activity]
 ```
 
 | Review question | Where to find the rule |
 | --- | --- |
-| Who can make a decision? | [Rights and responsibilities](#rights-and-responsibilities) |
-| Which terms apply to a derived resource? | [Derived resources](#derived-resources) |
-| When may a party proceed? | [Permission by explicit grant](#permission-by-explicit-grant) |
-| What changes when permission ends? | [Withdrawal and restoration](#withdrawal-and-restoration) |
-| What accompanies an export? | [Export](#export) |
+| What does an agreement cover? | [Entities](#entities) |
+| Who can receive permission or make a decision? | [People and groups](#people-and-groups) |
+| What can a permission be for? | [Activities](#activities) |
+| Which version of an agreement applies? | [Agreements and versions](#agreements-and-versions) |
+| When may a party proceed? | [Permission](#permission) |
+| What changes when permission ends? | [Withdrawal](#withdrawal) |
+| What does a record of past activities show? | [Provenance](#provenance) |
+| How is an agreement written down? | [Document format](#document-format) |
 
 ## Decision notes
 
-### Concept specifications
-
-#### Purpose
+### Purpose
 
 The governance standard helps people, communities and organisations preserve their governance arrangements throughout the life of the data. It lets them exchange the information they need to exercise their rights and authority, understand their responsibilities and fulfil their commitments.
 
 The standard supports Indigenous data sovereignty and the CARE Principles for Indigenous Data Governance. It also supports arrangements such as data sharing agreements between the US Forest Service and California State Parks.
 
-#### Resources
+### Entities
 
-A **resource** is anything to which governance terms apply. An agreement can cover one resource or a collection of resources.
+An **entity** is a thing with some fixed aspects, such as a dataset or an audio file. Governance terms can apply to any entity. An agreement can cover one entity or a collection, such as all recordings from a survey or all images from a camera trap project. Each project decides how to identify and organise its entities. The governance standard does not prescribe entity types.
 
-**GOV-01 — Resource types.** One agreement can cover all recordings from a survey or all images from a camera trap project. Each project decides how to identify and organise its resources. The governance standard does not prescribe resource types.
+**ENT-01 — Constituent parts.** By default, an entity's governance agreement covers its constituent parts. A part can have its own agreement. A use of the part is then permitted only when both agreements permit it. The part's agreement can narrow what the original agreement permits, but cannot widen it. An agreement about who may set terms does not count as one of the two.
 
-**GOV-02 — Scope of terms.** Governance terms can apply to a whole resource or to selected parts of it, including its metadata.
+**ENT-02 — Representations.** An entity represents another when it contains the complete content of the other in a particular form, such as a file format. By default, an agreement that covers an entity also covers what represents it. For example, an agreement for a dataset covers its recordings and the audio files that represent them. An extract represents only the part that it covers. The term is `https://example.org/soundhub/represents`. It is a kind of `prov:alternateOf`.
 
-**GOV-03 — Constituent parts.** By default, a resource's governance agreement covers its constituent parts. A part can have its own agreement. That agreement must respect the restrictions and obligations of the original agreement that apply to the part.
+**ENT-03 — Detections and annotations.** Detections and annotations about a recording are parts of that recording. By default, the agreement that covers the recording also covers them. They can have their own agreement, as [ENT-01](#entities) describes for any part. A model trained with a recording, or a report that uses it, is not part of it.
 
-**GOV-04 — Reports.** Using results from a dataset in a report does not make the report part of the dataset.
+**ENT-04 — Terms for derived entities.** The source agreement specifies which of its terms extend to derived entities. Derivation alone does not make every source term apply. The [document format](#document-format) cannot express these terms yet. Until it can, an agreement gives no permission for derived entities. [PERM-03](#permission) still applies to any metadata field that a derived entity reveals. Parts of the dataset, including detections and annotations, are not derived entities in this sense. The dataset's agreement covers them by default.
 
-##### Level of disclosure
+### People and groups
 
-**DISC-01 — Recipients and detail.** Governance terms can specify who may receive information and how much detail each recipient may receive.
+A **party** is a person, organisation, community or other group involved in a governance arrangement. A party can hold rights, authority or responsibilities without participating in an agreement. Software cannot be a party.
 
-**DISC-02 — Location information.** When known, preserve the distinction between an unknown location, a location the project withheld and a location it shared at reduced precision.
-
-**DISC-03 — Protected information.** A disclosure restriction applies wherever the protected information occurs, including in related resources and derived products.
-
-##### Derived resources
-
-**GOV-05 — Terms for derived resources.** The source agreement specifies which restrictions and obligations extend to derived resources. Derivation alone does not make every source term apply. The dataset agreement still covers layers within the dataset by default.
-
-#### Parties
-
-A **party** is a person, organisation, community or other group involved in a governance arrangement. A party can hold rights, authority or responsibilities without participating in an agreement.
+In [PROV](https://www.w3.org/TR/prov-o/), an agent is someone or something with responsibility for an activity.
 
 **PARTY-01 — Identity.** A party needs a distinct identity only when a decision or relationship depends on it. A name may suffice for credit. Matching names alone do not establish identity.
+
+**PARTY-02 — Kinds of agent.** The standard defines two kinds of agent so far.
+
+| Agent | PROV class | Meaning |
+| --- | --- | --- |
+| Person | `prov:Person` | An individual human. |
+| Group | A kind of `prov:Agent` | People who act together, such as a project, community, agency or lab. A group can receive permission as one party. |
+
+A party is not another kind of agent. A person or group is a party when it is involved in a governance arrangement.
+
+**PARTY-03 — Accounts.** An account identifies a person within one application. The person is the agent, not the account. One person can have accounts in several applications.
+
+**PARTY-04 — Acting for a group.** A person can act for themselves or on behalf of a group. When they act for a group, only that group's permissions apply. Permissions from their other groups do not carry over.
+
+When known, provenance identifies the group that the person acted for, using `prov:qualifiedDelegation`. Membership alone does not establish [authority](#rights-and-responsibilities).
 
 #### Rights and responsibilities
 
 | Concept | Meaning |
 | --- | --- |
-| Ownership | Who owns a resource under the applicable governance arrangements. The standard does not prescribe which rights ownership confers. |
-| Authority | The right to make decisions about a resource within a particular scope. A party can hold authority without owning the resource. |
-| Responsibility | What a party is accountable for in relation to a resource or its use. |
-| Stewardship | Responsibility for the care and management of a resource. Stewardship alone does not establish authority. |
+| Ownership | Who owns an entity under the applicable governance arrangements. The standard does not prescribe which rights ownership confers. |
+| Authority | The right to make decisions about an entity within a particular scope. A party can hold authority without owning the entity. |
+| Responsibility | What a party is accountable for in relation to an entity or its use. |
+| Stewardship | Responsibility for the care and management of an entity. Stewardship alone does not establish authority. |
 | Attribution | Who receives credit for a contribution and what they contributed. Credit alone establishes neither ownership nor authority. |
 
-**PARTY-02 — Credit.** Parties can give credit even when the agreement requires no acknowledgement.
+### Activities
 
-##### Delegation
+**ACT-01 — Shared vocabulary.** An extension of [W3C PROV](https://www.w3.org/TR/prov-o/) will define a shared vocabulary of activities. Governance uses this vocabulary to describe which activities are permitted. Provenance uses it to describe which activities occurred. Some activities only use an entity, such as listening. Others produce a new result, such as running a model.
 
-**PARTY-03 — Delegated authority.** Delegation occurs when a party grants another party authority to make specified decisions on its behalf. A party can delegate only authority it holds. Delegation does not transfer ownership.
+The vocabulary defines these activities so far:
 
-#### Governance terms and agreements
+| Activity | Identifier | Meaning | What permission covers |
+| --- | --- | --- | --- |
+| View | `https://example.org/soundhub/view` | A person reads an entity's metadata. | The listed metadata fields, including when they are sorted, filtered or summarised. |
+| Listen | `https://example.org/soundhub/listen` | A person hears an entity's audio. | The audio, and what it reveals under [PERM-04](#permission). |
+| Annotate | `https://example.org/soundhub/annotate` | A person records an [annotation](../../data-standard/docs/annotations.md#annotations-and-observations) about audio, a detection or another annotation. | Adding annotations, including [corrections](../../data-standard/docs/annotations.md#corrections-and-retraction). |
+| Retract | `https://example.org/soundhub/retract` | A contributor records that they no longer stand by their own annotation. See [RET-01](../../data-standard/docs/annotations.md#retraction). | Needs no permission. See [PERM-06](#permission). |
 
-A **governance agreement** describes the rights, authority, responsibilities and commitments that one or more parties recognise or establish in relation to resources and their use.
+Each permission applies to members of the receiving party, inside an application that applies the terms. No permission includes another. For example, permission to annotate does not include permission to listen or to view. None includes downloading, sharing outside the party or training a model.
 
-**AGR-01 — Establishing an agreement.** A single party can establish an agreement, including a public licence. Publication alone does not establish acceptance.
+A model's detection rule can also produce an annotation. That is part of running the model. It is not annotating.
 
-**AGR-02 — Form of agreement.** A governance agreement can take different forms. The parties determine how they establish and document their agreement. The standard does not require a signed document.
+The `action` in an agreement points to view, listen or annotate. Each of these identifiers is both a subclass of `prov:Activity` and an instance of `odrl:Action`. This is deliberate, and OWL 2 allows it. ODRL requires each new action to name a broader action with `includedIn`. For these activities, it is `odrl:use`. Retract is only a subclass of `prov:Activity`, because no agreement gives permission for it.
 
-**AGR-03 — Consent.** An agreement can describe what each party consents to, for how long and under which conditions. The parties determine how they obtain and document consent. The standard does not require a separate consent record.
+An activity can occur without permission, so its meaning does not include the limits of a permission. All terms that SoundHub defines share one address, `https://example.org/soundhub/`, which is a placeholder.
 
-##### Terms
+**ACT-02 — Separate activities.** Two activities have separate terms only when a party needs to permit one without the other, or when a reader cannot tell them apart from what they used and produced.
 
-A **governance term** specifies what a party may do, must not do or must do, and under which conditions. Each term belongs to a governance agreement.
+### Agreements and versions
 
-| Type of term | Meaning |
-| --- | --- |
-| Permission | What a party may do |
-| Prohibition | What a party must not do |
-| Obligation | What a party must do |
+A **governance agreement** describes the rights, authority, responsibilities and commitments that one or more parties recognise or establish in relation to entities and their use.
 
-##### Conditions
+A **governance term** specifies what a party may do. In this draft, every term is a permission. Each term belongs to a governance agreement.
 
-A **condition** specifies when a permission, prohibition or obligation applies.
+A **condition** specifies when a permission applies. The draft can express only when a version takes effect. See [PERM-02](#permission) for other conditions.
 
-**AGR-04 — Purposes.** An agreement can restrict an activity to specified purposes. The parties define those purposes in the agreement. The standard does not prescribe a vocabulary of purposes.
+**AGR-01 — Establishing an agreement.** A single party can establish an agreement, including a public licence. Publication alone does not establish acceptance. The [document format](#document-format) cannot express a public licence yet, because each permission names the party that receives it.
 
-##### Obligations and benefit sharing
+**AGR-02 — Form and consent.** The parties decide how they agree, how they obtain consent and how they document both. The standard requires neither a signed document nor a separate consent record.
 
-**OBL-01 — Commitments.** Agreements can require parties to report uses, return results, acknowledge contributions and share benefits. The parties determine what benefits they expect and how to fulfil these obligations.
-
-**OBL-02 — Receipt of results.** Producing results alone does not establish that the intended recipient received them.
-
-**OBL-03 — Duration.** An obligation can continue after permission expires, a party withdraws permission or a project ends. The applicable governance terms determine when the obligation ends.
-
-##### Agreement versions
-
-**AGR-05 — Identity and changes.**
+**AGR-03 — Identity and changes.**
 
 - Each governance agreement has its own identity.
 - Each version is immutable.
 - A change to the terms creates a new version of the same agreement.
 - Agreement versions are independent of versions of the governance standard.
 
-**AGR-06 — Effective dates.** An agreement version can specify when its terms take effect and when they expire. An expiry date is optional. If a date is unknown, leave it unknown.
+**AGR-04 — Dates.** Each version states when it was issued, which is when a party issued this version of the document. It also states when its terms take effect, if known. For example, an old letter may have no date. If the effective date is unknown, leave it out.
 
-**AGR-07 — Version in effect.**
+**AGR-05 — Version in effect.**
 
 - Each version states all the terms of the agreement. It replaces the whole of the previous version.
+- A new version cancels any earlier version that has not yet taken effect. A cancelled version never applies.
 - At any time, the version that took effect most recently applies.
-- When that version expires, its permissions end. An earlier version does not apply again.
-- If it is unknown when a version took effect, an application cannot tell which version applies. It cannot establish permission from the agreement.
+- If the effective date of a version is unknown, an application cannot tell whether that version applies. The agreement then gives no permission until a later version takes effect.
 
-### Rules across concepts
+### Permission
 
-#### Withdrawal and restoration
+**PERM-01 — Establishing permission.** A party may proceed only when the applicable governance terms establish permission for the proposed use. Anything that the terms do not permit is not permitted. An agreement contains no prohibitions. To rule out a use, it leaves out the permission. If the available information is insufficient, the party must resolve the uncertainty before proceeding.
+
+**PERM-02 — Conditions that cannot be expressed.** If the standard cannot express a condition on a permission, the agreement leaves out that permission. A reader can therefore rely on each permission as written.
+
+**PERM-03 — Revealing a metadata field.** An activity may reveal a metadata field to a party only when that party has permission to view the field. This applies wherever the value occurs, including in file headers, search results, summaries and derived products.
+
+**PERM-04 — Information in audio.** Permission to listen covers everything that can be heard and the length of the audio, even when the party may not view the same information as metadata. This is the only exception to PERM-03. It does not cover the file header.
+
+**PERM-05 — Location information.** When known, preserve the distinction between an unknown location, a location that a party withheld and a location shared at reduced precision.
+
+**PERM-06 — Retracting an annotation.** A contributor can always retract their own annotation, even after a party withdraws permission to annotate. This is the only exception to PERM-01. It gives no permission to view, listen or annotate. Replacing the annotation is a correction and needs permission to annotate.
+
+**PERM-07 — Compliance.** Governance terms remain in effect even when an application cannot evaluate them, verify compliance or enforce them. Parties remain responsible for complying with the terms that apply to them.
+
+### Withdrawal
 
 **WITH-01 — Withdrawal.**
 
 - A withdrawal creates a new version of the agreement. That version no longer gives the withdrawn permission.
 - Withdrawal ends the specified permission when the withdrawal takes effect.
-- It does not change whether earlier activities were authorised.
-- The applicable governance terms determine what happens to existing copies, derived resources and outstanding obligations.
+- It does not change whether earlier activities were permitted.
+- The applicable governance terms determine what happens to existing copies and derived entities. The [document format](#document-format) cannot express this yet. The parties must settle it between themselves.
 
-**WITH-02 — Restoration.** A new agreement version can restore permission under the same or revised terms. Restoration does not authorise activities during the gap in permission.
+**WITH-02 — Restoration.** A new agreement version can restore permission under the same or revised terms. Restoration does not permit activities during the gap in permission.
 
 **WITH-03 — Scientific retraction.** Withdrawal and [scientific retraction](../../data-standard/docs/annotations.md#retraction) are independent. Withdrawing permission to use a recording does not retract a finding about it.
 
-#### Permission by explicit grant
+### Provenance
 
-**PERM-01 — Establishing permission.** A party may proceed only when the applicable governance terms establish permission for the proposed use. If the available information is insufficient, the party must resolve the uncertainty before proceeding.
+Provenance describes what happened, using these relations from [PROV](https://www.w3.org/TR/prov-o/) and SoundHub:
 
-**PERM-02 — Broad permission.** A broad permission can cover uses it does not name individually.
+| From | Relation | To | Source |
+| --- | --- | --- | --- |
+| Activity | `used` | Entity | PROV |
+| Entity | `wasGeneratedBy` | Activity | PROV |
+| Entity | `wasDerivedFrom` | Entity | PROV |
+| Activity | `wasAssociatedWith` | Agent | PROV |
+| Agent | `qualifiedDelegation`, for a named activity | Agent, such as a group | PROV |
+| Use of an entity by an activity | `hadRole` | Role, such as training example | PROV |
+| Use of an entity by an activity | `governedBy` | Agreement version | SoundHub |
+| Entity | `isPartOf` | Entity | SoundHub |
+| Entity | `represents` | Entity | SoundHub |
 
-**PERM-03 — Missing terms.** The absence of a prohibition does not establish permission. The absence of permission does not establish an explicit prohibition.
+**TRACE-01 — Limits of provenance.** An agreement states what the parties agreed. Provenance records only what an application observed or what someone reported. An export is the last activity that the exporting application observes. Later use is unknown unless someone reports it. The standard does not track benefits or decisions that follow from an export.
 
-**PERM-04 — Restrictions.** A proposed use must respect all applicable restrictions.
+**TRACE-02 — Role of each input.** When an activity can use entities for different purposes, provenance states the role of each one, such as training example, evaluation example or inference input. Scoring a recording with a model does not make the model depend on the recording.
 
-##### Automatic evaluation
+**TRACE-03 — Exact derivation.** `wasDerivedFrom` links each result to the inputs that contributed to it. Two recordings scored in one run do not depend on each other, and neither do their results.
 
-**EVAL-01 — Scope.** The standard defines governance terms that independent applications can evaluate automatically and consistently. Partners can use these terms to establish new agreements or describe existing ones. Provisions that the standard cannot express fall outside its scope.
+**TRACE-04 — Agreement in effect.**
 
-**EVAL-02 — Decisions by parties.** A term can require a decision by a person, organisation or community.
+- For each entity used in an activity, `governedBy` identifies the agreement version that applied at the time, when known.
+- It belongs to the use of that entity (`prov:Usage`), not to the whole activity.
+- It does not state that the version permitted the use. The standard does not require a separate record of the decision to permit each activity.
+- Later changes to the agreement leave the reference unchanged.
 
-**EVAL-03 — Condition outcomes.** An application can reach three conclusions about a condition.
+### Document format
 
-| Outcome | What the available information establishes |
-| --- | --- |
-| Satisfied | The condition holds. |
-| Not satisfied | The condition does not hold. |
-| Unknown | There is too little information to tell whether the condition holds. |
+**DOC-01 — Scope.** The standard defines governance terms that independent applications can evaluate automatically and consistently. Partners can use these terms to establish new agreements or describe existing ones. Provisions that the standard cannot express fall outside its scope.
 
-**EVAL-04 — Declared purpose.** The application can evaluate a declared purpose without independently verifying the declaration.
+**DOC-02 — ODRL profile.** Governance agreements use a small profile of the [W3C Open Digital Rights Language (ODRL) 2.2](https://www.w3.org/TR/odrl-model/). The profile uses a few ODRL terms and adds the terms that ODRL lacks. The activities come from the [shared vocabulary](#activities). There is one known departure from ODRL. ODRL requires each agreement to contain at least one rule. Here, a version with an empty list of permissions gives no permission. This lets a party withdraw the last permission.
 
-**EVAL-05 — Compliance.** Governance terms remain in effect even when an application cannot evaluate them, verify compliance or enforce them. Parties remain responsible for complying with the terms that apply to them.
+**DOC-03 — Unsupported terms.** An application must reject an agreement that contains a term outside the profile. It must not ignore the term.
 
-##### Representation
+**DOC-04 — Metadata fields.** A permission to view lists the metadata fields it covers. The agreement identifies the published standard or vocabulary, and its version, that defines the field names. It need not be the SoundHub data standard. Permission carries over to a field in a later version only when that version states that the field has the same meaning. A matching name does not establish the same meaning.
 
-**REP-01 — ODRL subset.** Governance agreements use a strict subset of the [W3C Open Digital Rights Language (ODRL) 2.2](https://www.w3.org/TR/odrl-model/). An ODRL profile defines the terms that ODRL lacks. There is one exception to ODRL. ODRL requires each agreement to contain at least one rule. Here, a version with an empty list of permissions gives no permission. This lets a party withdraw the last permission.
-
-**REP-02 — Unsupported terms.** An application must reject an agreement that contains a term outside the subset. It must not ignore the term.
-
-**REP-03 — Metadata fields.** A permission that covers selected metadata identifies the resource and lists the fields the activity covers. The field names come from a published standard or vocabulary. It need not be the SoundHub data standard.
-
-**REP-04 — Version of field definitions.** An agreement identifies the version of the standard or vocabulary that defines its field names. Later versions do not change what the agreement covers.
-
-**REP-05 — Data in a later version.** Permission carries over to a field in a later version only when that version states that the field has the same meaning. A matching name does not establish the same meaning. Otherwise, the agreement gives no permission for the field.
-
-**REP-06 — Agreement document.** One JSON document describes one version of an agreement.
+**DOC-05 — Agreement document.** One JSON document describes one version of an agreement.
 
 | Name | Source | Meaning |
 | --- | --- | --- |
 | `@context` | JSON-LD | The two addresses that define the names in the document, for ODRL and the profile. |
 | `@type` | ODRL | Always `Agreement`. |
 | `uid` | ODRL | The identifier of this version. No other version has the same identifier. |
-| `isVersionOf` | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#isVersionOf) | The identifier of the agreement. It is the same in every version. |
-| `profile` | ODRL | The version of the SoundHub profile that defines the subset. |
-| `effective` | Profile | When this version takes effect, with the date, time and UTC offset. |
+| `isVersionOf` | Profile | The identifier of the agreement. It is the same in every version. The term is a kind of `prov:specializationOf`. |
+| `profile` | ODRL | The version of the SoundHub profile that the agreement uses. |
+| `issued` | Profile | When the party issued this version, with the date, time and UTC offset. |
+| `effective` | Profile | When this version takes effect, with the date, time and UTC offset. Leave it out if it is unknown. |
 | `fieldDefinitions` | Profile | The version of the standard or vocabulary that defines the field names. |
-| `completeness` | Profile | The issuing authority's statement about [completeness](#completeness). The subset accepts only `complete`. |
 | `permission` | ODRL | The permissions that this version gives. |
 | `assigner` | ODRL | The party that gives the permission. |
 | `assignee` | ODRL | The party that receives the permission. |
-| `target` | ODRL | The resource that the permission covers. |
-| `action` | ODRL | The permitted activity. Its `refinement` lists the fields the activity covers, using the profile term `metadataField`. |
+| `target` | ODRL | The entity that the permission covers. |
+| `action` | ODRL | The permitted activity, from the [shared vocabulary](#activities). To view, its `refinement` lists the fields the activity covers, using the profile term `metadataField`. To listen or annotate, it has no `refinement`. |
 
-Every name is required. The subset does not yet include an expiry date.
+Every name in the table is required, except `effective`.
 
-**REP-07 — View.** To view metadata means that members of the receiving party read the listed metadata inside an application that applies the terms. This includes sorted, filtered or summarised metadata. It does not include downloading, sharing outside the party or training a model.
+#### Reference implementation
 
-##### Completeness
+The [Python package](../README.md) is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. It supports the terms in [DOC-05](#document-format) as profile `0.1.0.dev1` defines them. That profile does not include listening, annotating or the time of issue, so the package cannot tell when a new version cancels a scheduled one. It also requires an effective date and a `completeness` statement, which this specification does not. It identifies viewing as `https://example.org/governance/view`. The permanent web address of the profile remains open.
 
-**EVAL-06 — Issuing authority.** The issuing authority determines whether the description includes all applicable permissions, restrictions and obligations that fall within the scope of the standard.
-
-**EVAL-07 — Incomplete descriptions.** Applications must distinguish a complete description, a partial description and a description whose completeness is unknown. If an omitted provision could affect a proposed use, the description alone cannot establish permission for that use.
-
-##### Reference implementation
-
-The [Python package](../README.md) is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. It supports the terms in [REP-06](#representation). The permanent web address of the profile remains open.
-
-**EVAL-08 — Published specification.**
+**DOC-06 — Published specification.**
 
 - Each published version of the governance standard will include a reference implementation for evaluating governance terms.
 - Applications can use it or implement the specification independently.
 - If the reference implementation and the published specification disagree, the specification takes precedence.
 
-#### Export
+## Not yet covered
 
-**EXP-01 — Permission to export.** Permission to use a resource does not by itself grant permission to export it. The applicable governance terms continue to apply after export.
+These topics are part of the intended standard. This draft leaves them out until a worked example needs them. An agreement cannot express them yet. If a permission depends on one of them, the agreement leaves out that permission ([PERM-02](#permission)).
 
-**EXP-02 — Export contents.** An export under the governance standard includes the applicable terms and identifies the resources they govern. It identifies the version of each standard used.
-
-**EXP-03 — Independent interpretation.** Recipients must be able to interpret the governance information using only the export and the published standards. When partners use both standards, this also applies to the data.
-
-**EXP-04 — Changes after export.** The export alone cannot establish whether the terms have changed since export.
-
-**EXP-05 — Confirmation of permission.** An agreement can specify when and how a recipient must confirm that permission remains current.
-
-##### Onward sharing
-
-**EXP-06 — Limits on onward sharing.** When the terms permit onward sharing, a recipient can grant only permissions it holds and may pass on.
-
-#### Activities and provenance
-
-**ACT-01 — Shared vocabulary.** An extension of [W3C PROV](https://www.w3.org/TR/prov-o/) will define a shared vocabulary of activities. Governance uses this vocabulary to describe which activities are authorised. Provenance uses it to describe which activities occurred.
-
-**ACT-02 — Reporting and tracking.**
-
-- Agreements can require recipients to record and report how they use resources.
-- The standards define how to describe and exchange that history.
-- Applications track activities.
-- They can trace results back to their sources and sources forward to the results they helped produce.
-
-**ACT-03 — Agreement in effect.**
-
-- For each resource used in an activity, provenance identifies the agreement and version that applied at the time, when known.
-- Later changes to the agreement leave that reference unchanged.
-- The standard does not require a separate record of the authorisation decision for each activity.
+| Topic | Draft |
+| --- | --- |
+| Public licences, which give permission to anyone. This is a priority. | [Public licences](later-topics.md#public-licences) |
+| Narrower kinds of activity, such as fine-tuning, and activities for models | [Kinds of activity](later-topics.md#kinds-of-activity) |
+| Versions of datasets and groups | [Versions](later-topics.md#versions-of-entities-and-groups) |
+| Who may set terms, and how a party delegates that authority | [Authority](later-topics.md#authority) |
+| Purposes, required decisions, expiry dates and locations at reduced precision | [Conditions](later-topics.md#conditions) |
+| Obligations, such as giving credit, returning results and sharing benefits | [Obligations](later-topics.md#obligations) |
+| Terms for models and other derived results | [Derived results](later-topics.md#derived-results) |
+| Export, onward sharing and reports of later use | [Export](later-topics.md#export) |
+| Copies and results that remain after a withdrawal | [Withdrawal](withdrawal-draft.md) |
 
 ## Related material
 
-- [Example: metadata permissions for two projects](../examples/project-permissions.md)
+- [Example: correcting an owl identification](../examples/owl-correction.md)
+- [Example for the current Python package](../examples/project-permissions.md)
+- Drafts outside this specification: [later topics](later-topics.md), [withdrawal](withdrawal-draft.md) and the [wolf classifier example](../examples/wolf-classifier-draft.md)
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)
-- [Scientific retraction](../../data-standard/docs/annotations.md#retraction) · [SoundHub standards](../../README.md)

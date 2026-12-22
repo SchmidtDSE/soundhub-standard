@@ -1,0 +1,89 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/odrl.jsonld",
+    "https://example.org/governance/context.jsonld"
+  ],
+  "@type": "Agreement",
+  "uid": "urn:uuid:2b125e8b-9579-4080-bd49-50a790b32e83#2",
+  "isVersionOf": "urn:uuid:2b125e8b-9579-4080-bd49-50a790b32e83",
+  "profile": "https://example.org/governance/0.1.0.dev2",
+  "issued": "2026-05-01T00:00:00Z",
+  "effective": "2026-06-01T00:00:00Z",
+  "fieldDefinitions": "https://github.com/SchmidtDSE/soundhub-standard/tree/data-standard-v0.1.0.dev1/data-standard",
+  "permission": [
+    {
+      "assigner": "urn:uuid:2f0c6f6a-3f0e-4c55-8a1c-7f3b5e9d1a01",
+      "assignee": "urn:uuid:b7a1d3c4-91f2-4e0b-a7d8-1c2e3f4a5b01",
+      "target": "urn:uuid:8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "action": [
+        {
+          "rdf:value": {
+            "@id": "https://example.org/soundhub/view"
+          },
+          "refinement": [
+            {
+              "leftOperand": "https://example.org/soundhub/metadataField",
+              "operator": "isAnyOf",
+              "rightOperand": [
+                "contributed_filename",
+                "start_time",
+                "duration_seconds",
+                "identification",
+                "coordinates"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "assigner": "urn:uuid:2f0c6f6a-3f0e-4c55-8a1c-7f3b5e9d1a01",
+      "assignee": "urn:uuid:b7a1d3c4-91f2-4e0b-a7d8-1c2e3f4a5b01",
+      "target": "urn:uuid:8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "action": [
+        {
+          "rdf:value": {
+            "@id": "https://example.org/soundhub/listen"
+          }
+        }
+      ]
+    },
+    {
+      "assigner": "urn:uuid:2f0c6f6a-3f0e-4c55-8a1c-7f3b5e9d1a01",
+      "assignee": "urn:uuid:b7a1d3c4-91f2-4e0b-a7d8-1c2e3f4a5b01",
+      "target": "urn:uuid:8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "action": [
+        {
+          "rdf:value": {
+            "@id": "https://example.org/soundhub/annotate"
+          }
+        }
+      ]
+    },
+    {
+      "assigner": "urn:uuid:2f0c6f6a-3f0e-4c55-8a1c-7f3b5e9d1a01",
+      "assignee": "urn:uuid:c8b2e4d5-02a3-4f1c-b8e9-2d3f4a5b6c02",
+      "target": "urn:uuid:8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "action": [
+        {
+          "rdf:value": {
+            "@id": "https://example.org/soundhub/view"
+          },
+          "refinement": [
+            {
+              "leftOperand": "https://example.org/soundhub/metadataField",
+              "operator": "isAnyOf",
+              "rightOperand": [
+                "contributed_filename",
+                "start_time",
+                "duration_seconds",
+                "identification",
+                "coordinates"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
