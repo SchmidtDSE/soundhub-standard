@@ -65,6 +65,8 @@ These answers are for 10 May, under version 1.
 | May Forest Survey listen to A1 although it can hear the name of the place? | Yes. Permission to listen covers everything that can be heard. | [PERM-04](../docs/governance.md#permission) |
 | May Forest Survey download the audio or train a model with it? | No. The terms do not permit it. | [ACT-01](../docs/governance.md#activities), [PERM-01](../docs/governance.md#permission) |
 | May Regional Mapping listen to A1 or A2? | No. The answer is the same for both, although A2 has no audio. | [ACT-01](../docs/governance.md#activities), [PERM-01](../docs/governance.md#permission) |
+| May Regional Mapping see the sample rate of A1's audio? | Yes. It is unrestricted, and Regional Mapping has permission to view other fields. | [PERM-08](../docs/governance.md#permission), [AV-05](../../data-standard/docs/recordings.md#availability-and-access) |
+| May Regional Mapping see the sample count? | No. It is restricted, and the terms do not list it. | [PERM-03](../docs/governance.md#permission), [AV-05](../../data-standard/docs/recordings.md#availability-and-access) |
 | Jordan acts for Regional Mapping. May Jordan listen to A1? | No. Permission given to Forest Survey does not carry over. | [PARTY-04](../docs/governance.md#people-and-groups) |
 | The file for A1 is lost. Does Forest Survey still have permission to listen? | Yes. The terms do not depend on whether the audio is available. | [AV-03](../../data-standard/docs/recordings.md#availability-and-access) |
 | May a third group view anything? | No. The terms give it no permission. | [PERM-01](../docs/governance.md#permission) |
@@ -92,7 +94,7 @@ These answers are for 10 May, under version 1.
 | On 15 June, may Forest Survey still listen? | Yes. Version 3 withdrew only permission to annotate. | [WITH-01](../docs/governance.md#withdrawal) |
 | After version 3 took effect, did Jordan's annotating on 10 May still count as permitted? | Yes. | [WITH-01](../docs/governance.md#withdrawal) |
 | On 15 August, may Forest Survey listen? | Yes. Version 3 applies until 1 September. | [AGR-05](../docs/governance.md#agreements-and-versions) |
-| On 15 September, what may Forest Survey do? | View durations only. | [AGR-05](../docs/governance.md#agreements-and-versions), [PERM-01](../docs/governance.md#permission) |
+| On 15 September, what may Forest Survey do? | View durations and the unrestricted fields. | [AGR-05](../docs/governance.md#agreements-and-versions), [PERM-01, PERM-08](../docs/governance.md#permission) |
 
 ## Provenance record
 

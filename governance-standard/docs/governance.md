@@ -135,7 +135,7 @@ A **condition** specifies when a permission applies. The draft can express only 
 
 - Each version states all the terms of the agreement. It replaces the whole of the previous version.
 - A new version cancels any earlier version that has not yet taken effect. A cancelled version never applies.
-- At any time, the version that took effect most recently applies.
+- At any time, the most recently issued version that has taken effect applies. A version never applies before it was issued.
 - If the effective date of a version is unknown, an application cannot tell whether that version applies. The agreement then gives no permission until a later version takes effect.
 
 ### Permission
@@ -144,15 +144,17 @@ A **condition** specifies when a permission applies. The draft can express only 
 
 **PERM-02 — Conditions that cannot be expressed.** If the standard cannot express a condition on a permission, the agreement leaves out that permission. A reader can therefore rely on each permission as written.
 
-**PERM-03 — Revealing a metadata field.** An activity may reveal a metadata field to a party only when that party has permission to view the field. This applies wherever the value occurs, including in file headers, search results, summaries and derived products.
+**PERM-03 — Revealing a metadata field.** An activity may reveal a restricted metadata field to a party only when that party has permission to view the field. This applies wherever the value occurs, including in file headers, search results, summaries and derived products.
 
 **PERM-04 — Information in audio.** Permission to listen covers everything that can be heard and the length of the audio, even when the party may not view the same information as metadata. This is the only exception to PERM-03. It does not cover the file header.
 
 **PERM-05 — Location information.** When known, preserve the distinction between an unknown location, a location that a party withheld and a location shared at reduced precision.
 
-**PERM-06 — Retracting an annotation.** A contributor can always retract their own annotation, even after a party withdraws permission to annotate. This is the only exception to PERM-01. It gives no permission to view, listen or annotate. Replacing the annotation is a correction and needs permission to annotate.
+**PERM-06 — Retracting an annotation.** A contributor can always retract their own annotation, even after a party withdraws permission to annotate. Retracting is the only activity that needs no permission. It gives no permission to view, listen or annotate. Replacing the annotation is a correction and needs permission to annotate.
 
 **PERM-07 — Compliance.** Governance terms remain in effect even when an application cannot evaluate them, verify compliance or enforce them. Parties remain responsible for complying with the terms that apply to them.
+
+**PERM-08 — Unrestricted fields.** Every metadata field is restricted unless the standard that defines it marks it as unrestricted. Any permission for an entity also lets the party see the entity's unrestricted fields. A party with no permission may not see them. A party may keep an identifier that it received while it had permission, so that its own records still make sense. An agreement does not need to list them. The version of the standard that the agreement names decides which fields are unrestricted.
 
 ### Withdrawal
 

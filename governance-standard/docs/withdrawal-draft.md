@@ -39,11 +39,10 @@ An agreement answers these questions with permissions and duties for kinds of ac
 1. **Existing results.** May a new agreement version reduce what a party may do with a result that already exists, such as a model? In the wolf example, it does.
 2. **Authority.** Who may withdraw permission, and how does a recipient check that?
 3. **Effective time.** The standard lets a withdrawal take effect on a later date. The App design says that access stops immediately when a steward withdraws permission. Do these agree when the date is in the future?
-4. **Earlier dates.** May a withdrawal take effect before the date it was issued? WITH-01 says earlier activities stay permitted.
-5. **Chains.** If a model was trained with withdrawn data, and a second model was trained from it, how far do the terms reach?
-6. **Mixed sources.** What happens to a result that depends on data from two partners when only one withdraws?
-7. **Deletion.** If a party requires deletion, may the provenance record remain? What may it still reveal?
-8. **Notice.** Who tells known recipients of an export? Unknown recipients cannot be told.
-9. **Restoration.** Does restored permission also restore use of a model trained earlier?
+4. **Chains.** If a model was trained with withdrawn data, and a second model was trained from it, how far do the terms reach?
+5. **Mixed sources.** What happens to a result that depends on data from two partners when only one withdraws?
+6. **Deletion.** If a party requires deletion, may the provenance record remain? What may it still reveal?
+7. **Notice.** Who tells known recipients of an export? Unknown recipients cannot be told.
+8. **Restoration.** Does restored permission also restore use of a model trained earlier?
 
 Partners and the relevant authorities must review these questions, including Indigenous partners.

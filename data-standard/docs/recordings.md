@@ -2,9 +2,9 @@
 
 [SoundHub data standard](../../README.md) · Draft for partner review
 
-This specification defines individual dataset and recording objects, recording identity and how to refer to the same interval across file versions. Partner agreement and packaging for collections remain open.
+This specification defines individual dataset, recording and audio resource objects, recording identity and how to refer to the same interval across file versions. Partner agreement and packaging for collections remain open.
 
-Definitions and rules record draft decisions. Examples, review guidance and open questions set no requirements. The [dataset](#dataset) and [recording](#recording) tables state what partners must exchange. Other property lists define meanings. A listing alone does not say whether partners must supply a property.
+Definitions and rules record draft decisions. Examples, review guidance and open questions set no requirements. The [dataset](#dataset), [recording](#recording) and [audio resource](#audio-resource) tables state what partners must exchange. Other property lists define meanings. A listing alone does not say whether partners must supply a property.
 
 **For reviewers** — Check which identities stay the same when a partner moves a file, converts it or corrects a timestamp. Cite the rule identifier or definition when you report a disagreement.
 
@@ -41,7 +41,7 @@ flowchart TD
 
 ### JSON objects and conformance
 
-The tables below follow the [dataset schema](../schemas/dataset.schema.json) and [recording schema](../schemas/recording.schema.json). Each schema defines a single object. Both use the [shared definitions](../schemas/common.schema.json).
+The dataset and recording tables below follow the [dataset schema](../schemas/dataset.schema.json) and [recording schema](../schemas/recording.schema.json). Each schema defines a single object. Both use the [shared definitions](../schemas/common.schema.json). The audio resource object has no schema yet.
 
 - Supply only the properties defined for each object. This rule also applies to nested objects. Omit unknown optional values. Explicit JSON `null` is invalid.
 - The schemas check required properties, text, UUIDs and filenames. They also check timestamp notation and the notation, range and precision of decimal values.
@@ -119,21 +119,27 @@ See [Changes to a recording or file](#changes-to-a-recording-or-file) and [Avail
 
 An **audio resource** is a particular representation of a complete recording. Partners can refer to zero or more audio resources for each recording in an exchange.
 
-**RES-01 — Resource information.** These properties belong only to the audio resource. Different resources for the same recording can have different values.
+**RES-01 — Resource information.** Each audio resource has its own globally unique identifier and refers to exactly one recording by UUID. The other properties describe the file. Different resources for the same recording can have different values.
 
-| Property | Meaning |
-| --- | --- |
-| Identity | The specific version of the file, including its header. |
-| Sample rate | The number of samples per second per channel. |
-| Sample count | The number of samples per channel. |
-| Channel count | The number of audio channels. |
-| Channel layout | The arrangement of the audio channels. |
+| Property | Type | Required? | Meaning |
+| --- | --- | --- | --- |
+| `id` | Identifier | Yes | The stable UUID that identifies this version of the file. |
+| `recording_id` | Identifier | Yes | The UUID of the recording that the audio resource represents. |
+| `sha256` | string | No | The SHA-256 checksum of the complete file, including its header. |
+| `sample_rate` | integer | No | The number of samples per second per channel. |
+| `sample_count` | integer | No | The number of samples per channel. |
+| `channel_count` | integer | No | The number of audio channels. |
+
+- Write the sample rate, sample count and channel count as positive whole numbers.
+- The object cannot yet state the channel layout, which is the arrangement of the audio channels. It also cannot state links to other audio resources or which resource is the original.
 
 **RES-02 — Original resource.**
 
 - A contributor can identify the file that the recorder produced as the original resource.
 - Upload order alone cannot establish which resource is the original.
 - A recording can exist without a reference to the original resource.
+
+**RES-03 — Checksum.** Write the checksum as 64 lowercase hexadecimal digits. A file with a different checksum is not this audio resource. See [ID-02 and ID-08](#changes-to-a-recording-or-file).
 
 See [Changes to a recording or file](#changes-to-a-recording-or-file) and [Audio transformations](#audio-transformations).
 
@@ -213,9 +219,9 @@ See [Coordinates](#coordinates) and the [open questions about field context](../
 
 ## Rules across concepts
 
-### Recording and dataset identifiers
+### Identifiers
 
-**ID-09 — Identifier type.** Each recording identifier and each dataset identifier is a [UUID version 4 (UUIDv4)](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4). Preserve each identifier as a lowercase, hyphenated UUID string without a type prefix. Applications may add a type prefix for display only.
+**ID-01 — Identifier type.** Each dataset, recording and audio resource identifier is a [UUID version 4 (UUIDv4)](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4). Preserve each identifier as a lowercase, hyphenated UUID string without a type prefix. Applications may add a type prefix for display only.
 
 ### Text values
 
@@ -234,21 +240,21 @@ Use JSON strings for duration and recording coordinates. Write at least one digi
 
 ### Changes to a recording or file
 
-**ID-01 — File contents.** Any change to the file contents creates a new audio resource.
+**ID-02 — File contents.** Any change to the file contents creates a new audio resource.
 
 | Rule | Action | Recording identity | Audio resource identity |
 | --- | --- | --- | --- |
-| ID-02 | Move or rename a file, or make a byte-identical copy | Unchanged | Unchanged |
-| ID-03 | Correct metadata in SoundHub only | Unchanged | Unchanged |
-| ID-04 | Correct a timestamp in the file header | Unchanged | New resource |
-| ID-05 | Convert the complete file without loss | Unchanged | New resource with the same samples |
-| ID-06 | Resample the complete recording and preserve its timeline | Unchanged | New resource with different samples |
+| ID-03 | Move or rename a file, or make a byte-identical copy | Unchanged | Unchanged |
+| ID-04 | Correct metadata in SoundHub only | Unchanged | Unchanged |
+| ID-05 | Correct a timestamp in the file header | Unchanged | New resource |
+| ID-06 | Convert the complete file without loss | Unchanged | New resource with the same samples |
+| ID-07 | Resample the complete recording and preserve its timeline | Unchanged | New resource with different samples |
 
 See [Audio transformations](#audio-transformations) for the conditions under which an output represents the same recording. See [Clips](#clips) for extracts.
 
-**ID-07 — Independent contributions.** Independent contributions of the same file can have separate recording and audio resource identities. Matching file contents alone do not require contributors to merge records.
+**ID-08 — Independent contributions.** Independent contributions of the same file can have separate recording and audio resource identities. Matching file contents alone do not require contributors to merge records.
 
-**ID-08 — Duplicate detection.** Applications decide whether and how to detect duplicates. The standard preserves established identities. It does not require applications to check that audio content is unique across contributions.
+**ID-09 — Duplicate detection.** Applications decide whether and how to detect duplicates. The standard preserves established identities. It does not require applications to check that audio content is unique across contributions.
 
 [Open question about metadata history](../../QUESTIONS.md#recordings-and-audio)
 
@@ -312,6 +318,16 @@ Capture **coordinates** describe where the recorder captured the audio.
 - Governance determines who may share or receive audio or its metadata.
 
 **AV-04 — Resource metadata.** A contributor can share resource metadata without granting access to the audio or disclosing where copies are stored.
+
+**AV-05 — Unrestricted fields.** These fields are unrestricted, as [PERM-08](../../governance-standard/docs/governance.md#permission) describes. All other fields are restricted.
+
+| Object | Unrestricted fields |
+| --- | --- |
+| Dataset | `id`, `name`, `description` |
+| Recording | `id`, `source_dataset_id` |
+| Audio resource | `id`, `recording_id`, `sample_rate`, `channel_count` |
+
+Contributors choose a dataset's name and description knowing that they are unrestricted. Any other field can be unrestricted only if applications need it to identify, link or play something, and it reveals nothing about the place, time, people or content. The sample count is restricted because, with the sample rate, it gives the duration.
 
 [Open question about metadata retention and access when audio becomes unavailable](../../QUESTIONS.md#recordings-and-audio)
 
