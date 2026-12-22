@@ -37,35 +37,40 @@ PROV and ODRL are general. They do not define listening to a recording, or permi
 
 ## Python package
 
-`soundhub-governance-standard` reads governance agreements and reports which metadata a party may use. It supports an earlier version of the draft. See the [differences](docs/governance.md#reference-implementation).
+`soundhub-governance-standard` reads governance agreements. It reports which metadata fields a party may view, and whether a party may listen to audio or annotate it. See [what it leaves to your application](docs/governance.md#reference-implementation).
 
 ### Example
 
 ```python
 from datetime import UTC, datetime
 
-from soundhub_governance_standard import VIEW, permitted_fields, read_agreement
+from soundhub_governance_standard import LISTEN, is_permitted, permitted_fields, read_agreement
 
 versions = [read_agreement(document) for document in documents]
+now = datetime.now(UTC)
 fields = permitted_fields(
     versions,
     party=project,
-    activity=VIEW,
-    resource=dataset,
+    entity=dataset,
     field_definitions=definitions,
-    at=datetime.now(UTC),
+    at=now,
 )
+may_listen = is_permitted(versions, party=project, activity=LISTEN, entity=dataset, at=now)
 ```
 
-`documents` holds the JSON text of every version of one agreement. `field_definitions` identifies the version of the standard or vocabulary that your data uses. An empty result means that the agreement gives no permission.
+`documents` holds the JSON text of every version of one agreement. `field_definitions` identifies the version of the standard or vocabulary that your data uses. An empty result means that the agreement gives no permission to view those fields. The party may still have permission to listen or annotate.
+
+Use `ANNOTATE` in place of `LISTEN` to ask about annotating. `is_permitted` raises an error for viewing, because that depends on the field. It also raises an error for retracting, because an agreement does not decide that. Only the person who contributed an annotation [may retract it](docs/governance.md#permission), and your application must check who that is.
+
+`version_in_effect(versions, at)` returns the version that applies at a given time, or `None`.
 
 `read_agreement` raises an error for a document it cannot support. If it rejects any version, do not evaluate the others. The rejected version could withdraw a permission.
 
-The [worked example](examples/project-permissions.md) has three versions of an agreement and the expected answers.
+The [worked example](examples/owl-correction.md) has four versions of an agreement and the expected answers.
 
 ### Limits
 
 - The package rejects any term outside the supported profile, including prohibitions, purposes and expiry dates.
 - It evaluates one agreement at a time.
 - It cannot check who issued an agreement or whether a later version is missing.
-- It lists the permitted fields. Your application must keep filters and summaries from revealing the others.
+- It lists the fields that the agreement permits. It does not add the [unrestricted fields](docs/governance.md#permission). Your application must keep filters and summaries from revealing the others.

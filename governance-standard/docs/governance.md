@@ -129,7 +129,7 @@ A **condition** specifies when a permission applies. The draft can express only 
 - A change to the terms creates a new version of the same agreement.
 - Agreement versions are independent of versions of the governance standard.
 
-**AGR-04 — Dates.** Each version states when it was issued, which is when a party issued this version of the document. It also states when its terms take effect, if known. For example, an old letter may have no date. If the effective date is unknown, leave it out.
+**AGR-04 — Dates.** Each version states when it was issued, which is when a party issued this version of the document. It also states when its terms take effect, if known. For example, an old letter may have no date. If the effective date is unknown, leave it out. If the parties agree only a date, use the start of that day in the time zone that they agree.
 
 **AGR-05 — Version in effect.**
 
@@ -217,8 +217,8 @@ Provenance describes what happened, using these relations from [PROV](https://ww
 | `uid` | ODRL | The identifier of this version. No other version has the same identifier. |
 | `isVersionOf` | Profile | The identifier of the agreement. It is the same in every version. The term is a kind of `prov:specializationOf`. |
 | `profile` | ODRL | The version of the SoundHub profile that the agreement uses. |
-| `issued` | Profile | When the party issued this version, with the date, time and UTC offset. |
-| `effective` | Profile | When this version takes effect, with the date, time and UTC offset. Leave it out if it is unknown. |
+| `issued` | Profile | When the party issued this version, with the date, the time to the second, with up to six decimal places, and the UTC offset, such as `2026-02-20T00:00:00Z`. |
+| `effective` | Profile | When this version takes effect, in the same form as `issued`. Leave it out if it is unknown. |
 | `fieldDefinitions` | Profile | The version of the standard or vocabulary that defines the field names. |
 | `permission` | ODRL | The permissions that this version gives. |
 | `assigner` | ODRL | The party that gives the permission. |
@@ -230,7 +230,15 @@ Every name in the table is required, except `effective`.
 
 #### Reference implementation
 
-The [Python package](../README.md) is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. It supports the terms in [DOC-05](#document-format) as profile `0.1.0.dev1` defines them. That profile does not include listening, annotating or the time of issue, so the package cannot tell when a new version cancels a scheduled one. It also requires an effective date and a `completeness` statement, which this specification does not. It identifies viewing as `https://example.org/governance/view`. The permanent web address of the profile remains open.
+The [Python package](../README.md) is `soundhub-governance-standard`. Its import name is `soundhub_governance_standard`. It reads the documents that [DOC-05](#document-format) describes and accepts only the profile `https://example.org/governance/0.1.0.dev2`. It finds the version in effect, the metadata fields that a party may view and whether a party may listen or annotate. The permanent web address of the profile remains open.
+
+The application must do the rest:
+
+- Work out which agreement covers an entity ([ENT-01 to ENT-03](#entities)). The package compares only the identifier of the `target`.
+- Apply the unrestricted fields ([PERM-08](#permission)). The package does not know which fields are unrestricted.
+- Decide whether a person contributed the annotation that they want to retract ([PERM-06](#permission)).
+
+The package rejects two versions with the same `issued` time, because their order is unknown.
 
 **DOC-06 — Published specification.**
 
@@ -257,6 +265,5 @@ These topics are part of the intended standard. This draft leaves them out until
 ## Related material
 
 - [Example: correcting an owl identification](../examples/owl-correction.md)
-- [Example for the current Python package](../examples/project-permissions.md)
 - Drafts outside this specification: [later topics](later-topics.md), [withdrawal](withdrawal-draft.md) and the [wolf classifier example](../examples/wolf-classifier-draft.md)
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)

@@ -1,11 +1,14 @@
 import json
 import re
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field, model_validator
 
-VIEW = "https://example.org/governance/view"
+VIEW = "https://example.org/soundhub/view"
+LISTEN = "https://example.org/soundhub/listen"
+ANNOTATE = "https://example.org/soundhub/annotate"
+RETRACT = "https://example.org/soundhub/retract"
 
 Context = tuple[
     Literal["http://www.w3.org/ns/odrl.jsonld"],
@@ -21,7 +24,9 @@ def parse_date_time(value):
     return datetime.fromisoformat(value)
 
 
-EffectiveTime = Annotated[AwareDatetime, BeforeValidator(parse_date_time)]
+IssuedTime = Annotated[AwareDatetime, BeforeValidator(parse_date_time)]
+# The validator rejects an explicit JSON null. Only an omitted date is None.
+EffectiveTime = Annotated[AwareDatetime | None, BeforeValidator(parse_date_time)]
 Identifier = Annotated[str, Field(pattern=r"^[A-Za-z][A-Za-z0-9+.-]*:\S+$")]
 
 
@@ -31,19 +36,28 @@ class Term(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
 
-class Activity(Term):
-    id: Literal["https://example.org/governance/view"] = Field(alias="@id")
-
-
-class CoveredFields(Term):
-    left_operand: Literal["https://example.org/governance/metadataField"] = Field(alias="leftOperand")
+class FieldList(Term):
+    left_operand: Literal["https://example.org/soundhub/metadataField"] = Field(alias="leftOperand")
     operator: Literal["isAnyOf"]
     right_operand: tuple[Annotated[str, Field(min_length=1)], ...] = Field(alias="rightOperand", min_length=1)
 
 
+class Activity(Term):
+    id: Literal[VIEW, LISTEN, ANNOTATE] = Field(alias="@id")
+
+
 class Action(Term):
     activity: Activity = Field(alias="rdf:value")
-    refinement: tuple[CoveredFields]
+    # A document that includes a refinement must give exactly one. Only an omitted one is empty.
+    refinement: tuple[FieldList] = ()
+
+    @model_validator(mode="after")
+    def require_fields_only_to_view(self) -> Self:
+        if self.activity.id == VIEW and not self.refinement:
+            raise ValueError("Permission to view needs a list of metadata fields")
+        if self.activity.id != VIEW and self.refinement:
+            raise ValueError("Only permission to view can list metadata fields")
+        return self
 
 
 class Permission(Term):
@@ -60,10 +74,10 @@ class Agreement(Term):
     type: Literal["Agreement"] = Field(alias="@type")
     uid: Identifier
     is_version_of: Identifier = Field(alias="isVersionOf")
-    profile: Literal["https://example.org/governance/0.1.0.dev1"]
-    effective: EffectiveTime
+    profile: Literal["https://example.org/governance/0.1.0.dev2"]
+    issued: IssuedTime
+    effective: EffectiveTime = None
     field_definitions: Identifier = Field(alias="fieldDefinitions")
-    completeness: Literal["complete"]
     permission: tuple[Permission, ...]
 
 
