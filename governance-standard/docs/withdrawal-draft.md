@@ -14,7 +14,7 @@ The word "withdraw" has been used for several events. This file covers the first
 | --- | --- | --- |
 | **Withdrawal of permission** | A party ends a permission that it gave. | This file, and [WITH-01](governance.md#withdrawal) |
 | Withdrawal of a recording or dataset | A steward excludes it from new work in every project. | SoundHub App. The standard does not define it. |
-| Scientific retraction | A contributor no longer stands by an assertion. | [RET-01](../../data-standard/docs/annotations.md#retraction) |
+| Scientific retraction | A contributor no longer stands by an annotation or assessment. | [RET-01](../../data-standard/docs/annotations.md#retraction) |
 | Expiry | A permission reaches its end date. | [Conditions](later-topics.md#conditions) |
 
 ## What the agreement should state
@@ -25,7 +25,7 @@ Proposed. Each row is a question that an agreement answers before anyone relies 
 | --- | --- |
 | Activity in progress | Must it stop, or may it finish? |
 | Copies that a recipient holds | May the recipient keep them, or must it delete them? |
-| Annotations and detections | May the recipient keep, use and share them? |
+| Annotations, including detections, and assessments | May the recipient keep, use and share them? |
 | A model trained with the data | May the recipient keep it, run it on new data, train it further or share it? |
 | Exports already shared | Must the recipient be told? May it continue to use them? |
 | Credit and other obligations | Which ones continue? |

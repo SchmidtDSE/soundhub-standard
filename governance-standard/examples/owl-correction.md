@@ -77,12 +77,13 @@ These answers are for 10 May, under version 1.
 | --- | --- | --- |
 | On 10 May, may Jordan annotate A1 for Forest Survey? | Yes. | [ACT-01](../docs/governance.md#activities), [PARTY-04](../docs/governance.md#people-and-groups) |
 | May Regional Mapping see that Jordan identified a Barred Owl? | Yes. The annotation is part of A1, and Regional Mapping may view `identification`. | [ENT-03](../docs/governance.md#entities) |
+| May Regional Mapping see that it was Jordan? | No. The terms do not list `reviewer`. | [PERM-03](../docs/governance.md#permission), [FIELD-01](../../data-standard/docs/annotations.md#metadata-fields) |
 | On 25 May, may Forest Survey annotate A1? | No. Version 3 gives no permission to annotate. | [AGR-05](../docs/governance.md#agreements-and-versions), [WITH-01](../docs/governance.md#withdrawal) |
 | On 25 May, may Jordan retract the Barred Owl identification? | Yes. A contributor can always retract their own annotation. | [PERM-06](../docs/governance.md#permission) |
 | On 25 May, may Jordan replace it with another identification? | No. That needs permission to annotate. | [PERM-06](../docs/governance.md#permission) |
 | On 25 May, may Jordan retract the Spotted Owl detection? | No. Jordan did not contribute it. | [PERM-06](../docs/governance.md#permission) |
-| Does withdrawing permission to annotate retract Jordan's annotations? | No. | [WITH-03](../docs/governance.md#withdrawal) |
-| Does the retraction show that no owl called? | No. | [RET-02](../../data-standard/docs/annotations.md#retraction) |
+| Does withdrawing permission to annotate retract Jordan's annotation and assessment? | No. | [WITH-03](../docs/governance.md#withdrawal) |
+| Does the retraction show that no owl called? | No. | [DET-01](../../data-standard/docs/annotations.md#limits-of-non-detection) |
 
 ### Versions of the agreement
 
@@ -174,7 +175,6 @@ Suppose that Jordan's Barred Owl annotation also had its own agreement on 15 May
 
 Both agreements must permit the use ([ENT-01](../docs/governance.md#entities)).
 
-## What the example shows is missing
+## The records in this example
 
-- **Fields for detections and annotations.** An agreement lists the fields that a group may view. The data standard does not define fields for detections or annotations yet, so `identification` is a placeholder.
-- **The content of an annotation.** The record shows which entities Jordan's annotations came from. It does not show that one is a disagreement and the other is a Barred Owl. The data standard must define that.
+The data standard defines the detection, the review, and Jordan's assessment and annotation. Its [own example](../../data-standard/examples/owl-history.md) gives their contents, such as the disagreement and the Barred Owl. It also gives the [names that an agreement can list](../../data-standard/docs/annotations.md#metadata-fields), including `identification` and `reviewer`.

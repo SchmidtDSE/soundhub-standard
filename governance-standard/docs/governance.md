@@ -50,9 +50,9 @@ An **entity** is a thing with some fixed aspects, such as a dataset or an audio 
 
 **ENT-02 — Representations.** An entity represents another when it contains the complete content of the other in a particular form, such as a file format. By default, an agreement that covers an entity also covers what represents it. For example, an agreement for a dataset covers its recordings and the audio files that represent them. An extract represents only the part that it covers. The term is `https://example.org/soundhub/represents`. It is a kind of `prov:alternateOf`.
 
-**ENT-03 — Detections and annotations.** Detections and annotations about a recording are parts of that recording. By default, the agreement that covers the recording also covers them. They can have their own agreement, as [ENT-01](#entities) describes for any part. A model trained with a recording, or a report that uses it, is not part of it.
+**ENT-03 — Annotations and assessments.** Annotations of a recording, including detections, and assessments of them are parts of that recording. By default, the agreement that covers the recording also covers them. They can have their own agreement, as [ENT-01](#entities) describes for any part. A model trained with a recording, or a report that uses it, is not part of it.
 
-**ENT-04 — Terms for derived entities.** The source agreement specifies which of its terms extend to derived entities. Derivation alone does not make every source term apply. The [document format](#document-format) cannot express these terms yet. Until it can, an agreement gives no permission for derived entities. [PERM-03](#permission) still applies to any metadata field that a derived entity reveals. Parts of the dataset, including detections and annotations, are not derived entities in this sense. The dataset's agreement covers them by default.
+**ENT-04 — Terms for derived entities.** The source agreement specifies which of its terms extend to derived entities. Derivation alone does not make every source term apply. The [document format](#document-format) cannot express these terms yet. Until it can, an agreement gives no permission for derived entities. [PERM-03](#permission) still applies to any metadata field that a derived entity reveals. Parts of the dataset, including annotations and assessments, are not derived entities in this sense. The dataset's agreement covers them by default.
 
 ### People and groups
 
@@ -97,12 +97,12 @@ The vocabulary defines these activities so far:
 | --- | --- | --- | --- |
 | View | `https://example.org/soundhub/view` | A person reads an entity's metadata. | The listed metadata fields, including when they are sorted, filtered or summarised. |
 | Listen | `https://example.org/soundhub/listen` | A person hears an entity's audio. | The audio, and what it reveals under [PERM-04](#permission). |
-| Annotate | `https://example.org/soundhub/annotate` | A person records an [annotation](../../data-standard/docs/annotations.md#annotations-and-observations) about audio, a detection or another annotation. | Adding annotations, including [corrections](../../data-standard/docs/annotations.md#corrections-and-retraction). |
-| Retract | `https://example.org/soundhub/retract` | A contributor records that they no longer stand by their own annotation. See [RET-01](../../data-standard/docs/annotations.md#retraction). | Needs no permission. See [PERM-06](#permission). |
+| Annotate | `https://example.org/soundhub/annotate` | A person records an [annotation or an assessment](../../data-standard/docs/annotations.md#annotations). | Adding annotations and assessments, including [corrections](../../data-standard/docs/annotations.md#corrections-and-retraction). |
+| Retract | `https://example.org/soundhub/retract` | A contributor records that they no longer stand by their own annotation or assessment. See [RET-01](../../data-standard/docs/annotations.md#retraction). | Needs no permission. See [PERM-06](#permission). |
 
 Each permission applies to members of the receiving party, inside an application that applies the terms. No permission includes another. For example, permission to annotate does not include permission to listen or to view. None includes downloading, sharing outside the party or training a model.
 
-A model's detection rule can also produce an annotation. That is part of running the model. It is not annotating.
+A model run can also produce an annotation, called a detection. That is part of running the model. It is not annotating.
 
 The `action` in an agreement points to view, listen or annotate. Each of these identifiers is both a subclass of `prov:Activity` and an instance of `odrl:Action`. This is deliberate, and OWL 2 allows it. ODRL requires each new action to name a broader action with `includedIn`. For these activities, it is `odrl:use`. Retract is only a subclass of `prov:Activity`, because no agreement gives permission for it.
 
@@ -150,7 +150,7 @@ A **condition** specifies when a permission applies. The draft can express only 
 
 **PERM-05 — Location information.** When known, preserve the distinction between an unknown location, a location that a party withheld and a location shared at reduced precision.
 
-**PERM-06 — Retracting an annotation.** A contributor can always retract their own annotation, even after a party withdraws permission to annotate. Retracting is the only activity that needs no permission. It gives no permission to view, listen or annotate. Replacing the annotation is a correction and needs permission to annotate.
+**PERM-06 — Retracting.** A contributor can always retract their own annotation or assessment, even after a party withdraws permission to annotate. Retracting is the only activity that needs no permission. It gives no permission to view, listen or annotate. Replacing it is a correction and needs permission to annotate.
 
 **PERM-07 — Compliance.** Governance terms remain in effect even when an application cannot evaluate them, verify compliance or enforce them. Parties remain responsible for complying with the terms that apply to them.
 
@@ -236,7 +236,7 @@ The application must do the rest:
 
 - Work out which agreement covers an entity ([ENT-01 to ENT-03](#entities)). The package compares only the identifier of the `target`.
 - Apply the unrestricted fields ([PERM-08](#permission)). The package does not know which fields are unrestricted.
-- Decide whether a person contributed the annotation that they want to retract ([PERM-06](#permission)).
+- Decide whether a person contributed the annotation or assessment that they want to retract ([PERM-06](#permission)).
 
 The package rejects two versions with the same `issued` time, because their order is unknown.
 
