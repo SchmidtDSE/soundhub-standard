@@ -41,10 +41,10 @@ flowchart TD
 
 ### JSON objects and conformance
 
-The dataset and recording tables below follow the [dataset schema](../schemas/dataset.schema.json) and [recording schema](../schemas/recording.schema.json). Each schema defines a single object. Both use the [shared definitions](../schemas/common.schema.json). The audio resource object has no schema yet.
+The dataset, recording and audio resource tables below follow the [dataset schema](../schemas/dataset.schema.json), [recording schema](../schemas/recording.schema.json) and [audio resource schema](../schemas/audio_resource.schema.json). Each schema defines a single object. All three use the [shared definitions](../schemas/common.schema.json).
 
 - Supply only the properties defined for each object. This rule also applies to nested objects. Omit unknown optional values. Explicit JSON `null` is invalid.
-- The schemas check required properties, text, UUIDs and filenames. They also check timestamp notation and the notation, range and precision of decimal values.
+- The schemas check required properties, text, UUIDs and filenames. They also check timestamp notation, checksum notation, sample rates, counts and the notation, range and precision of decimal values.
 - Full conformance also requires the written rules. Check calendar dates and named time zones as specified in REC-03. An invalid date, time or zone identifier is an error. A warning alone does not invalidate an object.
 
 An individual object cannot establish global uniqueness or continuity of identity across changes.
@@ -126,11 +126,12 @@ An **audio resource** is a particular representation of a complete recording. Pa
 | `id` | Identifier | Yes | The stable UUID that identifies this version of the file. |
 | `recording_id` | Identifier | Yes | The UUID of the recording that the audio resource represents. |
 | `sha256` | string | No | The SHA-256 checksum of the complete file, including its header. |
-| `sample_rate` | integer | No | The number of samples per second per channel. |
+| `sample_rate` | number | No | The number of samples per second per channel. |
 | `sample_count` | integer | No | The number of samples per channel. |
 | `channel_count` | integer | No | The number of audio channels. |
 
-- Write the sample rate, sample count and channel count as positive whole numbers.
+- Write the sample rate as a positive number. It can have a fraction, such as `5512.5`.
+- Write the sample count and channel count as positive whole numbers.
 - The object cannot yet state the channel layout, which is the arrangement of the audio channels. It also cannot state links to other audio resources or which resource is the original.
 
 **RES-02 — Original resource.**

@@ -3,36 +3,25 @@
 import argparse
 import json
 from pathlib import Path
+from typing import Union
 
 from pydantic import TypeAdapter
 
-from soundhub_data_standard import Dataset, Recording
+from soundhub_data_standard import AudioResource, Dataset, Recording
 
 ROOT = Path(__file__).resolve().parents[1]
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
+ENTITIES = {"dataset": Dataset, "recording": Recording, "audio_resource": AudioResource}
 
 
 def generate_schemas():
-    dataset = TypeAdapter(Dataset).json_schema()
-    recording = TypeAdapter(Recording).json_schema()
-    shared = {}
-    for name, definition in dataset["$defs"].items():
-        if name in recording["$defs"]:
-            if definition != recording["$defs"][name]:
-                raise ValueError(f"Conflicting definitions for {name}")
-            shared[name] = definition
-
-    shared_refs = {f"#/$defs/{name}" for name in shared}
-    for schema in (dataset, recording):
-        for name in shared:
-            del schema["$defs"][name]
-        if not schema["$defs"]:
-            del schema["$defs"]
-        for field in schema["properties"].values():
-            if field.get("$ref") in shared_refs:
-                field["$ref"] = "common.schema.json" + field["$ref"]
-
-    return {"common": {"$defs": shared}, "dataset": dataset, "recording": recording}
+    # One schema for all the entities lets Pydantic collect the definitions they share.
+    combined = TypeAdapter(Union[*ENTITIES.values()]).json_schema(
+        ref_template="common.schema.json#/$defs/{model}"
+    )
+    definitions = combined["$defs"]
+    schemas = {name: definitions.pop(entity.__name__) for name, entity in ENTITIES.items()}
+    return {"common": {"$defs": definitions}, **schemas}
 
 
 def main():

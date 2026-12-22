@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The stable UUID that identifies this version of the file."
+    },
+    "recording_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the recording that the audio resource represents."
+    },
+    "sha256": {
+      "description": "The SHA-256 checksum of the complete file, including its header.",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "sample_rate": {
+      "description": "The number of samples per second per channel.",
+      "exclusiveMinimum": 0,
+      "title": "Sample Rate",
+      "type": "number"
+    },
+    "sample_count": {
+      "description": "The number of samples per channel.",
+      "exclusiveMinimum": 0,
+      "title": "Sample Count",
+      "type": "integer"
+    },
+    "channel_count": {
+      "description": "The number of audio channels.",
+      "exclusiveMinimum": 0,
+      "title": "Channel Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "id",
+    "recording_id"
+  ],
+  "title": "AudioResource",
+  "type": "object"
+}
