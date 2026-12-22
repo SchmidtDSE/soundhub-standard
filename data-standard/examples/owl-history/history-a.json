@@ -1,0 +1,44 @@
+{
+  "reviews": [
+    {
+      "id": "dafd7460-ee10-457b-a067-f0e6b08c8a27",
+      "protocol": {
+        "id": "5e993d70-cea9-48a2-9a59-72cad5baf215",
+        "version": "1"
+      },
+      "reviewer_id": "4d1e8a72-6b3c-4f59-9e0d-5a7c2b8f3e02",
+      "acting_for": "b7a1d3c4-91f2-4e0b-a7d8-1c2e3f4a5b01",
+      "reviewed_at": {
+        "datetime": "2026-05-17T09:00:00Z"
+      },
+      "audio_examined": [
+        {
+          "audio_resource_id": "c1f5e0a7-3d42-4b86-9a17-6e2d8b4f0c15",
+          "start_seconds": "12.0",
+          "end_seconds": "15.0"
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "7c2f5c87-eadf-4452-8918-d5cdbc6e4668",
+      "review_id": "dafd7460-ee10-457b-a067-f0e6b08c8a27",
+      "assessed_annotation_id": "00bb6d28-9199-4c09-97c0-a089378249fa",
+      "judgement": "uncertain",
+      "supersedes": [
+        "e1c4f580-5f15-45e5-8c35-61e401e788fe"
+      ]
+    }
+  ],
+  "retractions": [
+    {
+      "id": "6289194e-c3d5-4f48-83e8-98498bb1d8d3",
+      "retracted_id": "f099ef01-12cf-4962-95b2-9faf8e82b225",
+      "retracted_by": "4d1e8a72-6b3c-4f59-9e0d-5a7c2b8f3e02",
+      "retracted_at": {
+        "datetime": "2026-05-17T09:00:00Z"
+      }
+    }
+  ]
+}

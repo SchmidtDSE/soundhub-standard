@@ -1,0 +1,169 @@
+{
+  "recordings": [
+    {
+      "id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+      "source_dataset_id": "8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "duration_seconds": "30.000"
+    }
+  ],
+  "audio_resources": [
+    {
+      "id": "c1f5e0a7-3d42-4b86-9a17-6e2d8b4f0c15",
+      "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+      "sample_rate": 48000,
+      "sample_count": 1440000,
+      "channel_count": 1
+    }
+  ],
+  "taxonomy_versions": [
+    {
+      "id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+      "version": "2.4",
+      "name": "BirdNET 2.4 classes, three owls only",
+      "prepared_by": "SoundHub",
+      "concepts": [
+        {
+          "id": "317392b4-74ac-40bf-a4da-d63ef43b8e47",
+          "labels": [
+            {
+              "text": "Strix occidentalis",
+              "type": "scientific"
+            },
+            {
+              "text": "Spotted Owl",
+              "type": "common",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "730a9b6e-afc2-4d28-b634-e2dc647c42b4",
+          "labels": [
+            {
+              "text": "Strix varia",
+              "type": "scientific"
+            },
+            {
+              "text": "Barred Owl",
+              "type": "common",
+              "language": "en"
+            }
+          ]
+        },
+        {
+          "id": "ac053e82-77d4-43a2-bc5a-be45041d512b",
+          "labels": [
+            {
+              "text": "Bubo virginianus",
+              "type": "scientific"
+            },
+            {
+              "text": "Great Horned Owl",
+              "type": "common",
+              "language": "en"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "86f099e3-a0fa-4cae-8f1b-41101d1cfc84",
+      "model_name": "BirdNET",
+      "model_version": "2.4",
+      "settings": {
+        "window_overlap": "0.0"
+      },
+      "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+      "taxonomy_version": "2.4",
+      "rule": {
+        "minimum_score": "0.1"
+      },
+      "started_at": {
+        "datetime": "2026-05-09T00:00:00Z"
+      },
+      "inputs": [
+        {
+          "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+          "audio_resource_id": "c1f5e0a7-3d42-4b86-9a17-6e2d8b4f0c15"
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "00bb6d28-9199-4c09-97c0-a089378249fa",
+      "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+      "segment": {
+        "start_seconds": "12.0",
+        "end_seconds": "15.0"
+      },
+      "concept": {
+        "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+        "taxonomy_version": "2.4",
+        "concept_id": "317392b4-74ac-40bf-a4da-d63ef43b8e47"
+      },
+      "score": "0.948",
+      "run_id": "86f099e3-a0fa-4cae-8f1b-41101d1cfc84"
+    },
+    {
+      "id": "20cbb351-0089-4559-83ae-87ede50a7c9d",
+      "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+      "segment": {
+        "start_seconds": "21.0",
+        "end_seconds": "24.0"
+      },
+      "concept": {
+        "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+        "taxonomy_version": "2.4",
+        "concept_id": "ac053e82-77d4-43a2-bc5a-be45041d512b"
+      },
+      "score": "0.412",
+      "run_id": "86f099e3-a0fa-4cae-8f1b-41101d1cfc84"
+    },
+    {
+      "id": "f099ef01-12cf-4962-95b2-9faf8e82b225",
+      "review_id": "46a464fc-c4f3-4985-a9c9-4a6ee4b9fb5f",
+      "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+      "segment": {
+        "start_seconds": "12.0",
+        "end_seconds": "15.0"
+      },
+      "concept": {
+        "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+        "taxonomy_version": "2.4",
+        "concept_id": "730a9b6e-afc2-4d28-b634-e2dc647c42b4"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "id": "46a464fc-c4f3-4985-a9c9-4a6ee4b9fb5f",
+      "protocol": {
+        "id": "5e993d70-cea9-48a2-9a59-72cad5baf215",
+        "version": "1"
+      },
+      "reviewer_id": "4d1e8a72-6b3c-4f59-9e0d-5a7c2b8f3e02",
+      "acting_for": "b7a1d3c4-91f2-4e0b-a7d8-1c2e3f4a5b01",
+      "reviewed_at": {
+        "datetime": "2026-05-10T09:05:00Z"
+      },
+      "audio_examined": [
+        {
+          "audio_resource_id": "c1f5e0a7-3d42-4b86-9a17-6e2d8b4f0c15",
+          "start_seconds": "10.0",
+          "end_seconds": "17.0"
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "e1c4f580-5f15-45e5-8c35-61e401e788fe",
+      "review_id": "46a464fc-c4f3-4985-a9c9-4a6ee4b9fb5f",
+      "assessed_annotation_id": "00bb6d28-9199-4c09-97c0-a089378249fa",
+      "judgement": "disagree"
+    }
+  ]
+}

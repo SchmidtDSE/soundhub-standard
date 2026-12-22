@@ -1,0 +1,66 @@
+{
+  "recordings": [
+    {
+      "id": "2bf5b7a2-98ef-4ce0-b777-9bb21329def7",
+      "source_dataset_id": "8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "contributed_filename": "nothing-found.wav"
+    },
+    {
+      "id": "711b5437-0c7c-48e6-b985-aff89b288e33",
+      "source_dataset_id": "8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "contributed_filename": "damaged.wav"
+    }
+  ],
+  "audio_resources": [
+    {
+      "id": "c15c1d90-3f29-4669-937c-7f67c7b95317",
+      "recording_id": "2bf5b7a2-98ef-4ce0-b777-9bb21329def7"
+    }
+  ],
+  "model_runs": [
+    {
+      "id": "565a469b-3b66-4c81-b33e-23430d019f0f",
+      "model_name": "BirdNET",
+      "model_version": "2.4",
+      "settings": {
+        "window_overlap": "0.0"
+      },
+      "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+      "taxonomy_version": "2.4",
+      "rule": {
+        "minimum_score": "0.5",
+        "highest_scores_per_window": 5
+      },
+      "started_at": {
+        "datetime": "2026-05-12T00:00:00Z"
+      },
+      "inputs": [
+        {
+          "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+          "audio_resource_id": "c1f5e0a7-3d42-4b86-9a17-6e2d8b4f0c15"
+        },
+        {
+          "recording_id": "2bf5b7a2-98ef-4ce0-b777-9bb21329def7",
+          "audio_resource_id": "c15c1d90-3f29-4669-937c-7f67c7b95317"
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "b2f9ed50-9a33-424b-a7e2-aa65c07107ff",
+      "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+      "segment": {
+        "start_seconds": "12.0",
+        "end_seconds": "15.0"
+      },
+      "concept": {
+        "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+        "taxonomy_version": "2.4",
+        "concept_id": "317392b4-74ac-40bf-a4da-d63ef43b8e47"
+      },
+      "score": "0.948",
+      "run_id": "565a469b-3b66-4c81-b33e-23430d019f0f"
+    }
+  ]
+}

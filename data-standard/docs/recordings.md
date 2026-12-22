@@ -17,9 +17,9 @@ The diagram and table summarise the definitions and rules linked below. Dashed a
 ```mermaid
 flowchart TD
     A[Audio resource] -->|represents| R[Recording]
-    N[Annotation] -.->|may refer to| S[Segment]
-    N -.->|may refer directly to| R
-    X[Detection] -.->|may refer to| S
+    N[Annotation] -->|refers to| R
+    N -.->|may refer to| S[Segment]
+    X[Detection] -->|is a kind of| N
     S -->|selects an interval in| R
     R -->|belongs to exactly one| D[Source dataset]
     R -.->|at most one| P[Deployment]
@@ -177,10 +177,19 @@ A **segment** is a selection within one recording. A recording can have zero or 
 
 - Independent selections with identical bounds on the same recording describe the same segment.
 - A segment has no separate identifier.
-- A segment has no provenance of its own. See [Annotations and detections](#annotations-and-detections) for the provenance of results.
+- A segment has no provenance of its own. See [Annotations](#annotations) for the provenance of results.
 - A segment has no revision history.
 
 **SEG-02 — Audio files.** A segment needs no separate audio file.
+
+**SEG-03 — Segment object.** A record that refers to a segment names the recording and supplies a `segment` object.
+
+| Property | Type | Required? | Meaning |
+| --- | --- | --- | --- |
+| `start_seconds` | string | Yes | Elapsed time from the start of the recording. It can be `0`. |
+| `end_seconds` | string | Yes | Elapsed time from the start of the recording. It is later than the start. |
+
+Express both as [decimal strings](#decimal-strings) with up to six decimal places. Preserve the supplied precision. The object cannot state a frequency range yet.
 
 See [Segment positions and sample intervals](#segment-positions-and-sample-intervals).
 
@@ -220,10 +229,6 @@ See [Coordinates](#coordinates) and the [open questions about field context](../
 
 ## Rules across concepts
 
-### Identifiers
-
-**ID-01 — Identifier type.** Each dataset, recording and audio resource identifier is a [UUID version 4 (UUIDv4)](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4). Preserve each identifier as a lowercase, hyphenated UUID string without a type prefix. Applications may add a type prefix for display only.
-
 ### Text values
 
 **TEXT-01 — Recording and dataset text.** These rules apply to dataset names and descriptions, contributor references and contributed filenames.
@@ -237,7 +242,11 @@ Supply the contributed filename without a directory path. Reject names that cont
 
 ### Decimal strings
 
-Use JSON strings for duration and recording coordinates. Write at least one digit before the decimal point. Omit unnecessary leading zeros. If a fraction is present, use a full stop followed by one or more digits. Preserve trailing fractional zeros. Use a minus sign for negative values. Do not use a plus sign or exponent notation.
+Use JSON strings for durations, coordinates, segments and scores. Write at least one digit before the decimal point. Omit unnecessary leading zeros. If a fraction is present, use a full stop followed by one or more digits. Preserve trailing fractional zeros. Use a minus sign for negative values. Do not use a plus sign or exponent notation.
+
+### Identifiers
+
+**ID-01 — Identifier type.** Each identifier that this standard defines is a [UUID version 4 (UUIDv4)](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4). Preserve each identifier as a lowercase, hyphenated UUID string without a type prefix. Applications may add a type prefix for display only.
 
 ### Changes to a recording or file
 
@@ -272,14 +281,14 @@ See [Audio transformations](#audio-transformations) for the conditions under whi
 
 ### Segment positions and sample intervals
 
-**SEG-03 — Metadata corrections.** After a metadata correction, existing segments, annotations and detections still refer to the same recording. Correcting the recording's start time leaves each segment at the same position in the recording.
+**POS-01 — Metadata corrections.** After a metadata correction, existing segments and annotations still refer to the same recording. Correcting the recording's start time leaves each segment at the same position in the recording.
 
-**SEG-04 — Sample intervals.**
+**POS-02 — Sample intervals.**
 
 - Applications calculate the sample interval separately for each audio resource.
 - If the segment specifies a frequency range, applications determine whether the resource can represent that range.
 
-**SEG-05 — Resource and channel selection.** Changing the resource or channel selection leaves the segment and its frequency range unchanged.
+**POS-03 — Resource and channel selection.** Changing the resource or channel selection leaves the segment and its frequency range unchanged.
 
 [Open question about interval boundaries and rounding](../../QUESTIONS.md#recordings-and-audio)
 
@@ -330,16 +339,18 @@ Capture **coordinates** describe where the recorder captured the audio.
 
 Contributors choose a dataset's name and description knowing that they are unrestricted. Any other field can be unrestricted only if applications need it to identify, link or play something, and it reveals nothing about the place, time, people or content. The sample count is restricted because, with the sample rate, it gives the duration.
 
+See [Metadata fields](annotations.md#metadata-fields) for annotations and reviews.
+
 [Open question about metadata retention and access when audio becomes unavailable](../../QUESTIONS.md#recordings-and-audio)
 
-### Annotations and detections
+### Annotations
 
-An [annotation](annotations.md#annotations-and-observations) is a recorded scientific assertion about audio or its interpretation. A model detection rule can produce an annotation from a prediction.
+An [annotation](annotations.md#annotations) is a recorded claim about what is in the audio. A [detection](models.md#detection) is an annotation produced by a model run.
 
 **ANN-01 — Shared segments.**
 
-- Several annotations or detections can refer to the same segment.
-- Each annotation or detection has its own identity and provenance.
+- Several annotations can refer to the same segment.
+- Each annotation has its own identity and provenance.
 
 **ANN-02 — Recording references.** An annotation can also refer directly to a recording. A recording-level identification alone does not imply that the sound occurred throughout the recording.
 
@@ -355,4 +366,4 @@ An [annotation](annotations.md#annotations-and-observations) is a recorded scien
 ## Related material
 
 - [Open questions about recordings and audio](../../QUESTIONS.md#recordings-and-audio)
-- [Annotations](annotations.md) · [Governance](../../governance-standard/docs/governance.md)
+- [Annotations](annotations.md) · [Models and detections](models.md) · [Governance](../../governance-standard/docs/governance.md)

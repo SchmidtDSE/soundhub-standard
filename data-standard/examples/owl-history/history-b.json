@@ -1,0 +1,12 @@
+{
+  "retractions": [
+    {
+      "id": "692bf4ee-ed4f-4b88-ae81-e7cbb7f842e1",
+      "retracted_id": "f099ef01-12cf-4962-95b2-9faf8e82b225",
+      "retracted_by": "4d1e8a72-6b3c-4f59-9e0d-5a7c2b8f3e02",
+      "retracted_at": {
+        "datetime": "2026-05-25T09:00:00Z"
+      }
+    }
+  ]
+}
