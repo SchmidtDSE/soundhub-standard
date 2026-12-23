@@ -2,7 +2,7 @@
 
 [SoundHub data standard](../../README.md) · Draft for partner review
 
-The data standard defines annotations of audio, assessments of those annotations, the reviews that produce them and how to interpret later changes. Partner agreement remains open.
+The data standard defines annotations of audio, assessments of those annotations, how reviewers produce both and how to interpret later changes. Partner agreement remains open.
 
 Only the [Decision notes](#decision-notes) section records draft decisions. The overview, examples, review guidance and open questions set no requirements.
 
@@ -17,20 +17,22 @@ The diagram and table summarise the definitions and rules below. Dashed arrows s
 ```mermaid
 flowchart TD
     P[Review protocol] -->|describes| Q[Scientific question]
-    R[Review] -.->|may use| P
-    R -->|examines audio to answer| Q
-    R -.->|may produce| A[Annotation]
-    R -.->|when known| C[Audio coverage]
-    C -->|describes what was inspected in| U[Audio resource]
+    R[Reviewer] -.->|may make| A[Annotation]
+    R -->|makes| X[Assessment]
+    A -.->|may name| P
+    X -.->|may name| P
+    A -.->|when known| C[Audio examined]
+    X -.->|when known| C
+    C -->|is part of| U[Audio resource]
     U -->|represents| T[Recording]
     M[Model run] -.->|may produce| A
     A -->|identifies| K[Concept]
     K -->|belongs to| V[Taxonomy version]
     A -->|refers to| T
     A -.->|may refer to| S[Segment]
+    A -.->|may be offered in place of| A
     S -->|selects an interval in| T
-    X[Assessment] -->|judges| A
-    R -.->|may produce| X
+    X -->|judges| A
     W[Retraction] -->|withdraws| A
     W -->|or withdraws| X
 ```
@@ -39,6 +41,7 @@ flowchart TD
 | --- | --- |
 | What did the reviewer inspect? | [Audio coverage](#audio-coverage) |
 | What does a missing finding show? | [Limits of non-detection](#limits-of-non-detection) |
+| What did the reviewer offer in place of an annotation? | [Verification](#verification) |
 | How does a correction refer to earlier records? | [Corrections and retraction](#corrections-and-retraction) |
 
 ## Decision notes
@@ -55,27 +58,21 @@ An **assessment** is a reviewer's recorded opinion of an existing annotation. It
 
 **OBS-02 — Same place, different sounds.** Annotations can overlap in time and frequency. Matching boundaries or species do not establish that two annotations describe the same sound. Different species do not establish that two reviewers disagree.
 
-**OBS-03 — One source.** An annotation names a run or a review, never both. If it names neither, its source is unknown. Only a detection can have a score.
+**OBS-03 — One source.** An annotation comes from a run or from a reviewer, never both. If it names a run, it has none of the properties that describe [the reviewer's work](#the-reviewers-work). If it has neither, its source is unknown. Only a detection can have a score.
 
-#### Reviews
+#### Reviewers
 
-A **review** is an examination of audio to answer a scientific question. It describes what the reviewer assessed and which audio they inspected, when known.
+A **reviewer** is a person who makes an annotation or an assessment.
 
-**REV-01 — Links to results.** A review can produce any number of annotations and assessments, including none. Preserve the link between a review and its results when known. Annotations and assessments can exist without a review. A review alone records only that someone examined audio.
-
-##### Scientific questions
-
-The **subject** of a scientific question describes which sounds, organisms or properties the reviewer should assess. The **objective** describes what the reviewer should determine about them.
-
-**REV-02 — Scope of a review.** A review covers the same subject and objective throughout the audio inspected.
+**REV-01 — The reviewer's work.** An annotation from a person, and every assessment, can say who made it, for which group, when, with which protocol and after examining which audio. Each one says so itself, because these can differ between two results of the same task.
 
 ##### Review protocols
 
-A **review protocol**, such as a form or workflow, describes a scientific question and the instructions for answering it.
+A **review protocol**, such as a form or workflow, describes a scientific question and the instructions for answering it. The **subject** of the question describes which sounds, organisms or properties the reviewer should assess. The **objective** describes what the reviewer should determine about them.
 
-**PROT-01 — Instructions and practice.** The protocol describes what reviewers should do. The review describes what they actually did.
+**PROT-01 — Instructions and practice.** The protocol describes what reviewers should do. An annotation or assessment describes what the reviewer actually did.
 
-**PROT-02 — Identity and versions.** Each protocol has its own identity. A published version is immutable, and any change to its content requires a new version. A review that refers to a protocol identifies the version used.
+**PROT-02 — Identity and versions.** Each protocol has its own identity. A published version is immutable, and any change to its content requires a new version. An annotation or assessment that refers to a protocol identifies the version used.
 
 ##### Audio coverage
 
@@ -89,6 +86,8 @@ A **non-detection** is a reviewer's conclusion that they checked for a sound and
 
 **DET-01 — Limits of non-detection.** Missing findings, disagreement and retraction do not establish a non-detection. A non-detection does not establish that the sound did not occur or that the species was absent from the site.
 
+**DET-02 — Examining audio.** [Provenance](../../governance-standard/docs/governance.md#provenance) can say that a person listened to audio, even if they recorded no finding. That does not say which sounds they checked for, so it does not establish a non-detection.
+
 #### Provenance and interpretation
 
 **PROV-01 — Incomplete provenance.** Preserve what is known about the source of an annotation or assessment and how it was produced. Leave missing details unknown, including how much audio the reviewer inspected.
@@ -98,6 +97,14 @@ A **non-detection** is a reviewer's conclusion that they checked for a sound and
 **VERIFY-01 — Assessment of an existing annotation.** When a reviewer assesses an existing annotation, they record their judgement in an assessment that refers to it. The annotation stays unchanged. The same rule applies whether a person or a model produced the annotation.
 
 **VERIFY-02 — Reviewer judgement.** The reviewer can agree, disagree or report uncertainty without supplying a replacement identification or new boundaries.
+
+**VERIFY-03 — Annotation offered in place of another.** A reviewer who offers an annotation in place of an existing one names the existing one in `in_place_of`. For example, a reviewer rejects a Spotted Owl detection and identifies a Barred Owl instead.
+
+- The link alone does not state a judgement. The reviewer states that in an assessment.
+- The existing annotation still [stands](#changes-to-annotations-and-assessments). Only `supersedes` replaces an annotation.
+- Both annotations refer to the same recording. Their segments can differ.
+- If the reviewer later changes the annotation that they offered, the new one supersedes it and names the same existing annotation in `in_place_of`.
+- Without this link, the relationship is unknown. A shared reviewer, protocol, time or segment does not establish it.
 
 #### Corrections and retraction
 
@@ -109,7 +116,7 @@ A **non-detection** is a reviewer's conclusion that they checked for a sound and
 
 ### Records
 
-Omit any optional value that is unknown. The schemas for an [annotation](../schemas/annotation.schema.json), a [review](../schemas/review.schema.json), an [assessment](../schemas/assessment.schema.json) and a [retraction](../schemas/retraction.schema.json) check each record. They cannot check that an end is later than its start, or that a record does not supersede itself.
+Omit any optional value that is unknown. The schemas for an [annotation](../schemas/annotation.schema.json), an [assessment](../schemas/assessment.schema.json) and a [retraction](../schemas/retraction.schema.json) check each record. They cannot check that an end is later than its start, that a record does not supersede itself, or that an annotation is not offered in place of itself.
 
 #### Annotation record
 
@@ -120,20 +127,23 @@ Omit any optional value that is unknown. The schemas for an [annotation](../sche
 | `segment` | Segment | No | See [SEG-03](recordings.md#segments). Without a segment, the annotation refers to the [recording](recordings.md#annotations). |
 | `concept` | Concept reference | Yes | See [Concept reference](taxonomies.md#concept-reference). |
 | `run_id` | Identifier | No | The [model run](models.md#model-run) that produced it. |
-| `review_id` | Identifier | No | The review that produced it. |
 | `score` | Decimal string | No | The model's score, as supplied. Models use different scales, so it can be negative or greater than 1. |
+| `in_place_of` | Identifier | No | The existing annotation that the reviewer offers this one in place of. See [VERIFY-03](#verification). |
 | `supersedes` | List of identifiers | No | Earlier annotations that this one replaces. |
 
-#### Review record
+An annotation from a person can also describe [the reviewer's work](#the-reviewers-work).
+
+#### The reviewer's work
+
+An annotation from a person, and every assessment, can have these properties. See [REV-01](#reviewers).
 
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
-| `id` | Identifier | Yes | The UUID of the review. |
 | `protocol` | Object | No | The `id` and `version` of the [review protocol](#review-protocols), such as a form or workflow. |
-| `reviewer_id` | Identifier | No | The person who reviewed the audio. It identifies the person, not their name. |
-| `acting_for` | Identifier | No | The group that the person acted for. |
-| `reviewed_at` | Timestamp | No | When the reviewer submitted the answers. |
-| `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `start_seconds` and `end_seconds`, written as in a [segment](recordings.md#segments). It cannot state the channels yet. It can extend beyond the segment that an answer is about. |
+| `created_by` | Identifier | No | The reviewer. It identifies the person, not their name. |
+| `acting_for` | Identifier | No | The group that the reviewer acted for. |
+| `created_at` | Timestamp | No | When the reviewer submitted it. |
+| `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `start_seconds` and `end_seconds`, written as in a [segment](recordings.md#segments). It cannot state the channels yet. It can extend beyond the segment of the annotation. |
 
 The content of a protocol has no record yet.
 
@@ -146,8 +156,9 @@ See [Verification](#verification).
 | `id` | Identifier | Yes | The UUID of the assessment. |
 | `assessed_annotation_id` | Identifier | Yes | The annotation that the reviewer assessed. |
 | `judgement` | `agree`, `disagree` or `uncertain` | Yes | Whether the reviewer considers the annotation correct. `uncertain` means that they cannot tell. |
-| `review_id` | Identifier | No | The review that produced it. |
 | `supersedes` | List of identifiers | No | Earlier assessments that this one replaces. |
+
+An assessment can also describe [the reviewer's work](#the-reviewers-work).
 
 #### Retraction record
 
@@ -169,13 +180,12 @@ See [Verification](#verification).
 
 | Name | Record | Properties |
 | --- | --- | --- |
-| `identification` | Annotation | `id`, `recording_id`, `segment`, `concept`, `run_id`, `review_id`, `supersedes` |
-| | Assessment | `id`, `assessed_annotation_id`, `judgement`, `review_id`, `supersedes` |
-| | Review | `id`, `protocol`, `reviewed_at` |
+| `identification` | Annotation | `id`, `recording_id`, `segment`, `concept`, `run_id`, `in_place_of`, `supersedes`, `protocol`, `created_at` |
+| | Assessment | `id`, `assessed_annotation_id`, `judgement`, `supersedes`, `protocol`, `created_at` |
 | | Retraction | `id`, `retracted_id`, `retracted_at` |
 | | [Model run](models.md#model-run) | `id`, `model_name`, `model_version`, `settings`, `taxonomy_id`, `taxonomy_version`, `rule`, `started_at`, and the entries in `inputs` for recordings that the permission covers |
 | `score` | Annotation | `score` |
-| `reviewer` | Review | `reviewer_id`, `acting_for`, `audio_examined` |
+| `reviewer` | Annotation, Assessment | `created_by`, `acting_for`, `audio_examined` |
 | | Retraction | `retracted_by`, `reason` |
 
 Without permission for `identification`, a party may not learn that any of these records exists. [Compatible versions](../README.md#compatible-versions) do not add properties to these names.

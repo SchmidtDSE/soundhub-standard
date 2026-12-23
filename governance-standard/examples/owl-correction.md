@@ -177,4 +177,4 @@ Both agreements must permit the use ([ENT-01](../docs/governance.md#entities)).
 
 ## The records in this example
 
-The data standard defines the detection, the review, and Jordan's assessment and annotation. Its [own example](../../data-standard/examples/owl-history.md) gives their contents, such as the disagreement and the Barred Owl. It also gives the [names that an agreement can list](../../data-standard/docs/annotations.md#metadata-fields), including `identification` and `reviewer`.
+The data standard defines the detection, and Jordan's assessment and annotation. Its [own example](../../data-standard/examples/owl-history.md) gives their contents, such as the disagreement and the Barred Owl. It also gives the [names that an agreement can list](../../data-standard/docs/annotations.md#metadata-fields), including `identification` and `reviewer`.

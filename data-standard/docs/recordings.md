@@ -339,7 +339,7 @@ Capture **coordinates** describe where the recorder captured the audio.
 
 Contributors choose a dataset's name and description knowing that they are unrestricted. Any other field can be unrestricted only if applications need it to identify, link or play something, and it reveals nothing about the place, time, people or content. The sample count is restricted because, with the sample rate, it gives the duration.
 
-See [Metadata fields](annotations.md#metadata-fields) for annotations and reviews.
+See [Metadata fields](annotations.md#metadata-fields) for annotations and assessments.
 
 [Open question about metadata retention and access when audio becomes unavailable](../../QUESTIONS.md#recordings-and-audio)
 

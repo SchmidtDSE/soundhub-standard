@@ -22,7 +22,7 @@ Dates are in 2026 and in UTC. The recording is A1, which lasts 30 seconds.
 | Date | Event | Records |
 | --- | --- | --- |
 | 9 May | BirdNET 2.4 processes A1. Its rule accepts scores of 0.1 or more. It accepts Spotted Owl at seconds 12 to 15, with a score of 0.948, and Great Horned Owl at seconds 21 to 24, with a score of 0.412. | A model run and two annotations |
-| 10 May | Jordan, acting for Forest Survey, plays seconds 10 to 17. Jordan disagrees with the Spotted Owl detection and identifies a Barred Owl. | A review, an assessment and an annotation |
+| 10 May | Jordan, acting for Forest Survey, plays seconds 10 to 17. Jordan disagrees with the Spotted Owl detection and identifies a Barred Owl. | An assessment and an annotation |
 
 | Question | Answer | Rule |
 | --- | --- | --- |
@@ -31,9 +31,11 @@ Dates are in 2026 and in UTC. The recording is A1, which lasts 30 seconds.
 | Which Spotted Owl? | The concept in version 2.4 of the named taxonomy. The label alone would not say. | [TAX-01, CONCEPT-03](../docs/taxonomies.md#concepts-and-labels) |
 | Is it the same as GBIF's Spotted Owl? | It names GBIF entry 2497487 as related. That does not establish that both include exactly the same owls. | [CONCEPT-04](../docs/taxonomies.md#concepts-and-labels) |
 | What does Jordan conclude? | The Spotted Owl detection is incorrect. The sound at seconds 12 to 15 is a Barred Owl. | [Records](../docs/annotations.md#records) |
-| Which interval did Jordan assess? | Seconds 12 to 15. Playing seconds 10 to 17 gave context and did not change it. | [Review record](../docs/annotations.md#review-record) |
+| Which detection does Jordan offer Barred Owl in place of? | The Spotted Owl detection. The Barred Owl annotation names it in `in_place_of`. | [VERIFY-03](../docs/annotations.md#verification) |
+| Which interval did Jordan assess? | Seconds 12 to 15. Playing seconds 10 to 17 gave context and did not change it. | [The reviewer's work](../docs/annotations.md#the-reviewers-work) |
+| Who assessed it, when and what did they play? | Jordan, for Forest Survey, on 10 May, after playing seconds 10 to 17. The assessment and the Barred Owl annotation each say so. | [REV-01](../docs/annotations.md#reviewers) |
 | Did Jordan assess the Great Horned Owl detection? | No. Nothing refers to it. | [Assessment record](../docs/annotations.md#assessment-record) |
-| What did the form ask? | Whether the Spotted Owl detection is correct and, if not, which class made the sound. The review names version 1 of the form. The standard has no record for its content yet. | [PROT-02](../docs/annotations.md#review-protocols) |
+| What did the form ask? | Whether the Spotted Owl detection is correct and, if not, which class made the sound. The assessment and the annotation both name version 1 of the form. The standard has no record for its content yet. | [PROT-02](../docs/annotations.md#review-protocols) |
 | Does the disagreement show that no Spotted Owl called? | No. | [DET-01](../docs/annotations.md#limits-of-non-detection) |
 
 ## Two endings
@@ -42,7 +44,7 @@ Dates are in 2026 and in UTC. The recording is A1, which lasts 30 seconds.
 | --- | --- | --- |
 | Date | 17 May | 25 May |
 | Event | Jordan plays seconds 12 to 15 again and can no longer tell whether the detection is correct. | Jordan still considers the detection incorrect, but can no longer name the call. |
-| Records added | A second review. An assessment of "uncertain" that supersedes "disagree". A retraction of the Barred Owl identification. | A retraction of the Barred Owl identification |
+| Records added | An assessment of "uncertain" that supersedes "disagree". A retraction of the Barred Owl identification. | A retraction of the Barred Owl identification |
 
 | Question | History A | History B | Rule |
 | --- | --- | --- | --- |
@@ -66,9 +68,11 @@ The second run used the same model on 12 May. Its rule accepts a score of 0.5 or
 | Jordan disagreed with the first run's Spotted Owl detection. Has Jordan assessed the second run's? | No. | [Assessment record](../docs/annotations.md#assessment-record) |
 | Suppose that only the Spotted Owl detection of the first run is shared. Can a reader tell? | No. The standard has no way to say this yet. | [RUN-03](../docs/models.md#model-run) |
 | `damaged.wav` has no detections. What does that say about owls? | Nothing. Neither run lists it. The model may have failed, or nobody may have tried. | [RUN-03](../docs/models.md#model-run) |
-| Suppose that Jordan's first review is missing from the records. Who identified the Barred Owl? | Unknown. The identification still stands and still names the missing review. | [PROV-01](../docs/annotations.md#provenance-and-interpretation) |
+| Suppose that Jordan rejected both detections, one after the other, and offered an annotation in place of each. Which belongs to which? | Each annotation names its own detection in `in_place_of`. The same reviewer, form and day would not say. | [VERIFY-03](../docs/annotations.md#verification) |
+| Suppose that Jordan later changes only Barred Owl to Great Horned Owl. What is added? | One annotation. It supersedes Barred Owl and names the same Spotted Owl detection in `in_place_of`. The disagreement stays as it was. | [VERIFY-03, COR-01](../docs/annotations.md#rules-across-concepts) |
+| Suppose that the Barred Owl annotation does not say who created it. Who identified the Barred Owl? | Unknown, even though Jordan made the assessment. The annotation still stands, and still names the detection that it was offered in place of. | [PROV-01](../docs/annotations.md#provenance-and-interpretation) |
 
 ## Tracing in both directions
 
-- **Back** — From the Barred Owl identification to its review, then to the audio played and the assessment in that review, which names the detection. From the detection to its run, then to the audio resource and recording A1.
-- **Forward** — From A1 to the runs that processed it, their detections, the reviews that assessed them and the resulting annotations.
+- **Back** — From the Barred Owl identification to the detection that it was offered in place of, and to the audio played. From the detection to its run, then to the audio resource and recording A1.
+- **Forward** — From A1 to the runs that processed it, their detections, the assessments of them and the annotations offered in their place.
