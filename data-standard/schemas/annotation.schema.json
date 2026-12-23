@@ -6,17 +6,76 @@
       "run_id"
     ]
   },
-  "description": "A detection is an annotation that names a run.",
-  "not": {
-    "required": [
-      "run_id",
-      "review_id"
-    ]
+  "dependentSchemas": {
+    "run_id": {
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "protocol"
+            ]
+          },
+          {
+            "required": [
+              "created_by"
+            ]
+          },
+          {
+            "required": [
+              "acting_for"
+            ]
+          },
+          {
+            "required": [
+              "created_at"
+            ]
+          },
+          {
+            "required": [
+              "audio_examined"
+            ]
+          }
+        ]
+      }
+    }
   },
+  "description": "A detection is an annotation that names a run.",
   "properties": {
     "id": {
       "$ref": "common.schema.json#/$defs/Identifier",
-      "description": "The UUID of the annotation."
+      "description": "The UUID of the record."
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/ProtocolReference",
+      "description": "The form or workflow used."
+    },
+    "created_by": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the reviewer."
+    },
+    "acting_for": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the group that the reviewer acted for."
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When the reviewer submitted it."
+    },
+    "audio_examined": {
+      "description": "The audio that the reviewer is known to have inspected.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ExaminedAudio"
+      },
+      "title": "Audio Examined",
+      "type": "array"
+    },
+    "supersedes": {
+      "description": "The UUIDs of earlier records of the same kind that this one replaces.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Identifier"
+      },
+      "title": "Supersedes",
+      "type": "array"
     },
     "recording_id": {
       "$ref": "common.schema.json#/$defs/Identifier",
@@ -34,23 +93,15 @@
       "$ref": "common.schema.json#/$defs/Identifier",
       "description": "The UUID of the model run that produced it."
     },
-    "review_id": {
-      "$ref": "common.schema.json#/$defs/Identifier",
-      "description": "The UUID of the review that produced it."
-    },
     "score": {
       "description": "The model's score, as supplied.",
       "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])",
       "title": "Score",
       "type": "string"
     },
-    "supersedes": {
-      "description": "The UUIDs of earlier annotations that this one replaces.",
-      "items": {
-        "$ref": "common.schema.json#/$defs/Identifier"
-      },
-      "title": "Supersedes",
-      "type": "array"
+    "in_place_of": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the existing annotation that the reviewer offers this one in place of."
     }
   },
   "required": [

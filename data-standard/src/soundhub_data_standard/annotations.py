@@ -12,11 +12,6 @@ ELAPSED_PATTERN = r"^(?:0|[1-9][0-9]*)(?:\.[0-9]{1,6})?" + END_OF_STRING
 ElapsedTime = Annotated[DecimalValue, create_decimal_validator(ELAPSED_PATTERN)]
 
 
-def check_supersedes(record: "Annotation | Assessment") -> None:
-    if record.id in (record.supersedes or ()):
-        raise ValueError("A record cannot supersede itself")
-
-
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
 class Segment:
     start_seconds: ElapsedTime = Field(description="Elapsed time from the start of the recording.")
@@ -28,43 +23,6 @@ class Segment:
     def end_after_start(self) -> Self:
         if self.end_seconds <= self.start_seconds:
             raise ValueError("A segment ends after it starts")
-        return self
-
-
-@dataclass(
-    frozen=True, kw_only=True,
-    config=ConfigDict(**DATACLASS_CONFIG, json_schema_extra={
-        "not": {"required": ["run_id", "review_id"]},
-        "dependentRequired": {"score": ["run_id"]},
-    }),
-)
-class Annotation:
-    """A detection is an annotation that names a run."""
-
-    id: Identifier = Field(description="The UUID of the annotation.")
-    recording_id: Identifier = Field(description="The UUID of the recording.")
-    segment: OptionalValue[Segment] = optional_field(
-        "The part of the recording. Without it, the annotation refers to the recording."
-    )
-    concept: ConceptReference = Field(description="The concept that was identified.")
-    run_id: OptionalValue[Identifier] = optional_field("The UUID of the model run that produced it.")
-    review_id: OptionalValue[Identifier] = optional_field("The UUID of the review that produced it.")
-    score: OptionalValue[Score] = optional_field("The model's score, as supplied.")
-    supersedes: OptionalValue[tuple[Identifier, ...]] = optional_field(
-        "The UUIDs of earlier annotations that this one replaces."
-    )
-
-    @model_validator(mode="after")
-    def check_source(self) -> Self:
-        if self.run_id is not None and self.review_id is not None:
-            raise ValueError("An annotation names a run or a review, never both")
-        if self.score is not None and self.run_id is None:
-            raise ValueError("Only an annotation from a run can have a score")
-        return self
-
-    @model_validator(mode="after")
-    def supersede_only_others(self) -> Self:
-        check_supersedes(self)
         return self
 
 
@@ -93,39 +51,80 @@ class ExaminedAudio:
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
-class Review:
-    id: Identifier = Field(description="The UUID of the review.")
+class _ReviewedRecord:
+    """The properties that an annotation and an assessment share."""
+
+    id: Identifier = Field(description="The UUID of the record.")
     protocol: OptionalValue[ProtocolReference] = optional_field("The form or workflow used.")
-    reviewer_id: OptionalValue[Identifier] = optional_field(
-        "The UUID of the person who reviewed the audio."
-    )
+    created_by: OptionalValue[Identifier] = optional_field("The UUID of the reviewer.")
     acting_for: OptionalValue[Identifier] = optional_field(
-        "The UUID of the group that the person acted for."
+        "The UUID of the group that the reviewer acted for."
     )
-    reviewed_at: OptionalValue[Timestamp] = optional_field("When the reviewer submitted the answers.")
+    created_at: OptionalValue[Timestamp] = optional_field("When the reviewer submitted it.")
     audio_examined: OptionalValue[tuple[ExaminedAudio, ...]] = optional_field(
         "The audio that the reviewer is known to have inspected."
     )
+    supersedes: OptionalValue[tuple[Identifier, ...]] = optional_field(
+        "The UUIDs of earlier records of the same kind that this one replaces."
+    )
+
+    @model_validator(mode="after")
+    def supersede_only_others(self) -> Self:
+        if self.id in (self.supersedes or ()):
+            raise ValueError("A record cannot supersede itself")
+        return self
+
+
+REVIEWER_PROPERTIES = ("protocol", "created_by", "acting_for", "created_at", "audio_examined")
+
+
+@dataclass(
+    frozen=True, kw_only=True,
+    config=ConfigDict(**DATACLASS_CONFIG, json_schema_extra={
+        "dependentRequired": {"score": ["run_id"]},
+        "dependentSchemas": {
+            "run_id": {"not": {"anyOf": [{"required": [name]} for name in REVIEWER_PROPERTIES]}}
+        },
+    }),
+)
+class Annotation(_ReviewedRecord):
+    """A detection is an annotation that names a run."""
+
+    recording_id: Identifier = Field(description="The UUID of the recording.")
+    segment: OptionalValue[Segment] = optional_field(
+        "The part of the recording. Without it, the annotation refers to the recording."
+    )
+    concept: ConceptReference = Field(description="The concept that was identified.")
+    run_id: OptionalValue[Identifier] = optional_field("The UUID of the model run that produced it.")
+    score: OptionalValue[Score] = optional_field("The model's score, as supplied.")
+    in_place_of: OptionalValue[Identifier] = optional_field(
+        "The UUID of the existing annotation that the reviewer offers this one in place of."
+    )
+
+    @model_validator(mode="after")
+    def check_source(self) -> Self:
+        reviewed = any(getattr(self, name) is not None for name in REVIEWER_PROPERTIES)
+        if self.run_id is not None and reviewed:
+            raise ValueError("An annotation comes from a run or a reviewer, never both")
+        if self.score is not None and self.run_id is None:
+            raise ValueError("Only an annotation from a run can have a score")
+        return self
+
+    @model_validator(mode="after")
+    def offer_in_place_of_another(self) -> Self:
+        if self.in_place_of == self.id:
+            raise ValueError("An annotation cannot be offered in place of itself")
+        return self
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
-class Assessment:
-    id: Identifier = Field(description="The UUID of the assessment.")
+class Assessment(_ReviewedRecord):
     assessed_annotation_id: Identifier = Field(
         description="The UUID of the annotation that the reviewer assessed."
     )
     judgement: Literal["agree", "disagree", "uncertain"] = Field(
         description="Whether the reviewer considers the annotation correct."
     )
-    review_id: OptionalValue[Identifier] = optional_field("The UUID of the review that produced it.")
-    supersedes: OptionalValue[tuple[Identifier, ...]] = optional_field(
-        "The UUIDs of earlier assessments that this one replaces."
-    )
-
-    @model_validator(mode="after")
-    def supersede_only_others(self) -> Self:
-        check_supersedes(self)
-        return self
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)

@@ -21,7 +21,7 @@ REGIONAL = "urn:uuid:c8b2e4d5-02a3-4f1c-b8e9-2d3f4a5b6c02"
 THIRD_GROUP = "urn:uuid:11111111-1111-4111-8111-111111111111"
 DATASET_A = "urn:uuid:8f129c74-2b48-4319-987f-ded7c7b25a42"
 DATASET_B = "urn:uuid:6803890c-e010-4c70-a8b9-d9ae13ac9651"
-DEFINITIONS = "https://github.com/SchmidtDSE/soundhub-standard/tree/data-standard-v0.1.0.dev3/data-standard"
+DEFINITIONS = "https://github.com/SchmidtDSE/soundhub-standard/tree/data-standard-v0.1.0.dev4/data-standard"
 BASIC = {"contributed_filename", "start_time", "duration_seconds", "identification"}
 
 
@@ -72,7 +72,7 @@ def test_example_version_in_effect(at, number):
     ({"at": "2026-09-15T00:00Z"}, {"duration_seconds"}),
     ({"party": THIRD_GROUP}, set()),
     ({"entity": DATASET_B}, set()),
-    ({"definitions": DEFINITIONS.replace("dev3", "dev2")}, set()),
+    ({"definitions": DEFINITIONS.replace("dev4", "dev3")}, set()),
 ])
 def test_example_fields_that_a_party_may_view(question, answer):
     assert fields(read_example(), **question) == answer

@@ -4,7 +4,7 @@ from dataclasses import dataclass, fields, is_dataclass
 from typing import Any
 from uuid import UUID
 
-from .annotations import Annotation, Assessment, Review
+from .annotations import Annotation, Assessment
 from .models import ModelRun
 from .recordings import AudioResource, Dataset, Recording
 from .taxonomies import ConceptReference, TaxonomyVersion
@@ -15,7 +15,7 @@ REFERENCES = {
     "recording_id": (Recording,),
     "audio_resource_id": (AudioResource,),
     "run_id": (ModelRun,),
-    "review_id": (Review,),
+    "in_place_of": (Annotation,),
     "assessed_annotation_id": (Annotation,),
     "retracted_id": (Annotation, Assessment),
 }
@@ -38,7 +38,8 @@ class BrokenLink:
 def find_broken_links(records: Iterable) -> list[BrokenLink]:
     """Find references to records that are absent or of the wrong kind.
 
-    Also find different records that share an identifier, and records that supersede each other.
+    Also find different records that share an identifier, records that supersede each other, and
+    annotations offered in place of one from another recording.
     """
     # Several files can repeat the same record.
     records = list(dict.fromkeys(records))
@@ -47,6 +48,7 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
         *_find_broken_references(records),
         *_find_broken_concepts(records),
         *_find_loops(records),
+        *_find_other_recordings(records),
     ]
 
 
@@ -136,3 +138,12 @@ def _leads_to(start: UUID, target: UUID, superseded: Mapping[UUID, tuple[UUID, .
             visited.add(current)
             waiting.extend(superseded.get(current, ()))
     return False
+
+
+def _find_other_recordings(records: list) -> Iterator[BrokenLink]:
+    annotations = {record.id: record for record in records if isinstance(record, Annotation)}
+    for record in records:
+        existing = annotations.get(getattr(record, "in_place_of", None))
+        if existing is not None and existing.recording_id != record.recording_id:
+            problem = "belongs to another recording"
+            yield BrokenLink(record, "in_place_of", existing.id, problem)

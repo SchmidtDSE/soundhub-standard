@@ -4,7 +4,6 @@ from .annotations import (
     ExaminedAudio,
     ProtocolReference,
     Retraction,
-    Review,
     Segment,
 )
 from .coordinates import Coordinates
@@ -34,7 +33,6 @@ __all__ = [
     "ProtocolReference",
     "Recording",
     "Retraction",
-    "Review",
     "RunInput",
     "Segment",
     "TaxonomyVersion",

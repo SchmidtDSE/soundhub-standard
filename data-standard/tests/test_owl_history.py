@@ -14,7 +14,6 @@ from soundhub_data_standard import (
     ModelRun,
     Recording,
     Retraction,
-    Review,
     TaxonomyVersion,
     find_broken_links,
     find_standing,
@@ -31,7 +30,6 @@ KINDS = {
     "taxonomy_versions": TaxonomyVersion,
     "model_runs": ModelRun,
     "annotations": Annotation,
-    "reviews": Review,
     "assessments": Assessment,
     "retractions": Retraction,
 }
@@ -40,7 +38,6 @@ GREAT_HORNED_OWL = "20cbb351-0089-4559-83ae-87ede50a7c9d"
 BARRED_OWL = "f099ef01-12cf-4962-95b2-9faf8e82b225"
 DISAGREE = "e1c4f580-5f15-45e5-8c35-61e401e788fe"
 UNCERTAIN = "7c2f5c87-eadf-4452-8918-d5cdbc6e4668"
-FIRST_REVIEW = "46a464fc-c4f3-4985-a9c9-4a6ee4b9fb5f"
 SECOND_RUN_OWL = "b2f9ed50-9a33-424b-a7e2-aa65c07107ff"
 DATASET = "8f129c74-2b48-4319-987f-ded7c7b25a42"
 RECORDING = "3a84e217-6e82-4c90-a154-99e328dc461b"
@@ -114,7 +111,6 @@ def test_scores_and_segments_keep_their_precision():
 
 
 @pytest.mark.parametrize(("kind", "changes"), [
-    ("annotations", {"review_id": FIRST_REVIEW}),
     ("annotations", {"run_id": ...}),
     ("annotations", {"concept": ...}),
     ("annotations", {"score": 0.948}),
@@ -144,7 +140,8 @@ def test_python_and_the_schema_reject_the_same_records(kind, changes, validators
     ("annotations", {"segment": {"start_seconds": "15.0", "end_seconds": "15"}}),
     ("annotations", {"supersedes": [SPOTTED_OWL]}),
     ("assessments", {"supersedes": [DISAGREE]}),
-    ("reviews", {"audio_examined": [
+    ("annotations", {"in_place_of": SPOTTED_OWL}),
+    ("assessments", {"audio_examined": [
         {"audio_resource_id": AUDIO, "start_seconds": "10.0", "end_seconds": "10"}
     ]}),
     ("taxonomy_versions", {"concepts": [{"id": OTHER_ID, "labels": [{"text": "Owl"}]}] * 2}),
@@ -154,6 +151,16 @@ def test_python_rejects_what_a_schema_cannot_express(kind, changes):
         TypeAdapter(KINDS[kind]).validate_python(example(kind) | changes)
 
 
+@pytest.mark.parametrize("name", [
+    "protocol", "created_by", "acting_for", "created_at", "audio_examined",
+])
+def test_a_detection_has_no_reviewer(name, validators):
+    data = example("annotations") | {name: example("annotations", 2)[name]}
+    assert not validators["annotations"].is_valid(data)
+    with pytest.raises(ValidationError):
+        TypeAdapter(Annotation).validate_json(json.dumps(data))
+
+
 def test_an_annotation_can_cover_a_whole_recording_from_an_unknown_source(validators):
     data = {name: example("annotations")[name] for name in ("id", "recording_id", "concept")}
     validators["annotations"].validate(data)
@@ -161,32 +168,32 @@ def test_an_annotation_can_cover_a_whole_recording_from_an_unknown_source(valida
     assert json.loads(adapter.dump_json(adapter.validate_json(json.dumps(data)))) == data
 
 
-@pytest.mark.parametrize(("missing", "field"), [
-    (DATASET, "source_dataset_id"),
-    (RECORDING, "recording_id"),
-    (AUDIO, "audio_resource_id"),
-    (TAXONOMY, "taxonomy_id"),
-    (FIRST_RUN, "run_id"),
-    (FIRST_REVIEW, "review_id"),
-    (SPOTTED_OWL, "assessed_annotation_id"),
-    (BARRED_OWL, "retracted_id"),
-    (DISAGREE, "supersedes"),
+@pytest.mark.parametrize(("missing", "names"), [
+    (DATASET, {"source_dataset_id"}),
+    (RECORDING, {"recording_id"}),
+    (AUDIO, {"audio_resource_id"}),
+    (TAXONOMY, {"taxonomy_id"}),
+    (FIRST_RUN, {"run_id"}),
+    (SPOTTED_OWL, {"assessed_annotation_id", "in_place_of"}),
+    (BARRED_OWL, {"retracted_id"}),
+    (DISAGREE, {"supersedes"}),
 ])
-def test_every_reference_to_a_missing_record_is_reported(missing, field):
+def test_every_reference_to_a_missing_record_is_reported(missing, names):
     data = [data for _, data in read_json("first-review", "history-a") if data["id"] != missing]
     referring = {item["id"] for item in data if f'"{missing}"' in json.dumps(item)}
     records = [
         record for record in read_records("first-review", "history-a") if str(record.id) != missing
     ]
     links = find_broken_links(records)
-    assert {(link.field, str(link.target)) for link in links} == {(field, missing)}
+    assert {(link.field, str(link.target)) for link in links} == {(name, missing) for name in names}
     assert {str(link.record.id) for link in links} == referring
 
 
 @pytest.mark.parametrize(("kind", "changes", "field", "target"), [
-    ("assessments", {"assessed_annotation_id": FIRST_REVIEW}, "assessed_annotation_id", FIRST_REVIEW),
+    ("assessments", {"assessed_annotation_id": FIRST_RUN}, "assessed_annotation_id", FIRST_RUN),
     ("assessments", {"supersedes": [SPOTTED_OWL]}, "supersedes", SPOTTED_OWL),
     ("annotations", {"supersedes": [DISAGREE]}, "supersedes", DISAGREE),
+    ("annotations", {"in_place_of": DISAGREE}, "in_place_of", DISAGREE),
     ("annotations", {"concept": example("annotations")["concept"] | {"taxonomy_version": "2.5"}},
      "taxonomy_id", TAXONOMY),
     ("annotations", {"concept": example("annotations")["concept"] | {"concept_id": OTHER_ID}},
@@ -201,12 +208,21 @@ def test_a_link_to_the_wrong_record_is_reported(kind, changes, field, target):
 
 
 @pytest.mark.parametrize(("target", "broken"), [
-    (SPOTTED_OWL, []), (DISAGREE, []), (FIRST_REVIEW, [("retracted_id", FIRST_REVIEW)]),
+    (SPOTTED_OWL, []), (DISAGREE, []), (FIRST_RUN, [("retracted_id", FIRST_RUN)]),
 ])
 def test_a_retraction_can_name_only_an_annotation_or_assessment(target, broken):
     retraction = Retraction(id=OTHER_ID, retracted_id=target)
     links = find_broken_links([*read_records("first-review"), retraction])
     assert [(link.field, str(link.target)) for link in links] == broken
+
+
+def test_an_annotation_offered_in_place_of_one_in_another_recording_is_reported():
+    records = read_records("first-review")
+    elsewhere = Recording(id=OTHER_ID, source_dataset_id=DATASET)
+    moved = replace(of_kind(records, Annotation)[2], recording_id=elsewhere.id)
+    others = [record for record in records if record.id != moved.id]
+    (link,) = find_broken_links([*others, elsewhere, moved])
+    assert (link.record, link.field, str(link.target)) == (moved, "in_place_of", SPOTTED_OWL)
 
 
 def test_different_records_with_one_identifier_are_reported_in_any_order():
@@ -276,11 +292,11 @@ def test_every_identifier_is_checked_or_is_a_known_exception():
         if '#/$defs/Identifier"' in json.dumps(definition)
     }
     checked_separately = {"id", "supersedes", "taxonomy_id", "concept_id"}
-    without_records = {"reviewer_id", "acting_for", "retracted_by"}
+    without_records = {"created_by", "acting_for", "retracted_by"}
     assert identifiers == REFERENCES.keys() | checked_separately | without_records
 
 
 def test_every_property_belongs_to_one_name_for_permission():
-    for kind in (Annotation, Assessment, Review, Retraction, ModelRun):
+    for kind in (Annotation, Assessment, Retraction, ModelRun):
         covered = [name for records in ANNOTATION_FIELDS.values() for name in records.get(kind, ())]
         assert sorted(covered) == sorted(field.name for field in fields(kind))
