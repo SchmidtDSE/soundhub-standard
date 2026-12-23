@@ -9,7 +9,7 @@
   "profile": "https://example.org/governance/0.1.0.dev2",
   "issued": "2026-05-20T00:00:00Z",
   "effective": "2026-05-20T00:00:00Z",
-  "fieldDefinitions": "https://github.com/SchmidtDSE/soundhub-standard/tree/data-standard-v0.1.0.dev2/data-standard",
+  "fieldDefinitions": "https://github.com/SchmidtDSE/soundhub-standard/tree/data-standard-v0.1.0.dev3/data-standard",
   "permission": [
     {
       "assigner": "urn:uuid:2f0c6f6a-3f0e-4c55-8a1c-7f3b5e9d1a01",

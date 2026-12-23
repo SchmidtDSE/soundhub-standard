@@ -1,10 +1,10 @@
 # SoundHub data standard
 
-`soundhub-data-standard` defines how to represent bioacoustic datasets, recordings and audio resources so different applications can exchange them.
+`soundhub-data-standard` defines how to represent bioacoustic recordings, taxonomies, model runs, annotations and reviews so different applications can exchange them.
 
 ## Python reference implementation
 
-Pydantic dataclasses define the fields and validate values when you create a Python object. SoundHub generates [JSON Schemas](schemas/) from those definitions. Applications in any language can use a JSON Schema Draft 2020-12 validator to check the structure of each object. The [specification](docs/recordings.md) defines what the fields mean and how records relate to each other.
+Pydantic dataclasses define the fields and validate values when you create a Python object. SoundHub generates [JSON Schemas](schemas/) from those definitions. Applications in any language can use a JSON Schema Draft 2020-12 validator to check the structure of each object. The specification defines what the fields mean and how records relate to each other. It covers [recordings](docs/recordings.md), [taxonomies](docs/taxonomies.md), [model runs](docs/models.md) and [annotations](docs/annotations.md).
 
 ## Public types
 
@@ -12,8 +12,23 @@ Pydantic dataclasses define the fields and validate values when you create a Pyt
 - `Recording` describes one recording and identifies its source dataset.
 - `AudioResource` describes one version of the audio file for a recording.
 - `Coordinates` stores latitude and longitude at the supplied precision.
+- `TaxonomyVersion` lists the concepts in one version of a taxonomy, with their labels and any external identifiers. `ConceptReference` refers to one of them.
+- `ModelRun` describes one run of a model, its settings and the recordings that it processed.
+- `Annotation` says which concept a person or a model run identified, and where. `Segment` gives the part of the recording.
+- `Review` says who reviewed audio, when and with which protocol.
+- `Assessment` gives a reviewer's judgement of an annotation.
+- `Retraction` records that a contributor no longer stands by an annotation or assessment.
 - `Timestamp` stores a date and time, its precision and an optional time zone.
 - `TimePrecision` specifies the precision of a timestamp, from minutes to microseconds.
+
+## Reading a history
+
+Each object is checked on its own. These functions read several records together, as the [owl example](examples/owl-history.md) shows:
+
+- `find_standing(annotations, assessments, retractions)` returns the identifiers of the annotations and assessments that are neither superseded nor retracted.
+- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, and records that supersede each other. Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.
+
+`ANNOTATION_FIELDS` maps each [name that an agreement can permit](docs/annotations.md#metadata-fields) to the properties that it covers.
 
 ## Versions
 

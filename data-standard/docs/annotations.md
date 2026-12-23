@@ -109,7 +109,7 @@ A **non-detection** is a reviewer's conclusion that they checked for a sound and
 
 ### Records
 
-Omit any optional value that is unknown.
+Omit any optional value that is unknown. The schemas for an [annotation](../schemas/annotation.schema.json), a [review](../schemas/review.schema.json), an [assessment](../schemas/assessment.schema.json) and a [retraction](../schemas/retraction.schema.json) check each record. They cannot check that an end is later than its start, or that a record does not supersede itself.
 
 #### Annotation record
 
@@ -133,7 +133,7 @@ Omit any optional value that is unknown.
 | `reviewer_id` | Identifier | No | The person who reviewed the audio. It identifies the person, not their name. |
 | `acting_for` | Identifier | No | The group that the person acted for. |
 | `reviewed_at` | Timestamp | No | When the reviewer submitted the answers. |
-| `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `channels`, `start_seconds` and `end_seconds`. It can extend beyond the segment that an answer is about. |
+| `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `start_seconds` and `end_seconds`, written as in a [segment](recordings.md#segments). It cannot state the channels yet. It can extend beyond the segment that an answer is about. |
 
 The content of a protocol has no record yet.
 

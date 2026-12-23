@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the assessment."
+    },
+    "assessed_annotation_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the annotation that the reviewer assessed."
+    },
+    "judgement": {
+      "description": "Whether the reviewer considers the annotation correct.",
+      "enum": [
+        "agree",
+        "disagree",
+        "uncertain"
+      ],
+      "title": "Judgement",
+      "type": "string"
+    },
+    "review_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the review that produced it."
+    },
+    "supersedes": {
+      "description": "The UUIDs of earlier assessments that this one replaces.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Identifier"
+      },
+      "title": "Supersedes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "assessed_annotation_id",
+    "judgement"
+  ],
+  "title": "Assessment",
+  "type": "object"
+}

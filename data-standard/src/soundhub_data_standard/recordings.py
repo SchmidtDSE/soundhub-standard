@@ -1,11 +1,18 @@
 from typing import Annotated
 
-from pydantic import BeforeValidator, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import Field, StrictFloat, StrictStr
 from pydantic.dataclasses import dataclass
 
 from ._pydantic import DATACLASS_CONFIG, OptionalValue, optional_field
 from .coordinates import Coordinates
-from .primitives import END_OF_STRING, DecimalValue, Identifier, Text, create_decimal_validator
+from .primitives import (
+    END_OF_STRING,
+    DecimalValue,
+    Identifier,
+    PositiveCount,
+    Text,
+    create_decimal_validator,
+)
 from .timestamps import Timestamp
 
 FILENAME_PATTERN = r"^(?!\.{1,2}" + END_OF_STRING + r")(?=[\s\S]*\S)[^/\\\u0000]+" + END_OF_STRING
@@ -13,19 +20,10 @@ DURATION_PATTERN = r"^(?:[1-9][0-9]*(?:\.[0-9]{1,6})?|0\.(?!0+" + END_OF_STRING 
 CHECKSUM_PATTERN = r"^[0-9a-f]{64}" + END_OF_STRING
 
 
-def convert_whole_float(value):
-    # JSON Schema counts 1440000.0 as an integer, and some JSON writers add the decimal point.
-    # Accept it here too, so that Python and the schema agree on which objects are valid.
-    if isinstance(value, float) and value.is_integer():
-        return int(value)
-    return value
-
-
 Filename = Annotated[StrictStr, Field(pattern=FILENAME_PATTERN)]
 Duration = Annotated[DecimalValue, create_decimal_validator(DURATION_PATTERN)]
 Checksum = Annotated[StrictStr, Field(pattern=CHECKSUM_PATTERN)]
 SampleRate = Annotated[StrictFloat, Field(gt=0, allow_inf_nan=False)]
-PositiveCount = Annotated[StrictInt, Field(gt=0), BeforeValidator(convert_whole_float)]
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)

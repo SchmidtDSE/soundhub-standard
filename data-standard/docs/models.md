@@ -52,6 +52,8 @@ A **model run** is an activity in which one version of a model processes one or 
 - Preserve the names that the software uses. The same name can mean different things for two models.
 - If the settings are absent or incomplete, the reader cannot conclude that two runs were configured in the same way.
 
+The [model run schema](../schemas/model_run.schema.json) checks this record.
+
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
 | `id` | Identifier | Yes | The UUID of the run. |
@@ -61,7 +63,7 @@ A **model run** is an activity in which one version of a model processes one or 
 | `taxonomy_id`, `taxonomy_version` | Identifier, text | Yes | The taxonomy version that defines the model's output classes. See [CLASS-01](taxonomies.md#model-output-classes). |
 | `rule` | Object | No | How the run selected detections from the scores. It has a `minimum_score`, `highest_scores_per_window` or both. A score must meet every limit given. Without a `rule`, the reader does not know how the run selected them. |
 | `started_at` | Timestamp | No | When the run started. |
-| `inputs` | List | Yes | The recordings that the model finished processing. |
+| `inputs` | List | Yes | The recordings that the model finished processing. There is at least one. |
 
 | Property of an input | Type | Required? | Meaning |
 | --- | --- | --- | --- |

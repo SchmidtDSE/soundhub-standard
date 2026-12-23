@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the review."
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/ProtocolReference",
+      "description": "The form or workflow used."
+    },
+    "reviewer_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the person who reviewed the audio."
+    },
+    "acting_for": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the group that the person acted for."
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When the reviewer submitted the answers."
+    },
+    "audio_examined": {
+      "description": "The audio that the reviewer is known to have inspected.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ExaminedAudio"
+      },
+      "title": "Audio Examined",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "title": "Review",
+  "type": "object"
+}

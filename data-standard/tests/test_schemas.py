@@ -4,9 +4,7 @@ import sys
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator
 from pydantic import TypeAdapter, ValidationError
-from referencing import Registry, Resource
 
 from soundhub_data_standard import AudioResource
 
@@ -26,33 +24,17 @@ def test_generated_schemas_are_current():
     subprocess.run([sys.executable, "scripts/generate.py", "--check"], cwd=ROOT, check=True)
 
 
-@pytest.fixture(scope="module")
-def validators():
-    schemas = {}
-    registry = Registry()
-    for name in ("common", "dataset", "recording", "audio_resource"):
-        path = ROOT / "schemas" / f"{name}.schema.json"
-        schema = json.loads(path.read_text())
-        Draft202012Validator.check_schema(schema)
-        registry = registry.with_resource(path.name, Resource.from_contents(schema))
-        schemas[name] = schema
-    return {
-        name: Draft202012Validator(schema, registry=registry)
-        for name, schema in schemas.items()
-    }
-
-
 def test_partner_data_matches_schemas(validators, datasets, recordings):
     for dataset in datasets:
-        validators["dataset"].validate(dataset)
+        validators["datasets"].validate(dataset)
     for recording in recordings:
-        validators["recording"].validate(recording)
+        validators["recordings"].validate(recording)
 
 
 def test_independent_reader(validators):
-    validators["dataset"].validate(DATASET)
-    validators["recording"].validate(RECORDING)
-    validators["recording"].validate(RECORDING | {
+    validators["datasets"].validate(DATASET)
+    validators["recordings"].validate(RECORDING)
+    validators["recordings"].validate(RECORDING | {
         "contributor_reference": "001",
         "contributed_filename": "001.wav",
         "coordinates": {"latitude": "-90.0000000", "longitude": "180.0"},
@@ -67,7 +49,7 @@ def test_independent_reader(validators):
     {"id": DATASET["id"].replace("4319", "1319")}, {"recordings": []},
 ])
 def test_dataset_schema_rejects_invalid_data(validators, changes):
-    assert not validators["dataset"].is_valid(DATASET | changes)
+    assert not validators["datasets"].is_valid(DATASET | changes)
 
 
 @pytest.mark.parametrize("changes", [
@@ -86,15 +68,15 @@ def test_dataset_schema_rejects_invalid_data(validators, changes):
     {"start_time": {"datetime": "2025-06-12T06:30", "time_zone": None}},
 ])
 def test_recording_schema_rejects_invalid_data(validators, changes):
-    assert not validators["recording"].is_valid(RECORDING | changes)
+    assert not validators["recordings"].is_valid(RECORDING | changes)
 
 
 def test_identity_cannot_be_inferred_from_a_name_or_filename(validators):
-    assert not validators["dataset"].is_valid({"name": "June 2025"})
+    assert not validators["datasets"].is_valid({"name": "June 2025"})
     for missing in RECORDING:
         data = RECORDING | {"contributed_filename": "001.wav"}
         del data[missing]
-        assert not validators["recording"].is_valid(data)
+        assert not validators["recordings"].is_valid(data)
 
 
 @pytest.mark.parametrize("details", [
@@ -112,7 +94,7 @@ def test_audio_resource_keeps_its_values_through_json(validators, details):
     adapter = TypeAdapter(AudioResource)
     written = json.loads(adapter.dump_json(adapter.validate_json(json.dumps(data))))
     assert written == data
-    validators["audio_resource"].validate(written)
+    validators["audio_resources"].validate(written)
 
 
 @pytest.mark.parametrize("changes", [
@@ -124,18 +106,18 @@ def test_audio_resource_keeps_its_values_through_json(validators, details):
 ])
 def test_python_and_the_schema_reject_the_same_audio_resources(validators, changes):
     data = AUDIO_RESOURCE | changes
-    assert not validators["audio_resource"].is_valid(data)
+    assert not validators["audio_resources"].is_valid(data)
     with pytest.raises(ValidationError):
         TypeAdapter(AudioResource).validate_json(json.dumps(data))
 
 
 def test_counts_written_with_a_decimal_point_become_whole_numbers(validators):
     data = AUDIO_RESOURCE | {"sample_count": 1440000.0, "channel_count": 1.0}
-    validators["audio_resource"].validate(data)
+    validators["audio_resources"].validate(data)
     adapter = TypeAdapter(AudioResource)
     written = adapter.dump_json(adapter.validate_json(json.dumps(data))).decode()
     assert '"sample_count":1440000,"channel_count":1}' in written
 
 
 def test_audio_resource_needs_its_recording(validators):
-    assert not validators["audio_resource"].is_valid({"id": AUDIO_RESOURCE["id"]})
+    assert not validators["audio_resources"].is_valid({"id": AUDIO_RESOURCE["id"]})

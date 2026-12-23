@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "dependentRequired": {
+    "score": [
+      "run_id"
+    ]
+  },
+  "description": "A detection is an annotation that names a run.",
+  "not": {
+    "required": [
+      "run_id",
+      "review_id"
+    ]
+  },
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the annotation."
+    },
+    "recording_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the recording."
+    },
+    "segment": {
+      "$ref": "common.schema.json#/$defs/Segment",
+      "description": "The part of the recording. Without it, the annotation refers to the recording."
+    },
+    "concept": {
+      "$ref": "common.schema.json#/$defs/ConceptReference",
+      "description": "The concept that was identified."
+    },
+    "run_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the model run that produced it."
+    },
+    "review_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the review that produced it."
+    },
+    "score": {
+      "description": "The model's score, as supplied.",
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])",
+      "title": "Score",
+      "type": "string"
+    },
+    "supersedes": {
+      "description": "The UUIDs of earlier annotations that this one replaces.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Identifier"
+      },
+      "title": "Supersedes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "recording_id",
+    "concept"
+  ],
+  "title": "Annotation",
+  "type": "object"
+}

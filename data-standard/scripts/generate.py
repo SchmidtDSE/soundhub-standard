@@ -7,11 +7,31 @@ from typing import Union
 
 from pydantic import TypeAdapter
 
-from soundhub_data_standard import AudioResource, Dataset, Recording
+from soundhub_data_standard import (
+    Annotation,
+    Assessment,
+    AudioResource,
+    Dataset,
+    ModelRun,
+    Recording,
+    Retraction,
+    Review,
+    TaxonomyVersion,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
-ENTITIES = {"dataset": Dataset, "recording": Recording, "audio_resource": AudioResource}
+ENTITIES = {
+    "dataset": Dataset,
+    "recording": Recording,
+    "audio_resource": AudioResource,
+    "taxonomy_version": TaxonomyVersion,
+    "model_run": ModelRun,
+    "annotation": Annotation,
+    "review": Review,
+    "assessment": Assessment,
+    "retraction": Retraction,
+}
 
 
 def generate_schemas():

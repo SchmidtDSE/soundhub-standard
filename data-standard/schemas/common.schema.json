@@ -1,6 +1,62 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "Concept": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the concept."
+        },
+        "labels": {
+          "description": "The labels of the concept. A label alone does not identify it.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Label"
+          },
+          "minItems": 1,
+          "title": "Labels",
+          "type": "array"
+        },
+        "external_identifiers": {
+          "description": "Related entries in external sources. They do not establish equivalence.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/ExternalIdentifier"
+          },
+          "title": "External Identifiers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "labels"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "ConceptReference": {
+      "additionalProperties": false,
+      "properties": {
+        "taxonomy_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the taxonomy."
+        },
+        "taxonomy_version": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The version that gives the concept its meaning."
+        },
+        "concept_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the concept in that version."
+        }
+      },
+      "required": [
+        "taxonomy_id",
+        "taxonomy_version",
+        "concept_id"
+      ],
+      "title": "ConceptReference",
+      "type": "object"
+    },
     "Coordinates": {
       "additionalProperties": false,
       "properties": {
@@ -24,9 +80,161 @@
       "title": "Coordinates",
       "type": "object"
     },
+    "DetectionRule": {
+      "additionalProperties": false,
+      "description": "A score must meet every limit given.",
+      "minProperties": 1,
+      "properties": {
+        "minimum_score": {
+          "description": "The lowest score that the run accepted.",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?![\\s\\S])",
+          "title": "Minimum Score",
+          "type": "string"
+        },
+        "highest_scores_per_window": {
+          "description": "How many of the highest scores in each window the run considered.",
+          "exclusiveMinimum": 0,
+          "title": "Highest Scores Per Window",
+          "type": "integer"
+        }
+      },
+      "title": "DetectionRule",
+      "type": "object"
+    },
+    "ExaminedAudio": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_resource_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the audio resource."
+        },
+        "start_seconds": {
+          "description": "Elapsed time from the start of the recording.",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?(?![\\s\\S])",
+          "title": "Start Seconds",
+          "type": "string"
+        },
+        "end_seconds": {
+          "description": "Elapsed time from the start of the recording. It is later than the start.",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?(?![\\s\\S])",
+          "title": "End Seconds",
+          "type": "string"
+        }
+      },
+      "required": [
+        "audio_resource_id"
+      ],
+      "title": "ExaminedAudio",
+      "type": "object"
+    },
+    "ExternalIdentifier": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The external source, such as GBIF or eBird."
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The version of the source."
+        },
+        "identifier": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The identifier of the entry, as the source writes it."
+        }
+      },
+      "required": [
+        "source",
+        "identifier"
+      ],
+      "title": "ExternalIdentifier",
+      "type": "object"
+    },
     "Identifier": {
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])",
       "type": "string"
+    },
+    "Label": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "A name or expression that refers to the concept."
+        },
+        "type": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The type of label, such as scientific or common."
+        },
+        "language": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The language of the label."
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "Label",
+      "type": "object"
+    },
+    "ProtocolReference": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the review protocol."
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The version that the reviewer used."
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "ProtocolReference",
+      "type": "object"
+    },
+    "RunInput": {
+      "additionalProperties": false,
+      "properties": {
+        "recording_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of a recording that the model processed."
+        },
+        "audio_resource_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the audio resource that the model processed."
+        }
+      },
+      "required": [
+        "recording_id"
+      ],
+      "title": "RunInput",
+      "type": "object"
+    },
+    "Segment": {
+      "additionalProperties": false,
+      "properties": {
+        "start_seconds": {
+          "description": "Elapsed time from the start of the recording.",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?(?![\\s\\S])",
+          "title": "Start Seconds",
+          "type": "string"
+        },
+        "end_seconds": {
+          "description": "Elapsed time from the start of the recording. It is later than the start.",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?(?![\\s\\S])",
+          "title": "End Seconds",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_seconds",
+        "end_seconds"
+      ],
+      "title": "Segment",
+      "type": "object"
     },
     "Text": {
       "pattern": "^\\s*[^\\s\\u0000][^\\u0000]*$",

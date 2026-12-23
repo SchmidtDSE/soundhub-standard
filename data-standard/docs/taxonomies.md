@@ -12,12 +12,13 @@ Only the [Decision notes](#decision-notes) section records draft decisions. The 
 
 ## Conceptual model
 
-The diagram and table summarise the definitions and rules below.
+The diagram and table summarise the definitions and rules below. Dashed arrows show optional links.
 
 ```mermaid
 flowchart TD
     T[Taxonomy version] -->|defines| C[Concept]
     C -->|has at least one| L[Label]
+    C -.->|may refer to| X[Entry in an external source]
     A[Classification] -->|refers to| C
     A -->|uses| T
 ```
@@ -26,6 +27,7 @@ flowchart TD
 | --- | --- |
 | Which version gives a classification its meaning? | [Taxonomy](#taxonomy) |
 | Can two concepts share a label? | [Concepts and labels](#concepts-and-labels) |
+| Does a shared GBIF key mean the same concept? | [Concepts and labels](#concepts-and-labels) |
 | When does a concept change identity? | [Concept identity across versions](#concept-identity-across-versions) |
 
 ## Decision notes
@@ -44,7 +46,7 @@ A **taxonomy** is a versioned collection of concepts that people and models use 
 
 **TAX-03 — Identity and provenance.** Each taxonomy has its own identity. Each published version has its own provenance that identifies who prepared it.
 
-**TAX-04 — Changes after publication.** A published taxonomy version is immutable. Any change to its content, including its labels, requires a new version.
+**TAX-04 — Changes after publication.** A published taxonomy version is immutable. Any change to its content, including its labels and external identifiers, requires a new version.
 
 **TAX-05 — Independent interpretation.** Recipients must be able to identify each referenced concept and recover the information supplied about its meaning. They must be able to do both without the original application or an external taxonomy service.
 
@@ -62,17 +64,25 @@ A **concept** is a category that a taxonomy defines. A **label** is a name or ex
 
 **CONCEPT-03 — Shared labels.** Different concepts can share a label within the same taxonomy version. A label alone does not establish concept identity.
 
+**CONCEPT-04 — External identifiers.** A concept can name related entries in external sources, such as GBIF or eBird.
+
+- The identifier belongs to the concept, not to a label.
+- It helps a reader find or compare concepts. It does not establish that the concept and the entry include exactly the same instances.
+- Different concepts can have the same external identifier. For example, one model has separate classes for two Spotted Owl calls, and both name the same GBIF entry.
+
 #### Concept identity across versions
 
-**CONCEPT-04 — Changes in meaning.**
+**CONCEPT-05 — Changes in meaning.**
 
 - A concept keeps its identity across versions of a taxonomy if its meaning stays the same.
-- Contributors can add or change labels without changing its identity.
+- Contributors can add or change labels and external identifiers without changing its identity.
 - If the meaning changes, the revised category is a different concept.
 
 ### Records
 
 #### Taxonomy version record
+
+The [taxonomy version schema](../schemas/taxonomy_version.schema.json) checks this record. It cannot check that each concept appears once.
 
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
@@ -84,10 +94,11 @@ A **concept** is a category that a taxonomy defines. A **label** is a name or ex
 
 | Property of a concept | Type | Required? | Meaning |
 | --- | --- | --- | --- |
-| `id` | Identifier | Yes | The UUID of the concept. It appears once in a version. See [CONCEPT-04](#concept-identity-across-versions) for later versions. |
+| `id` | Identifier | Yes | The UUID of the concept. It appears once in a version. See [CONCEPT-05](#concept-identity-across-versions) for later versions. |
 | `labels` | List | Yes | At least one label. Each has a `text`, and can have a `type` and a `language`. |
+| `external_identifiers` | List | No | Entries in external sources. Each has a `source` and an `identifier`, and can have the `version` of the source. Write each as text, as the source gives it. |
 
-These records do not express hierarchies, ranks, adopted concepts, external identifiers, preferred labels or mappings. See [later topics](later-topics.md#taxonomies).
+These records do not express hierarchies, ranks, adopted concepts, preferred labels or mappings. See [later topics](later-topics.md#taxonomies).
 
 #### Concept reference
 

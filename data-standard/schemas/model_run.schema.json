@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the run."
+    },
+    "model_name": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "The name of the model, such as BirdNET."
+    },
+    "model_version": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "The version of the model, such as 2.4."
+    },
+    "settings": {
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/Text"
+      },
+      "description": "The known settings that can change the scores or segments, by the names that the software uses.",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/Text"
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "taxonomy_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the taxonomy that defines the model's output classes."
+    },
+    "taxonomy_version": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "The version of that taxonomy."
+    },
+    "rule": {
+      "$ref": "common.schema.json#/$defs/DetectionRule",
+      "description": "How the run selected detections from the scores."
+    },
+    "started_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When the run started."
+    },
+    "inputs": {
+      "description": "The recordings that the model finished processing.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/RunInput"
+      },
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "model_name",
+    "model_version",
+    "taxonomy_id",
+    "taxonomy_version",
+    "inputs"
+  ],
+  "title": "ModelRun",
+  "type": "object"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the retraction."
+    },
+    "retracted_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the annotation or assessment that the contributor no longer stands by."
+    },
+    "retracted_by": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the person who retracted it."
+    },
+    "retracted_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When the person retracted it."
+    },
+    "reason": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "Why the person retracted it."
+    }
+  },
+  "required": [
+    "id",
+    "retracted_id"
+  ],
+  "title": "Retraction",
+  "type": "object"
+}

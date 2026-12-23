@@ -41,7 +41,7 @@ flowchart TD
 
 ### JSON objects and conformance
 
-The dataset, recording and audio resource tables below follow the [dataset schema](../schemas/dataset.schema.json), [recording schema](../schemas/recording.schema.json) and [audio resource schema](../schemas/audio_resource.schema.json). Each schema defines a single object. All three use the [shared definitions](../schemas/common.schema.json).
+The dataset, recording and audio resource tables below follow the [dataset schema](../schemas/dataset.schema.json), [recording schema](../schemas/recording.schema.json) and [audio resource schema](../schemas/audio_resource.schema.json). Each schema defines a single object. All the schemas in this standard use the [shared definitions](../schemas/common.schema.json).
 
 - Supply only the properties defined for each object. This rule also applies to nested objects. Omit unknown optional values. Explicit JSON `null` is invalid.
 - The schemas check required properties, text, UUIDs and filenames. They also check timestamp notation, checksum notation, sample rates, counts and the notation, range and precision of decimal values.

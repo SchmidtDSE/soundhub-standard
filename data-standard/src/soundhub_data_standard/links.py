@@ -1,0 +1,138 @@
+from collections import defaultdict
+from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import dataclass, fields, is_dataclass
+from typing import Any
+from uuid import UUID
+
+from .annotations import Annotation, Assessment, Review
+from .models import ModelRun
+from .recordings import AudioResource, Dataset, Recording
+from .taxonomies import ConceptReference, TaxonomyVersion
+
+# The kinds of record that each field can refer to, in any record that has the field.
+REFERENCES = {
+    "source_dataset_id": (Dataset,),
+    "recording_id": (Recording,),
+    "audio_resource_id": (AudioResource,),
+    "run_id": (ModelRun,),
+    "review_id": (Review,),
+    "assessed_annotation_id": (Annotation,),
+    "retracted_id": (Annotation, Assessment),
+}
+
+
+@dataclass(frozen=True)
+class BrokenLink:
+    """A problem with an identifier in one field of a record."""
+
+    record: Any
+    field: str
+    target: UUID
+    problem: str
+
+    def __str__(self) -> str:
+        name = type(self.record).__name__
+        return f"{name} {self.record.id}: {self.field} {self.target} {self.problem}"
+
+
+def find_broken_links(records: Iterable) -> list[BrokenLink]:
+    """Find references to records that are absent or of the wrong kind.
+
+    Also find different records that share an identifier, and records that supersede each other.
+    """
+    # Several files can repeat the same record.
+    records = list(dict.fromkeys(records))
+    return [
+        *_find_shared_identifiers(records),
+        *_find_broken_references(records),
+        *_find_broken_concepts(records),
+        *_find_loops(records),
+    ]
+
+
+def _find_shared_identifiers(records: list) -> Iterator[BrokenLink]:
+    earlier = defaultdict(list)
+    for record in records:
+        same_id = earlier[record.id]
+        if not all(_are_different_versions(record, other) for other in same_id):
+            yield BrokenLink(record, "id", record.id, "also identifies a different record")
+        same_id.append(record)
+
+
+def _are_different_versions(record, other) -> bool:
+    both_taxonomies = isinstance(record, TaxonomyVersion) and isinstance(other, TaxonomyVersion)
+    return both_taxonomies and record.version != other.version
+
+
+def _find_broken_references(records: list) -> Iterator[BrokenLink]:
+    kinds = defaultdict(set)
+    for record in records:
+        kinds[record.id].add(type(record))
+    for record in records:
+        for field, target, expected in _list_references(record):
+            found = kinds.get(target, set())
+            if found.isdisjoint(expected):
+                names = " and ".join(sorted(kind.__name__ for kind in found))
+                problem = f"identifies the wrong kind of record: {names}" if found else "is absent"
+                yield BrokenLink(record, field, target, problem)
+
+
+def _list_references(record) -> Iterator[tuple[str, UUID, tuple[type, ...]]]:
+    """Yield the field, target and expected kinds of each reference that the record supplies."""
+    for part in _list_parts(record):
+        for field, expected in REFERENCES.items():
+            target = getattr(part, field, None)
+            if target is not None:
+                yield field, target, expected
+    for earlier in getattr(record, "supersedes", None) or ():
+        yield "supersedes", earlier, (type(record),)
+
+
+def _list_parts(value) -> Iterator:
+    """Yield a record and every object nested in it."""
+    if is_dataclass(value):
+        yield value
+        for field in fields(value):
+            yield from _list_parts(getattr(value, field.name))
+    elif isinstance(value, tuple):
+        for item in value:
+            yield from _list_parts(item)
+
+
+def _find_broken_concepts(records: list) -> Iterator[BrokenLink]:
+    concepts = defaultdict(set)
+    for record in records:
+        if isinstance(record, TaxonomyVersion):
+            concepts[record.id, record.version].update(concept.id for concept in record.concepts)
+    for record in records:
+        for part in _list_parts(record):
+            if not isinstance(part, (ModelRun, ConceptReference)):
+                continue
+            known = concepts.get((part.taxonomy_id, part.taxonomy_version))
+            if known is None:
+                problem = f"version {part.taxonomy_version} is absent"
+                yield BrokenLink(record, "taxonomy_id", part.taxonomy_id, problem)
+            elif isinstance(part, ConceptReference) and part.concept_id not in known:
+                problem = "is absent from its taxonomy version"
+                yield BrokenLink(record, "concept_id", part.concept_id, problem)
+
+
+def _find_loops(records: list) -> Iterator[BrokenLink]:
+    superseded = {record.id: getattr(record, "supersedes", None) or () for record in records}
+    for record in records:
+        for earlier in superseded[record.id]:
+            if _leads_to(earlier, record.id, superseded):
+                yield BrokenLink(record, "supersedes", earlier, "supersedes this record in turn")
+
+
+def _leads_to(start: UUID, target: UUID, superseded: Mapping[UUID, tuple[UUID, ...]]) -> bool:
+    """Say whether a chain of superseded records leads from the start to the target."""
+    waiting, visited = [start], set()
+    while waiting:
+        current = waiting.pop()
+        if current == target:
+            return True
+        if current not in visited:
+            visited.add(current)
+            waiting.extend(superseded.get(current, ()))
+    return False

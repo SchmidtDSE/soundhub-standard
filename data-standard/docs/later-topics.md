@@ -59,17 +59,15 @@ A correction preserves this confirmation unless the contributor changes it. A re
 
 ## Taxonomies
 
-### Adopted concepts and external identifiers
+### Adopted concepts and preferred labels
 
 **LATER-10 — Adopted concepts.** A taxonomy can combine concepts that the contributor defines with concepts adopted from another taxonomy. An adopted concept keeps its meaning from the source taxonomy version. The contributor does not need to define the concept again or reproduce the source hierarchy.
 
-**LATER-11 — External identifiers.** An external identifier identifies an entry in an external source. When a contributor adopts a concept from another taxonomy, the reference to the source entry belongs to the concept. It stays the same when the contributor changes a label.
-
-**LATER-12 — Preferred label.** Contributors can designate a preferred label.
+**LATER-11 — Preferred label.** Contributors can designate a preferred label.
 
 ### Hierarchies
 
-**LATER-13 — Structure.**
+**LATER-12 — Structure.**
 
 - Hierarchies are optional.
 - Within a taxonomy version, each concept has at most one parent.
@@ -78,13 +76,13 @@ A correction preserves this confirmation unless the contributor changes it. A re
 
 A **parent concept** is a broader category that includes every instance of its child concept.
 
-**LATER-14 — Classification.** Contributors can classify an observation using any concept in a hierarchy, including a parent concept.
+**LATER-13 — Classification.** Contributors can classify an observation using any concept in a hierarchy, including a parent concept.
 
-**LATER-15 — Limits of interpretation.** A broader classification alone does not establish whether the reviewer attempted a more specific identification.
+**LATER-14 — Limits of interpretation.** A broader classification alone does not establish whether the reviewer attempted a more specific identification.
 
 #### Biological rank
 
-**LATER-16 — Rank.** Contributors can specify a concept's biological rank. Rank is optional and independent of the concept's position in a hierarchy.
+**LATER-15 — Rank.** Contributors can specify a concept's biological rank. Rank is optional and independent of the concept's position in a hierarchy.
 
 ### Mappings
 
@@ -92,7 +90,7 @@ A **mapping** is a versioned collection of one or more scientific assertions abo
 
 #### Relationships
 
-**LATER-17 — Assertions.** Each assertion relates concepts in one version to concepts in the other. Contributors can explain why they chose a relationship. Explanations are optional.
+**LATER-16 — Assertions.** Each assertion relates concepts in one version to concepts in the other. Contributors can explain why they chose a relationship. Explanations are optional.
 
 | Relationship | Meaning |
 | --- | --- |
@@ -103,49 +101,49 @@ A **mapping** is a versioned collection of one or more scientific assertions abo
 | A splits into B and C | A later taxonomy version divides one concept into two or more concepts. |
 | B and C merge into A | A later taxonomy version combines two or more concepts into one concept. |
 
-**LATER-18 — Coverage of splits and merges.** Splits and merges require complete coverage. In both cases, the concepts on each side of the assertion must cover exactly the same instances.
+**LATER-17 — Coverage of splits and merges.** Splits and merges require complete coverage. In both cases, the concepts on each side of the assertion must cover exactly the same instances.
 
-**LATER-19 — Earlier observations.** A split alone cannot identify which new concept applies to an earlier observation.
+**LATER-18 — Earlier observations.** A split alone cannot identify which new concept applies to an earlier observation.
 
-**LATER-20 — Omitted relationships.** If a mapping omits a relationship, the omission alone gives no information about how the concepts relate.
+**LATER-19 — Omitted relationships.** If a mapping omits a relationship, the omission alone gives no information about how the concepts relate.
 
 #### When a mapping is needed
 
-**LATER-21 — Equivalence.** Contributors must use a mapping to assert that independently defined concepts are equivalent. Projects that adopt the same concept from the same source taxonomy version need no mapping to establish that they share its meaning.
+**LATER-20 — Equivalence.** Contributors must use a mapping to assert that independently defined concepts are equivalent. Projects that adopt the same concept from the same source taxonomy version need no mapping to establish that they share its meaning.
 
 #### Independent publication
 
-**LATER-22 — Independent mappings.**
+**LATER-21 — Independent mappings.**
 
 - Contributors can publish independent mappings between the same two taxonomy versions, even when the mappings disagree.
 - Each mapping has its own identity, versions and provenance.
 - Publishing or revising a mapping leaves the taxonomies and existing classifications unchanged.
 
-**LATER-23 — Use in analysis.** An analysis that uses a mapping identifies the mapping and version used.
+**LATER-22 — Use in analysis.** An analysis that uses a mapping identifies the mapping and version used.
 
 #### Mapping versions
 
-**LATER-24 — Changes to a mapping.**
+**LATER-23 — Changes to a mapping.**
 
 - A published mapping version is immutable.
 - Adding, removing or correcting an assertion requires a new version of the same mapping.
 - All versions of a mapping refer to the same two taxonomy versions.
 - Changing either taxonomy version requires a new mapping.
 
-**LATER-25 — Earlier analyses.** Earlier analyses retain their references to the mapping versions they used.
+**LATER-24 — Earlier analyses.** Earlier analyses retain their references to the mapping versions they used.
 
 ### Classifications and attributes
 
 An **attribute** describes a property of an observation or of an annotation about it. The same taxonomy concept can serve as a primary classification or as an attribute value. Its role depends on the question the researcher asks.
 
-**LATER-26 — Concept references.** An annotation and its attributes can refer directly to concepts from several taxonomies. Each reference identifies the concept and the taxonomy version that defines its meaning.
+**LATER-25 — Concept references.** An annotation and its attributes can refer directly to concepts from several taxonomies. Each reference identifies the concept and the taxonomy version that defines its meaning.
 
 ### Uncertainty in identification
 
-**LATER-27 — Uncertainty and groups.** A reviewer's uncertainty about which concept applies to an observation belongs to the annotation. A taxonomy can define a group of organisms or sounds as a single concept.
+**LATER-26 — Uncertainty and groups.** A reviewer's uncertainty about which concept applies to an observation belongs to the annotation. A taxonomy can define a group of organisms or sounds as a single concept.
 
-**LATER-28 — Alternatives.** Alternative identifications do not require a new concept for the group.
+**LATER-27 — Alternatives.** Alternative identifications do not require a new concept for the group.
 
 ### Exchange scope
 
-**LATER-29 — Exchange scope.** The exchange and compatibility domain covers which parts of a taxonomy to include in an exchange.
+**LATER-28 — Exchange scope.** The exchange and compatibility domain covers which parts of a taxonomy to include in an exchange.

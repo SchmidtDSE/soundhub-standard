@@ -1,4 +1,10 @@
 {
+  "datasets": [
+    {
+      "id": "8f129c74-2b48-4319-987f-ded7c7b25a42",
+      "name": "Dataset A"
+    }
+  ],
   "recordings": [
     {
       "id": "3a84e217-6e82-4c90-a154-99e328dc461b",
@@ -34,6 +40,17 @@
               "type": "common",
               "language": "en"
             }
+          ],
+          "external_identifiers": [
+            {
+              "source": "GBIF",
+              "identifier": "2497487"
+            },
+            {
+              "source": "eBird",
+              "version": "2024",
+              "identifier": "spoowl"
+            }
           ]
         },
         {
@@ -48,6 +65,17 @@
               "type": "common",
               "language": "en"
             }
+          ],
+          "external_identifiers": [
+            {
+              "source": "GBIF",
+              "identifier": "2497541"
+            },
+            {
+              "source": "eBird",
+              "version": "2024",
+              "identifier": "brdowl"
+            }
           ]
         },
         {
@@ -61,6 +89,17 @@
               "text": "Great Horned Owl",
               "type": "common",
               "language": "en"
+            }
+          ],
+          "external_identifiers": [
+            {
+              "source": "GBIF",
+              "identifier": "5959118"
+            },
+            {
+              "source": "eBird",
+              "version": "2024",
+              "identifier": "grhowl"
             }
           ]
         }

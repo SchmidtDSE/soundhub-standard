@@ -8,7 +8,7 @@ A model finds a Spotted Owl in a recording. Jordan listens, disagrees and identi
 
 | File | What it holds |
 | --- | --- |
-| [first-review.json](owl-history/first-review.json) | The recording, its audio, the taxonomy, the model run, its two detections and Jordan's first review |
+| [first-review.json](owl-history/first-review.json) | The dataset, the recording, its audio, the taxonomy, the model run, its two detections and Jordan's first review |
 | [history-a.json](owl-history/history-a.json) | What the first ending adds |
 | [history-b.json](owl-history/history-b.json) | What the second ending adds |
 | [second-run.json](owl-history/second-run.json) | Another run, with a stricter rule and more recordings |
@@ -29,6 +29,7 @@ Dates are in 2026 and in UTC. The recording is A1, which lasts 30 seconds.
 | What did the model predict? | Spotted Owl at seconds 12 to 15, with a score of 0.948. | [Detection](../docs/models.md#detection) |
 | Why is that a detection? | It names the run that produced it. The score meets the rule of that run, which is at least 0.1. | [Model run](../docs/models.md#model-run) |
 | Which Spotted Owl? | The concept in version 2.4 of the named taxonomy. The label alone would not say. | [TAX-01, CONCEPT-03](../docs/taxonomies.md#concepts-and-labels) |
+| Is it the same as GBIF's Spotted Owl? | It names GBIF entry 2497487 as related. That does not establish that both include exactly the same owls. | [CONCEPT-04](../docs/taxonomies.md#concepts-and-labels) |
 | What does Jordan conclude? | The Spotted Owl detection is incorrect. The sound at seconds 12 to 15 is a Barred Owl. | [Records](../docs/annotations.md#records) |
 | Which interval did Jordan assess? | Seconds 12 to 15. Playing seconds 10 to 17 gave context and did not change it. | [Review record](../docs/annotations.md#review-record) |
 | Did Jordan assess the Great Horned Owl detection? | No. Nothing refers to it. | [Assessment record](../docs/annotations.md#assessment-record) |

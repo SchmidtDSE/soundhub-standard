@@ -1,4 +1,26 @@
+import json
+from pathlib import Path
+
 import pytest
+from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
+
+SCHEMAS = Path(__file__).resolve().parents[1] / "schemas"
+
+
+@pytest.fixture(scope="session")
+def validators():
+    """Return a validator for each kind of record, by its plural name."""
+    schemas = {path.name: json.loads(path.read_text()) for path in SCHEMAS.glob("*.schema.json")}
+    for schema in schemas.values():
+        Draft202012Validator.check_schema(schema)
+    registry = Registry().with_resources(
+        (name, Resource.from_contents(schema)) for name, schema in schemas.items()
+    )
+    return {
+        name.removesuffix(".schema.json") + "s": Draft202012Validator(schema, registry=registry)
+        for name, schema in schemas.items()
+    }
 
 
 @pytest.fixture

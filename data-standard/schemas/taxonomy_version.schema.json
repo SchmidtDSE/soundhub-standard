@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the taxonomy. It is the same in every version."
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "The version. No two versions of a taxonomy share it."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "A label for the taxonomy."
+    },
+    "prepared_by": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "Who prepared this version."
+    },
+    "concepts": {
+      "description": "The concepts in this version. Each appears once.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Concept"
+      },
+      "minItems": 1,
+      "title": "Concepts",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "concepts"
+  ],
+  "title": "TaxonomyVersion",
+  "type": "object"
+}
