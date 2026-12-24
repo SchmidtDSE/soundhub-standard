@@ -17,7 +17,13 @@ class Label:
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
 class ExternalIdentifier:
     source: Text = Field(description="The external source, such as GBIF or eBird.")
-    version: OptionalValue[Text] = optional_field("The version of the source.")
+    kind: Text = Field(description="What the identifier is, such as taxon key or species code.")
+    kind_definition: OptionalValue[Text] = optional_field(
+        "The web address of the source's own definition of this kind."
+    )
+    version: OptionalValue[Text] = optional_field(
+        "The list or version of the source, if it has more than one."
+    )
     identifier: Text = Field(description="The identifier of the entry, as the source writes it.")
 
 

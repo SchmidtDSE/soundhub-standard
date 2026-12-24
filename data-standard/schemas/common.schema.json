@@ -134,9 +134,17 @@
           "$ref": "common.schema.json#/$defs/Text",
           "description": "The external source, such as GBIF or eBird."
         },
+        "kind": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "What the identifier is, such as taxon key or species code."
+        },
+        "kind_definition": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The web address of the source's own definition of this kind."
+        },
         "version": {
           "$ref": "common.schema.json#/$defs/Text",
-          "description": "The version of the source."
+          "description": "The list or version of the source, if it has more than one."
         },
         "identifier": {
           "$ref": "common.schema.json#/$defs/Text",
@@ -145,6 +153,7 @@
       },
       "required": [
         "source",
+        "kind",
         "identifier"
       ],
       "title": "ExternalIdentifier",

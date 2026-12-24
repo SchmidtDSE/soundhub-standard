@@ -29,7 +29,7 @@ Dates are in 2026 and in UTC. The recording is A1, which lasts 30 seconds.
 | What did the model predict? | Spotted Owl at seconds 12 to 15, with a score of 0.948. | [Detection](../docs/models.md#detection) |
 | Why is that a detection? | It names the run that produced it. The score meets the rule of that run, which is at least 0.1. | [Model run](../docs/models.md#model-run) |
 | Which Spotted Owl? | The concept in version 2.4 of the named taxonomy. The label alone would not say. | [TAX-01, CONCEPT-03](../docs/taxonomies.md#concepts-and-labels) |
-| Is it the same as GBIF's Spotted Owl? | It names GBIF entry 2497487 as related. That does not establish that both include exactly the same owls. | [CONCEPT-04](../docs/taxonomies.md#concepts-and-labels) |
+| Is it the same as GBIF's Spotted Owl? | It names GBIF taxon key 2497487 as related. That does not establish that both include exactly the same owls. | [CONCEPT-04](../docs/taxonomies.md#concepts-and-labels) |
 | What does Jordan conclude? | The Spotted Owl detection is incorrect. The sound at seconds 12 to 15 is a Barred Owl. | [Records](../docs/annotations.md#records) |
 | Which detection does Jordan offer Barred Owl in place of? | The Spotted Owl detection. The Barred Owl annotation names it in `in_place_of`. | [VERIFY-03](../docs/annotations.md#verification) |
 | Which interval did Jordan assess? | Seconds 12 to 15. Playing seconds 10 to 17 gave context and did not change it. | [The reviewer's work](../docs/annotations.md#the-reviewers-work) |
@@ -67,7 +67,7 @@ The second run used the same model on 12 May. Its rule accepts a score of 0.5 or
 | `nothing-found.wav` has no detections. Was it processed? | Yes. The second run lists it. These files hold every detection of both runs, so the rule accepted no score. This does not show that no owl called. | [RUN-03](../docs/models.md#model-run) |
 | Jordan disagreed with the first run's Spotted Owl detection. Has Jordan assessed the second run's? | No. | [Assessment record](../docs/annotations.md#assessment-record) |
 | Suppose that only the Spotted Owl detection of the first run is shared. Can a reader tell? | No. The standard has no way to say this yet. | [RUN-03](../docs/models.md#model-run) |
-| `damaged.wav` has no detections. What does that say about owls? | Nothing. Neither run lists it. The model may have failed, or nobody may have tried. | [RUN-03](../docs/models.md#model-run) |
+| `damaged.wav` has no detections. What does that say about owls? | Nothing. Neither run lists it. The list may be partial, the model may have failed, or nobody may have tried. | [RUN-03](../docs/models.md#model-run) |
 | Suppose that Jordan rejected both detections, one after the other, and offered an annotation in place of each. Which belongs to which? | Each annotation names its own detection in `in_place_of`. The same reviewer, form and day would not say. | [VERIFY-03](../docs/annotations.md#verification) |
 | Suppose that Jordan later changes only Barred Owl to Great Horned Owl. What is added? | One annotation. It supersedes Barred Owl and names the same Spotted Owl detection in `in_place_of`. The disagreement stays as it was. | [VERIFY-03, COR-01](../docs/annotations.md#rules-across-concepts) |
 | Suppose that the Barred Owl annotation does not say who created it. Who identified the Barred Owl? | Unknown, even though Jordan made the assessment. The annotation still stands, and still names the detection that it was offered in place of. | [PROV-01](../docs/annotations.md#provenance-and-interpretation) |

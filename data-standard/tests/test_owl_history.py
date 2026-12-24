@@ -126,7 +126,12 @@ def test_scores_and_segments_keep_their_precision():
     ("taxonomy_versions", {"concepts": [{
         "id": OTHER_ID,
         "labels": [{"text": "Barred Owl"}],
-        "external_identifiers": [{"source": "GBIF", "identifier": 2497541}],
+        "external_identifiers": [{"source": "GBIF", "kind": "taxon key", "identifier": 2497541}],
+    }]}),
+    ("taxonomy_versions", {"concepts": [{
+        "id": OTHER_ID,
+        "labels": [{"text": "Barred Owl"}],
+        "external_identifiers": [{"source": "GBIF", "identifier": "2497541"}],
     }]}),
 ])
 def test_python_and_the_schema_reject_the_same_records(kind, changes, validators):
@@ -145,6 +150,9 @@ def test_python_and_the_schema_reject_the_same_records(kind, changes, validators
         {"audio_resource_id": AUDIO, "start_seconds": "10.0", "end_seconds": "10"}
     ]}),
     ("taxonomy_versions", {"concepts": [{"id": OTHER_ID, "labels": [{"text": "Owl"}]}] * 2}),
+    ("model_runs", {"inputs": [
+        {"recording_id": RECORDING, "audio_resource_id": AUDIO}, {"recording_id": RECORDING}
+    ]}),
 ])
 def test_python_rejects_what_a_schema_cannot_express(kind, changes):
     with pytest.raises(ValidationError):
@@ -194,14 +202,16 @@ def test_every_reference_to_a_missing_record_is_reported(missing, names):
     ("assessments", {"supersedes": [SPOTTED_OWL]}, "supersedes", SPOTTED_OWL),
     ("annotations", {"supersedes": [DISAGREE]}, "supersedes", DISAGREE),
     ("annotations", {"in_place_of": DISAGREE}, "in_place_of", DISAGREE),
-    ("annotations", {"concept": example("annotations")["concept"] | {"taxonomy_version": "2.5"}},
-     "taxonomy_id", TAXONOMY),
+    ("annotations", {
+        "run_id": ..., "score": ...,
+        "concept": example("annotations")["concept"] | {"taxonomy_version": "2.5"},
+    }, "taxonomy_id", TAXONOMY),
     ("annotations", {"concept": example("annotations")["concept"] | {"concept_id": OTHER_ID}},
      "concept_id", OTHER_ID),
-    ("model_runs", {"taxonomy_version": "2.5"}, "taxonomy_id", TAXONOMY),
 ])
 def test_a_link_to_the_wrong_record_is_reported(kind, changes, field, target):
-    changed = TypeAdapter(KINDS[kind]).validate_python(example(kind) | changes)
+    data = {name: value for name, value in (example(kind) | changes).items() if value is not ...}
+    changed = TypeAdapter(KINDS[kind]).validate_python(data)
     others = [record for record in read_records("first-review") if record.id != changed.id]
     (link,) = find_broken_links([*others, changed])
     assert (link.record, link.field, str(link.target)) == (changed, field, target)
@@ -223,6 +233,29 @@ def test_an_annotation_offered_in_place_of_one_in_another_recording_is_reported(
     others = [record for record in records if record.id != moved.id]
     (link,) = find_broken_links([*others, elsewhere, moved])
     assert (link.record, link.field, str(link.target)) == (moved, "in_place_of", SPOTTED_OWL)
+
+
+def test_a_detection_on_a_recording_that_its_run_does_not_list_is_reported():
+    records = read_records("first-review")
+    unlisted = Recording(id=OTHER_ID, source_dataset_id=DATASET)
+    # Nothing is offered in place of the Great Horned Owl, so only its run can disagree.
+    moved = replace(of_kind(records, Annotation)[1], recording_id=unlisted.id)
+    others = [record for record in records if record.id != moved.id]
+    (link,) = find_broken_links([*others, unlisted, moved])
+    assert (link.record, link.field, str(link.target)) == (moved, "recording_id", OTHER_ID)
+
+
+@pytest.mark.parametrize("changes", [{"version": "2.5"}, {"id": OTHER_ID}])
+def test_a_detection_with_another_taxonomy_version_than_its_run_is_reported(changes):
+    records = read_records("first-review")
+    (taxonomy,) = of_kind(records, TaxonomyVersion)
+    other = replace(taxonomy, **changes)
+    owl = of_kind(records, Annotation)[0]
+    concept = replace(owl.concept, taxonomy_id=other.id, taxonomy_version=other.version)
+    changed = replace(owl, concept=concept)
+    others = [record for record in records if record.id != changed.id]
+    (link,) = find_broken_links([*others, other, changed])
+    assert (link.record, link.field, link.target) == (changed, "taxonomy_id", other.id)
 
 
 def test_different_records_with_one_identifier_are_reported_in_any_order():

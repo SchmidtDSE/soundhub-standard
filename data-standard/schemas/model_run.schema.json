@@ -42,7 +42,7 @@
       "description": "When the run started."
     },
     "inputs": {
-      "description": "The recordings that the model finished processing.",
+      "description": "Recordings that the model finished processing. Each appears once. The list can be partial.",
       "items": {
         "$ref": "common.schema.json#/$defs/RunInput"
       },

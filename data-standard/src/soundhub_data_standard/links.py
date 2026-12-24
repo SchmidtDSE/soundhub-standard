@@ -40,8 +40,8 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
     """Find references to records that are absent or of the wrong kind.
 
     Also find different records that share an identifier, records that supersede each other,
-    annotations offered in place of one from another recording, and recordings linked to a deployment
-    of another dataset.
+    annotations offered in place of one from another recording, recordings linked to a deployment of
+    another dataset, and detections that disagree with their run.
     """
     # Several files can repeat the same record.
     records = list(dict.fromkeys(records))
@@ -52,6 +52,7 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
         *_find_loops(records),
         *_find_other_recordings(records),
         *_find_other_datasets(records),
+        *_find_conflicts_with_runs(records),
     ]
 
 
@@ -159,3 +160,17 @@ def _find_other_datasets(records: list) -> Iterator[BrokenLink]:
         if deployment is not None and deployment.source_dataset_id != record.source_dataset_id:
             problem = "belongs to another dataset"
             yield BrokenLink(record, "deployment_id", deployment.id, problem)
+
+
+def _find_conflicts_with_runs(records: list) -> Iterator[BrokenLink]:
+    runs = {record.id: record for record in records if isinstance(record, ModelRun)}
+    for record in records:
+        run = runs.get(getattr(record, "run_id", None))
+        if run is None:
+            continue
+        if record.recording_id not in {item.recording_id for item in run.inputs}:
+            yield BrokenLink(record, "recording_id", record.recording_id, "is not listed by its run")
+        concept = record.concept
+        if (concept.taxonomy_id, concept.taxonomy_version) != (run.taxonomy_id, run.taxonomy_version):
+            problem = f"version {concept.taxonomy_version} is not the taxonomy version of its run"
+            yield BrokenLink(record, "taxonomy_id", concept.taxonomy_id, problem)

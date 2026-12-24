@@ -44,10 +44,14 @@
           "external_identifiers": [
             {
               "source": "GBIF",
+              "kind": "taxon key",
+              "kind_definition": "http://rs.gbif.org/terms/1.0/taxonKey",
+              "version": "Backbone Taxonomy, d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
               "identifier": "2497487"
             },
             {
               "source": "eBird",
+              "kind": "species code",
               "version": "2024",
               "identifier": "spoowl"
             }
@@ -69,10 +73,14 @@
           "external_identifiers": [
             {
               "source": "GBIF",
+              "kind": "taxon key",
+              "kind_definition": "http://rs.gbif.org/terms/1.0/taxonKey",
+              "version": "Backbone Taxonomy, d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
               "identifier": "2497541"
             },
             {
               "source": "eBird",
+              "kind": "species code",
               "version": "2024",
               "identifier": "brdowl"
             }
@@ -94,10 +102,14 @@
           "external_identifiers": [
             {
               "source": "GBIF",
+              "kind": "taxon key",
+              "kind_definition": "http://rs.gbif.org/terms/1.0/taxonKey",
+              "version": "Backbone Taxonomy, d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
               "identifier": "5959118"
             },
             {
               "source": "eBird",
+              "kind": "species code",
               "version": "2024",
               "identifier": "grhowl"
             }

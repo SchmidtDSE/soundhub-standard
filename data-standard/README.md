@@ -26,7 +26,7 @@ Pydantic dataclasses define the fields and validate values when you create a Pyt
 Each object is checked on its own. These functions read several records together, as the [owl example](examples/owl-history.md) shows:
 
 - `find_standing(annotations, assessments, retractions)` returns the identifiers of the annotations and assessments that are neither superseded nor retracted.
-- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, annotations offered in place of one from another recording, and recordings linked to a deployment of another dataset. Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.
+- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, annotations offered in place of one from another recording, recordings linked to a deployment of another dataset, and detections that [disagree with their run](docs/models.md#model-run). Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.
 
 ## Checking a period
 

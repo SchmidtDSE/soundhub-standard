@@ -52,7 +52,7 @@ A **model run** is an activity in which one version of a model processes one or 
 - Preserve the names that the software uses. The same name can mean different things for two models.
 - If the settings are absent or incomplete, the reader cannot conclude that two runs were configured in the same way.
 
-The [model run schema](../schemas/model_run.schema.json) checks this record.
+The [model run schema](../schemas/model_run.schema.json) checks this record. It cannot check that each recording appears once.
 
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |

@@ -52,5 +52,12 @@ class ModelRun:
     )
     started_at: OptionalValue[Timestamp] = optional_field("When the run started.")
     inputs: Annotated[tuple[RunInput, ...], Field(min_length=1)] = Field(
-        description="The recordings that the model finished processing."
+        description="Recordings that the model finished processing. Each appears once. "
+        "The list can be partial."
     )
+
+    @model_validator(mode="after")
+    def reject_repeated_recordings(self) -> Self:
+        if len({item.recording_id for item in self.inputs}) < len(self.inputs):
+            raise ValueError("A recording appears once in a run")
+        return self
