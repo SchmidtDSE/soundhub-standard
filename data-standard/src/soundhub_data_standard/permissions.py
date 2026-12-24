@@ -2,8 +2,9 @@ from collections.abc import Mapping
 
 from .annotations import Annotation, Assessment, Retraction
 from .models import ModelRun
+from .recordings import Deployment, Recording
 
-# The names that an agreement can permit, and the properties that each one covers.
+# Each mapping gives the names that an agreement can permit, and the properties that each covers.
 # For a run, `inputs` covers only the recordings that the party may see.
 ANNOTATION_FIELDS: Mapping[str, Mapping[type, tuple[str, ...]]] = {
     "identification": {
@@ -25,5 +26,17 @@ ANNOTATION_FIELDS: Mapping[str, Mapping[type, tuple[str, ...]]] = {
         Annotation: ("created_by", "acting_for", "audio_examined"),
         Assessment: ("created_by", "acting_for", "audio_examined"),
         Retraction: ("retracted_by", "reason"),
+    },
+}
+
+RECORDING_FIELDS: Mapping[str, Mapping[type, tuple[str, ...]]] = {
+    "contributor_reference": {Recording: ("contributor_reference",)},
+    "contributed_filename": {Recording: ("contributed_filename",)},
+    "start_time": {Recording: ("start_time",)},
+    "duration_seconds": {Recording: ("duration_seconds",)},
+    "coordinates": {Recording: ("coordinates",), Deployment: ("coordinates",)},
+    "deployment": {
+        Recording: ("deployment_id",),
+        Deployment: ("name", "start_time", "end_time"),
     },
 }

@@ -1,6 +1,6 @@
-from typing import Annotated
+from typing import Annotated, Self
 
-from pydantic import Field, StrictFloat, StrictStr
+from pydantic import Field, StrictFloat, StrictStr, model_validator
 from pydantic.dataclasses import dataclass
 
 from ._pydantic import DATACLASS_CONFIG, OptionalValue, optional_field
@@ -13,7 +13,7 @@ from .primitives import (
     Text,
     create_decimal_validator,
 )
-from .timestamps import Timestamp
+from .timestamps import Timestamp, is_certainly_before
 
 FILENAME_PATTERN = r"^(?!\.{1,2}" + END_OF_STRING + r")(?=[\s\S]*\S)[^/\\\u0000]+" + END_OF_STRING
 DURATION_PATTERN = r"^(?:[1-9][0-9]*(?:\.[0-9]{1,6})?|0\.(?!0+" + END_OF_STRING + r")[0-9]{1,6})" + END_OF_STRING
@@ -52,6 +52,39 @@ class Recording:
     coordinates: OptionalValue[Coordinates] = optional_field(
         "Capture coordinates in WGS 84 decimal degrees."
     )
+    deployment_id: OptionalValue[Identifier] = optional_field(
+        "The UUID of the deployment that the recording comes from."
+    )
+
+
+@dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
+class Deployment:
+    id: Identifier = Field(description="The stable UUID that identifies the deployment.")
+    source_dataset_id: Identifier = Field(
+        description="The UUID of the dataset that the deployment belongs to."
+    )
+    name: OptionalValue[Text] = optional_field("A label for the deployment.")
+    start_time: OptionalValue[Timestamp] = optional_field("When the deployment started.")
+    end_time: OptionalValue[Timestamp] = optional_field("When the deployment ended.")
+    coordinates: OptionalValue[Coordinates] = optional_field(
+        "The coordinates of the recorder in WGS 84 decimal degrees."
+    )
+
+    @model_validator(mode="after")
+    def validate_period(self) -> Self:
+        if self.start_time and self.end_time and is_certainly_before(self.end_time, self.start_time):
+            raise ValueError("The deployment ends before it starts")
+        return self
+
+
+def starts_outside_period(recording: Recording, deployment: Deployment) -> bool:
+    """Say whether the recording certainly starts before or after the period of the deployment."""
+    recorded, start, end = recording.start_time, deployment.start_time, deployment.end_time
+    if recorded is None:
+        return False
+    too_early = start is not None and is_certainly_before(recorded, start)
+    too_late = end is not None and is_certainly_before(end, recorded)
+    return too_early or too_late
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)

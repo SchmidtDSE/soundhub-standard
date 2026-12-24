@@ -2,9 +2,9 @@
 
 [SoundHub data standard](../../README.md) · Draft for partner review
 
-This specification defines individual dataset, recording and audio resource objects, recording identity and how to refer to the same interval across file versions. Partner agreement and packaging for collections remain open.
+This specification defines individual dataset, recording, audio resource and deployment objects, recording identity and how to refer to the same interval across file versions. Partner agreement and packaging for collections remain open.
 
-Definitions and rules record draft decisions. Examples, review guidance and open questions set no requirements. The [dataset](#dataset), [recording](#recording) and [audio resource](#audio-resource) tables state what partners must exchange. Other property lists define meanings. A listing alone does not say whether partners must supply a property.
+Definitions and rules record draft decisions. Examples, review guidance and open questions set no requirements. The [dataset](#dataset), [recording](#recording), [audio resource](#audio-resource) and [deployment](#deployment) tables state what partners must exchange. Other property lists define meanings. A listing alone does not say whether partners must supply a property.
 
 **For reviewers** — Check which identities stay the same when a partner moves a file, converts it or corrects a timestamp. Cite the rule identifier or definition when you report a disagreement.
 
@@ -12,7 +12,7 @@ Definitions and rules record draft decisions. Examples, review guidance and open
 
 ## Conceptual model
 
-The diagram and table summarise the definitions and rules linked below. Dashed arrows show optional links. See [Deployment](#deployment) for the conditions on direct links to a site or device.
+The diagram and table summarise the definitions and rules linked below. Dashed arrows show optional links.
 
 ```mermaid
 flowchart TD
@@ -23,10 +23,7 @@ flowchart TD
     S -->|selects an interval in| R
     R -->|belongs to exactly one| D[Source dataset]
     R -.->|at most one| P[Deployment]
-    R -.->|direct link| L[Site]
-    R -.->|direct link| M[Device]
-    P -->|at one| L
-    P -->|of one| M
+    P -->|belongs to exactly one| D
 ```
 
 | For one recording | Where to find the rule |
@@ -34,14 +31,14 @@ flowchart TD
 | Exactly one source dataset | [Minimum information (REC-01)](#recording) |
 | Zero or more audio resources in an exchange | [Audio resource](#audio-resource) and [availability (AV-01)](#availability-and-access) |
 | Zero or more segments | [Segment identity (SEG-01)](#segments) |
-| At most one deployment and one site | [Deployment links (DEP-02 to DEP-04)](#deployment) |
+| At most one deployment | [Links (DEP-02)](#deployment) |
 | One physical recorder, even if its identity is unknown | [Device (DEV-01)](#device) |
 
 ## Concept specifications
 
 ### JSON objects and conformance
 
-The dataset, recording and audio resource tables below follow the [dataset schema](../schemas/dataset.schema.json), [recording schema](../schemas/recording.schema.json) and [audio resource schema](../schemas/audio_resource.schema.json). Each schema defines a single object. All the schemas in this standard use the [shared definitions](../schemas/common.schema.json).
+The dataset, recording, audio resource and deployment tables below follow the [dataset schema](../schemas/dataset.schema.json), [recording schema](../schemas/recording.schema.json), [audio resource schema](../schemas/audio_resource.schema.json) and [deployment schema](../schemas/deployment.schema.json). Each schema defines a single object. All the schemas in this standard use the [shared definitions](../schemas/common.schema.json).
 
 - Supply only the properties defined for each object. This rule also applies to nested objects. Omit unknown optional values. Explicit JSON `null` is invalid.
 - The schemas check required properties, text, UUIDs and filenames. They also check timestamp notation, checksum notation, sample rates, counts and the notation, range and precision of decimal values.
@@ -86,6 +83,7 @@ A **recording** represents a continuous interval of captured audio. One original
 | `start_time` | Timestamp | No | The best available estimate of when capture began. |
 | `duration_seconds` | string | No | The best available estimate of the captured interval in seconds. |
 | `coordinates` | Coordinates | No | Capture coordinates in WGS 84 decimal degrees. |
+| `deployment_id` | Identifier | No | The UUID of the deployment that the recording comes from. |
 
 <!-- END GENERATED: recording -->
 
@@ -195,7 +193,7 @@ See [Segment positions and sample intervals](#segment-positions-and-sample-inter
 
 ### Site
 
-A **site** is a geographic grouping of monitoring locations that the contributor defines.
+A **site** is a geographic grouping of monitoring locations that the contributor defines. This section describes the term only. No object links to a site yet.
 
 **SITE-01 — Continuity.** Several deployments can use the same site. A site can persist across seasons, equipment changes and gaps in monitoring.
 
@@ -203,9 +201,9 @@ See [Deployment](#deployment) and [Coordinates](#coordinates).
 
 ### Device
 
-SoundHub uses **device** and **microphone** as synonyms. Both refer to an individual physical recorder.
+SoundHub uses **device** and **microphone** as synonyms. Both refer to an individual physical recorder. This section describes the term only. No object links to a device yet.
 
-**DEV-01 — Capture.** Each recording comes from exactly one device, even if the contributor cannot identify it. Recordings from different sites can refer to the same device.
+**DEV-01 — Capture.** Each recording comes from exactly one device, even if the contributor cannot identify it. Recordings from different sites can come from the same device.
 
 **DEV-02 — Identification.**
 
@@ -214,24 +212,32 @@ SoundHub uses **device** and **microphone** as synonyms. Both refer to an indivi
 
 ### Deployment
 
-A **deployment** describes the installation of one device at one site for a particular period.
+A **deployment** describes one recorder in one place for one period. Each deployment belongs to exactly one source dataset.
 
-**DEP-01 — Period.** The contributor decides when each deployment starts and ends.
+| Property | Type | Required? | Meaning |
+| --- | --- | --- | --- |
+| `id` | Identifier | Yes | The stable UUID that identifies the deployment. |
+| `source_dataset_id` | Identifier | Yes | The UUID of the dataset that the deployment belongs to. |
+| `name` | Text | No | A label for the deployment. |
+| `start_time` | Timestamp | No | When the deployment started. |
+| `end_time` | Timestamp | No | When the deployment ended. |
+| `coordinates` | Coordinates | No | The coordinates of the recorder in WGS 84 decimal degrees. |
 
-**DEP-02 — Link limits.** A recording can link to at most one deployment and at most one site.
+Write both times in the form that [REC-03 and REC-04](#recording) describe.
 
-| Rule | Recording | Links to the site and device |
-| --- | --- | --- |
-| DEP-03 | With a deployment | The deployment supplies both links. The recording has no direct link to either. |
-| DEP-04 | Without a deployment | The recording can link directly to the site, the device, both or neither. |
+**DEP-01 — Period.** The contributor decides when each deployment starts and ends. If the recorder moves to another place, or another recorder replaces it, that is a new deployment. If only a date is known, write the start as `00:00` and the end as `23:59` on that day. The end must not be certainly before the start, given the precision and any unknown UTC offset. Without an end, the deployment may still be running, or its end may be unknown.
 
-See [Coordinates](#coordinates) and the [open questions about field context](../../QUESTIONS.md#recordings-and-audio).
+**DEP-02 — Links.** A recording can link to at most one deployment, from its own source dataset.
+
+**DEP-03 — Times outside the period.** A recording remains valid if its start time is outside the period of its deployment. Preserve both values and the link. Report the conflict only if it is certain, given the precision and any unknown UTC offset. An unknown offset can be anything from −12:00 to +14:00. Treat each unknown offset separately.
+
+See [Coordinates](#coordinates), [Availability and access](#availability-and-access) and the [open questions about field context and permission](../../QUESTIONS.md#recordings-and-audio).
 
 ## Rules across concepts
 
 ### Text values
 
-**TEXT-01 — Recording and dataset text.** These rules apply to dataset names and descriptions, contributor references and contributed filenames.
+**TEXT-01 — Text in these objects.** These rules apply to dataset names and descriptions, deployment names, contributor references and contributed filenames.
 
 - Use Unicode text with at least one character other than whitespace. Omit unknown values.
 - Reject text that contains the NUL character (U+0000). Some databases cannot store it.
@@ -300,7 +306,7 @@ Capture **coordinates** describe where the recorder captured the audio.
 
 - Coordinates are optional for both recordings and deployments.
 - A site needs no coordinates.
-- A site link alone gives no basis for assigning coordinates to a deployment or recording.
+- Knowing the site alone gives no basis for assigning coordinates to a deployment or recording.
 
 **LOC-02 — Capture location.** Apply these steps in order.
 
@@ -310,7 +316,7 @@ Capture **coordinates** describe where the recorder captured the audio.
 
 **LOC-03 — Recording and deployment coordinates.**
 
-- For a recording, supply `coordinates` as an object with two [decimal strings](#decimal-strings), `latitude` and `longitude`. WGS 84 is implicit.
+- For a recording or a deployment, supply `coordinates` as an object with two [decimal strings](#decimal-strings), `latitude` and `longitude`. WGS 84 is implicit.
 - Supply latitude and longitude together in WGS 84 decimal degrees.
 - Latitude ranges from −90 to +90 degrees inclusive. Longitude ranges from −180 to +180 degrees inclusive.
 - Preserve the supplied precision of each value, up to seven decimal places.
@@ -335,9 +341,22 @@ Capture **coordinates** describe where the recorder captured the audio.
 | --- | --- |
 | Dataset | `id`, `name`, `description` |
 | Recording | `id`, `source_dataset_id` |
+| Deployment | `id`, `source_dataset_id` |
 | Audio resource | `id`, `recording_id`, `sample_rate`, `channel_count` |
 
 Contributors choose a dataset's name and description knowing that they are unrestricted. Any other field can be unrestricted only if applications need it to identify, link or play something, and it reveals nothing about the place, time, people or content. The sample count is restricted because, with the sample rate, it gives the duration.
+
+**AV-06 — Names for permission.** A deployment is part of its source dataset. By default, the agreement that covers the dataset also covers the deployment, as [ENT-01](../../governance-standard/docs/governance.md#entities) describes. An agreement uses these names to [permit viewing](../../governance-standard/docs/governance.md#document-format) of a recording and its deployment. Each name covers only the properties listed.
+
+| Name | Recording | Deployment |
+| --- | --- | --- |
+| `deployment` | `deployment_id` | `name`, `start_time`, `end_time` |
+| `coordinates` | `coordinates` | `coordinates` |
+
+Each other restricted property of a recording has its own name, which is the name of the property. For example, `start_time` covers only the start time of the recording.
+
+- **What `deployment` can reveal** — The name of a deployment can reveal a place, such as "Eagle nest, north ridge". The period can reveal the season of a recording, even to a party that may not view `start_time`. A steward who must protect either one leaves out `deployment`.
+- **Locations from a deployment** — [LOC-02](#coordinates) can take the location of a recording from its deployment. An application may tell a party with permission for `coordinates` only that the location came from a deployment. It may not show which deployment.
 
 See [Metadata fields](annotations.md#metadata-fields) for annotations and assessments.
 

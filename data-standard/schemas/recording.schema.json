@@ -33,6 +33,10 @@
     "coordinates": {
       "$ref": "common.schema.json#/$defs/Coordinates",
       "description": "Capture coordinates in WGS 84 decimal degrees."
+    },
+    "deployment_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the deployment that the recording comes from."
     }
   },
   "required": [

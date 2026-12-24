@@ -11,6 +11,7 @@ Pydantic dataclasses define the fields and validate values when you create a Pyt
 - `Dataset` identifies a collection of recordings.
 - `Recording` describes one recording and identifies its source dataset.
 - `AudioResource` describes one version of the audio file for a recording.
+- `Deployment` describes one recorder in one place for one period and identifies its source dataset.
 - `Coordinates` stores latitude and longitude at the supplied precision.
 - `TaxonomyVersion` lists the concepts in one version of a taxonomy, with their labels and any external identifiers. `ConceptReference` refers to one of them.
 - `ModelRun` describes one run of a model, its settings and the recordings that it processed.
@@ -25,9 +26,18 @@ Pydantic dataclasses define the fields and validate values when you create a Pyt
 Each object is checked on its own. These functions read several records together, as the [owl example](examples/owl-history.md) shows:
 
 - `find_standing(annotations, assessments, retractions)` returns the identifiers of the annotations and assessments that are neither superseded nor retracted.
-- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, and annotations offered in place of one from another recording. Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.
+- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, annotations offered in place of one from another recording, and recordings linked to a deployment of another dataset. Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.
 
-`ANNOTATION_FIELDS` maps each [name that an agreement can permit](docs/annotations.md#metadata-fields) to the properties that it covers.
+## Checking a period
+
+`starts_outside_period(recording, deployment)` says whether a recording certainly starts before or after [the period of its deployment](docs/recordings.md#deployment). A missing time gives no conflict. An unknown UTC offset could be anything from −12:00 to +14:00, and a time to the minute could be any moment in that minute. If any possible time is inside the period, there is no conflict. The function does not check that the recording links to the deployment.
+
+## Names for permission
+
+Two mappings give the properties that each name in an agreement covers:
+
+- `RECORDING_FIELDS` covers [recordings and deployments](docs/recordings.md#availability-and-access).
+- `ANNOTATION_FIELDS` covers [annotations, assessments, retractions and model runs](docs/annotations.md#metadata-fields).
 
 ## Versions
 

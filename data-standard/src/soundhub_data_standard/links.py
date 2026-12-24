@@ -6,12 +6,13 @@ from uuid import UUID
 
 from .annotations import Annotation, Assessment
 from .models import ModelRun
-from .recordings import AudioResource, Dataset, Recording
+from .recordings import AudioResource, Dataset, Deployment, Recording
 from .taxonomies import ConceptReference, TaxonomyVersion
 
 # The kinds of record that each field can refer to, in any record that has the field.
 REFERENCES = {
     "source_dataset_id": (Dataset,),
+    "deployment_id": (Deployment,),
     "recording_id": (Recording,),
     "audio_resource_id": (AudioResource,),
     "run_id": (ModelRun,),
@@ -38,8 +39,9 @@ class BrokenLink:
 def find_broken_links(records: Iterable) -> list[BrokenLink]:
     """Find references to records that are absent or of the wrong kind.
 
-    Also find different records that share an identifier, records that supersede each other, and
-    annotations offered in place of one from another recording.
+    Also find different records that share an identifier, records that supersede each other,
+    annotations offered in place of one from another recording, and recordings linked to a deployment
+    of another dataset.
     """
     # Several files can repeat the same record.
     records = list(dict.fromkeys(records))
@@ -49,6 +51,7 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
         *_find_broken_concepts(records),
         *_find_loops(records),
         *_find_other_recordings(records),
+        *_find_other_datasets(records),
     ]
 
 
@@ -147,3 +150,12 @@ def _find_other_recordings(records: list) -> Iterator[BrokenLink]:
         if existing is not None and existing.recording_id != record.recording_id:
             problem = "belongs to another recording"
             yield BrokenLink(record, "in_place_of", existing.id, problem)
+
+
+def _find_other_datasets(records: list) -> Iterator[BrokenLink]:
+    deployments = {record.id: record for record in records if isinstance(record, Deployment)}
+    for record in records:
+        deployment = deployments.get(getattr(record, "deployment_id", None))
+        if deployment is not None and deployment.source_dataset_id != record.source_dataset_id:
+            problem = "belongs to another dataset"
+            yield BrokenLink(record, "deployment_id", deployment.id, problem)

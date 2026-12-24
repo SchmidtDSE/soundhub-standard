@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The stable UUID that identifies the deployment."
+    },
+    "source_dataset_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the dataset that the deployment belongs to."
+    },
+    "name": {
+      "$ref": "common.schema.json#/$defs/Text",
+      "description": "A label for the deployment."
+    },
+    "start_time": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When the deployment started."
+    },
+    "end_time": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When the deployment ended."
+    },
+    "coordinates": {
+      "$ref": "common.schema.json#/$defs/Coordinates",
+      "description": "The coordinates of the recorder in WGS 84 decimal degrees."
+    }
+  },
+  "required": [
+    "id",
+    "source_dataset_id"
+  ],
+  "title": "Deployment",
+  "type": "object"
+}

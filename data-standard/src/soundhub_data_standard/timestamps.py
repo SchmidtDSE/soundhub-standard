@@ -26,6 +26,10 @@ TIMESTAMP_PATTERN = (
     r"(?:Z|[+-](?!00:00)(?:[01][0-9]|2[0-3]):[0-5][0-9])?" + END_OF_STRING
 )
 
+# An unknown UTC offset can be anything in this range.
+EARLIEST_OFFSET = timedelta(hours=-12)
+LATEST_OFFSET = timedelta(hours=14)
+
 
 class TimePrecision(IntEnum):
     """Count fractional digits. Minute precision omits seconds entirely."""
@@ -108,3 +112,27 @@ class Timestamp:
             result = f"{result[:19]}.{fraction}{result[19:]}"
         fields["datetime"] = result.replace("+00:00", "Z")
         return fields
+
+
+def is_certainly_before(first: Timestamp, second: Timestamp) -> bool:
+    """Say whether the first time is earlier, whatever its unknown offset or omitted digits are."""
+    _, first_end = _find_possible_range(first)
+    second_start, _ = _find_possible_range(second)
+    return first_end <= second_start
+
+
+def _find_possible_range(value: Timestamp) -> tuple[timedelta, timedelta]:
+    """Return the earliest possible UTC time and the end of the latest possible one."""
+    # Count from the first datetime, because a datetime near year 1 or 9999 cannot be shifted.
+    local = value.datetime.replace(tzinfo=None) - DateTime.min
+    offset = value.datetime.utcoffset()
+    earliest_offset, latest_offset = (
+        (EARLIEST_OFFSET, LATEST_OFFSET) if offset is None else (offset, offset)
+    )
+    return local - latest_offset, local - earliest_offset + _get_unit(value.precision)
+
+
+def _get_unit(precision: TimePrecision) -> timedelta:
+    if precision == TimePrecision.MINUTE:
+        return timedelta(minutes=1)
+    return timedelta(microseconds=10 ** (6 - precision))
