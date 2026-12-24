@@ -124,9 +124,9 @@ Omit any optional value that is unknown. The schemas for an [annotation](../sche
 | --- | --- | --- | --- |
 | `id` | Identifier | Yes | The UUID of the annotation. |
 | `recording_id` | Identifier | Yes | The recording. |
-| `segment` | Segment | No | See [SEG-03](recordings.md#segments). Without a segment, the annotation refers to the [recording](recordings.md#annotations). |
+| `segment` | Segment | No | See [SEG-03](recordings.md#segments). Without a segment, the annotation refers to the [recording](recordings.md#annotations). The segment of a [detection](models.md#detection) can end after the recording does. |
 | `concept` | Concept reference | Yes | See [Concept reference](taxonomies.md#concept-reference). |
-| `run_id` | Identifier | No | The [model run](models.md#model-run) that produced it. |
+| `run_id` | Identifier | No | The [model run](models.md#model-run) that produced it. See [RUN-04](models.md#model-run) for how a detection must agree with its run. |
 | `score` | Decimal string | No | The model's score, as supplied. Models use different scales, so it can be negative or greater than 1. |
 | `in_place_of` | Identifier | No | The existing annotation that the reviewer offers this one in place of. See [VERIFY-03](#verification). |
 | `supersedes` | List of identifiers | No | Earlier annotations that this one replaces. |

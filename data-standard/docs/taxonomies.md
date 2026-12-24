@@ -96,7 +96,22 @@ The [taxonomy version schema](../schemas/taxonomy_version.schema.json) checks th
 | --- | --- | --- | --- |
 | `id` | Identifier | Yes | The UUID of the concept. It appears once in a version. See [CONCEPT-05](#concept-identity-across-versions) for later versions. |
 | `labels` | List | Yes | At least one label. Each has a `text`, and can have a `type` and a `language`. |
-| `external_identifiers` | List | No | Entries in external sources. Each has a `source` and an `identifier`, and can have the `version` of the source. Write each as text, as the source gives it. |
+| `external_identifiers` | List | No | Entries in external sources. Each has a `source`, a `kind` and an `identifier`, and can have a `kind_definition` and a `version`. Write each as text. Write the `identifier` as the source gives it. |
+
+For each external identifier:
+
+- `kind` says what the identifier is, such as `taxon key`. It is required.
+- `kind_definition` is the web address of the source's own definition, if it has one.
+- Give the `version` when the source has more than one list or version. Leave it out if it is unknown.
+- Write the source name as the source does. Use `GBIF` and `eBird`.
+
+| Property | Spotted Owl in GBIF | Spotted Owl in eBird |
+| --- | --- | --- |
+| `source` | `GBIF` | `eBird` |
+| `kind` | `taxon key` | `species code` |
+| `kind_definition` | `http://rs.gbif.org/terms/1.0/taxonKey` | |
+| `version` | `Backbone Taxonomy, d7dddbf4-2cf0-4f39-9b2a-bb099caae36c` | `2024` |
+| `identifier` | `2497487` | `spoowl` |
 
 These records do not express hierarchies, ranks, adopted concepts, preferred labels or mappings. See [later topics](later-topics.md#taxonomies).
 

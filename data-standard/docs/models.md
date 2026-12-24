@@ -63,7 +63,7 @@ The [model run schema](../schemas/model_run.schema.json) checks this record.
 | `taxonomy_id`, `taxonomy_version` | Identifier, text | Yes | The taxonomy version that defines the model's output classes. See [CLASS-01](taxonomies.md#model-output-classes). |
 | `rule` | Object | No | How the run selected detections from the scores. It has a `minimum_score`, `highest_scores_per_window` or both. A score must meet every limit given. Without a `rule`, the reader does not know how the run selected them. |
 | `started_at` | Timestamp | No | When the run started. |
-| `inputs` | List | Yes | The recordings that the model finished processing. There is at least one. |
+| `inputs` | List | Yes | Recordings that the model finished processing. There is at least one. See [RUN-04](#model-run). |
 
 | Property of an input | Type | Required? | Meaning |
 | --- | --- | --- | --- |
@@ -74,11 +74,17 @@ The [model run schema](../schemas/model_run.schema.json) checks this record.
 
 - If a run lists a recording and the reader has every detection from that run, a recording with no detections means that the run produced none.
 - If the reader does not know whether they have every detection, they cannot conclude this.
-- If a run does not list a recording, the run gives no result for it. The model may have failed, or nobody may have tried.
+- If a run does not list a recording, the run gives no result for it. The list may be partial, the model may have failed, or nobody may have tried.
+
+**RUN-04 — Recordings in a run.**
+
+- The `inputs` can be a partial list, and can grow. No other property of a run changes.
+- Each recording appears once.
+- A detection refers to a recording in the `inputs` of its run, and to the taxonomy version of its run. If the record of the run is absent, the reader cannot check this.
 
 ### Detection
 
-A **detection** is an [annotation](annotations.md#annotation-record) produced by a model run. It names the run in `run_id`. When a model scores audio in windows, the segment is the window that it scored. The sound can be anywhere in that window.
+A **detection** is an [annotation](annotations.md#annotation-record) produced by a model run. It names the run in `run_id`. When a model scores audio in windows, the segment is the whole window that it scored, even if the window ends after the recording does. The sound can be anywhere in that window.
 
 ## Not yet covered
 
