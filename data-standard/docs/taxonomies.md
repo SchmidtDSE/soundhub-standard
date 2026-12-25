@@ -113,7 +113,7 @@ For each external identifier:
 | `version` | `Backbone Taxonomy, d7dddbf4-2cf0-4f39-9b2a-bb099caae36c` | `2024` |
 | `identifier` | `2497487` | `spoowl` |
 
-These records do not express hierarchies, ranks, adopted concepts, preferred labels or mappings. See [later topics](later-topics.md#taxonomies).
+These records do not express hierarchies, ranks, adopted concepts, preferred labels or mappings. A [draft](drafts/hierarchies-and-mappings.md) describes them.
 
 #### Concept reference
 
@@ -137,7 +137,7 @@ A record refers to a concept with all three of these properties. A label is neve
 
 ## Related material
 
-- [Example: following an owl identification](../examples/owl-history.md)
-- [Later topics](later-topics.md), such as hierarchies and mappings
+- [Example records](../README.md#example), and the [longer history](../tests/owl-history/) that the tests use
+- [Draft: hierarchies and mappings](drafts/hierarchies-and-mappings.md)
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)
 - [Annotations](annotations.md) · [Models and detections](models.md) · [Recordings and audio](recordings.md)

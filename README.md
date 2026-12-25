@@ -11,4 +11,8 @@ The governance standard builds on two existing web standards, PROV and ODRL. See
 
 ## Status
 
-Both standards are drafts. The data standard has a first draft for [model runs and detections](data-standard/docs/models.md). Other parts of models and inference, data selection, provenance and exchange across versions are proposed areas of work.
+Both standards are drafts. SoundHub App uses the parts that exist.
+
+- [What exists and what is planned](STATUS.md)
+- [Decisions to revisit](DECISIONS.md), if something gets in your way
+- [Open questions](QUESTIONS.md)

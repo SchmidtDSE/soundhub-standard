@@ -2,11 +2,11 @@
 
 [SoundHub governance standard](../README.md) · Draft, not part of the specification
 
-This draft collects ideas that the [specification](governance.md) does not cover yet. They set no requirements. A topic moves into the specification when a worked example needs it. Partners have not reviewed any of it.
+This draft collects ideas that the [specification](governance.md) does not cover yet. They set no requirements. A topic moves into the specification when a real case needs it. Partners have not reviewed any of it.
 
-Each topic separates draft decisions, which are agreed as a direction, from proposed wording, which is not agreed. The [wolf classifier example](../examples/wolf-classifier-draft.md) tests most of these topics. The [withdrawal draft](withdrawal-draft.md) covers what happens when permission ends.
+Each topic separates draft decisions, which are agreed as a direction, from proposed wording, which is not agreed.
 
-[Public licences](#public-licences) · [Kinds of activity](#kinds-of-activity) · [Versions of entities and groups](#versions-of-entities-and-groups) · [Authority](#authority) · [Conditions](#conditions) · [Obligations](#obligations) · [Derived results](#derived-results) · [Export](#export)
+[Public licences](#public-licences) · [Kinds of activity](#kinds-of-activity) · [Versions of entities and groups](#versions-of-entities-and-groups) · [Authority](#authority) · [Conditions](#conditions) · [Obligations](#obligations) · [Derived results](#derived-results) · [Export](#export) · [After a withdrawal](#after-a-withdrawal)
 
 ## Public licences
 
@@ -90,7 +90,7 @@ The second check does not rely on `governedBy`, so it can confirm that `governed
 
 **Proposed** — An agreement version is an entity. A change to the terms is an activity that produces a new version. `wasRevisionOf` links that version to the previous one.
 
-**Open problem** — The wolf example gives the steward authority in two ways. The steward has permission to set terms and also acts for the community. Choose one. It then becomes clear whether the `assigner` is the community or the steward.
+**Open problem** — A steward can get authority in two ways: from permission to set terms, or by acting for a community. Choose one. It then becomes clear whether the `assigner` is the community or the steward.
 
 ## Conditions
 
@@ -174,3 +174,46 @@ ODRL also allows a duty that stands beside the permissions. This may solve both 
 - Work outside the application can cite the stamp. This lets someone report later use and connect it to the earlier history.
 
 The file format is open.
+
+## After a withdrawal
+
+What happens to copies and results when permission ends. The agreed rules are in the specification, under [Withdrawal](governance.md#withdrawal) and [AGR-05](governance.md#agreements-and-versions).
+
+### Four different events
+
+The word "withdraw" has been used for several events. This section covers the first one.
+
+| Event | What it means | Where it is defined |
+| --- | --- | --- |
+| **Withdrawal of permission** | A party ends a permission that it gave. | This section, and [WITH-01](governance.md#withdrawal) |
+| Withdrawal of a recording or dataset | A steward excludes it from new work in every project. | SoundHub App. The standard does not define it. |
+| Scientific retraction | A contributor no longer stands by an annotation or assessment. | [RET-01](../../data-standard/docs/annotations.md#retraction) |
+| Expiry | A permission reaches its end date. | [Conditions](#conditions) |
+
+### What the agreement should state
+
+Proposed. Each row is a question that an agreement answers before anyone relies on it. If the agreement is silent, the answer is unknown. A party must then resolve it before new use ([PERM-01](governance.md#permission)).
+
+| Affected thing | Question |
+| --- | --- |
+| Activity in progress | Must it stop, or may it finish? |
+| Copies that a recipient holds | May the recipient keep them, or must it delete them? |
+| Annotations, including detections, and assessments | May the recipient keep, use and share them? |
+| A model trained with the data | May the recipient keep it, run it on new data, train it further or share it? |
+| Exports already shared | Must the recipient be told? May it continue to use them? |
+| Credit and other obligations | Which ones continue? |
+
+An agreement answers these questions with permissions and duties for kinds of activity, such as keep, delete or run ([obligations](#obligations) and [derived results](#derived-results)). A withdrawal needs no special kind of term.
+
+### Open questions
+
+1. **Existing results.** May a new agreement version reduce what a party may do with a result that already exists, such as a model? For example, a community lets a lab keep a model trained with its recordings, but no longer run it.
+2. **Authority.** Who may withdraw permission, and how does a recipient check that?
+3. **Effective time.** The standard lets a withdrawal take effect on a later date. The App design says that access stops immediately when a steward withdraws permission. Do these agree when the date is in the future?
+4. **Chains.** If a model was trained with withdrawn data, and a second model was trained from it, how far do the terms reach?
+5. **Mixed sources.** What happens to a result that depends on data from two partners when only one withdraws?
+6. **Deletion.** If a party requires deletion, may the provenance record remain? What may it still reveal?
+7. **Notice.** Who tells known recipients of an export? Unknown recipients cannot be told.
+8. **Restoration.** Does restored permission also restore use of a model trained earlier?
+
+Partners and the relevant authorities must review these questions, including Indigenous partners.

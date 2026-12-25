@@ -10,10 +10,10 @@ Numbers from different models, model versions or settings cannot be compared. Th
 
 | Property | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `run_id` | Yes | The model run that produced it. The run gives the model, version and settings. | Milestone 6 |
-| `recording_id` | Yes | The recording. | Milestone 6 |
-| `audio_resource_id` | Yes | The exact file that the model read. Two files of one recording can give different numbers. | Milestone 6 |
-| `segment` | Yes | The interval that the model read, written as in [SEG-03](../recordings.md#segments). | Milestone 6 |
+| `run_id` | Yes | The model run that produced it. The run gives the model, version and settings. | Similarity search |
+| `recording_id` | Yes | The recording. | Similarity search |
+| `audio_resource_id` | Yes | The exact file that the model read. Two files of one recording can give different numbers. | Similarity search |
+| `segment` | Yes | The interval that the model read, written as in [SEG-03](../recordings.md#segments). | Similarity search |
 
 The numbers themselves are not in the table. See question 2.
 
@@ -52,4 +52,4 @@ A search starts from Jordan's Barred Owl annotation, which has the same recordin
    - *A* — Widen the definition, and make the taxonomy optional.
    - *B* — Add a separate record for these runs.
    - *Recommendation: A.* One BirdNET run can produce both. Making the taxonomy optional changes an existing definition, so decide it before real runs are exchanged.
-4. **Which channel, and what about a window that ends in silence?** The Standard cannot name a channel yet. It also has an open question about windows that pass the end of the recording. Both change what "the exact audio" means. *Recommendation:* settle both before milestone 6. A1 has one channel, so this example avoids the problem.
+4. **Which channel, and what about a window that ends in silence?** The Standard cannot name a channel yet. It also has an open question about windows that pass the end of the recording. Both change what "the exact audio" means. *Recommendation:* settle both before similarity search. A1 has one channel, so this example avoids the problem.

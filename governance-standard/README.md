@@ -66,7 +66,7 @@ Use `ANNOTATE` in place of `LISTEN` to ask about annotating. `is_permitted` rais
 
 `read_agreement` raises an error for a document it cannot support. If it rejects any version, do not evaluate the others. The rejected version could withdraw a permission.
 
-The [worked example](examples/owl-correction.md) has four versions of an agreement and the expected answers.
+The [test documents](tests/owl-correction/) are four versions of one agreement, which start with a [first version](tests/owl-correction/version-1.json). The [tests](tests/test_owl_correction.py) give the expected answers.
 
 ### Limits
 

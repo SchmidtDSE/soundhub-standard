@@ -4,7 +4,7 @@
 
 The governance standard defines how parties describe and exchange the terms that govern entities and their use. Partners can use it independently of the data standard. It describes agreements with ODRL and activities with PROV. See [how they fit together](../README.md#built-on-prov-and-odrl). Partner agreement remains open.
 
-Only the [Decision notes](#decision-notes) section records draft decisions. The overview, review guidance, [examples](#related-material) and open questions set no requirements.
+Only the [Decision notes](#decision-notes) section records draft decisions. The overview, review guidance, examples and open questions set no requirements.
 
 **For reviewers** — Check which activities the terms permit and what changes when a party withdraws permission. Cite the rule identifier or definition when you report a disagreement.
 
@@ -144,7 +144,7 @@ A **condition** specifies when a permission applies. The draft can express only 
 
 **PERM-02 — Conditions that cannot be expressed.** If the standard cannot express a condition on a permission, the agreement leaves out that permission. A reader can therefore rely on each permission as written.
 
-**PERM-03 — Revealing a metadata field.** An activity may reveal a restricted metadata field to a party only when that party has permission to view the field. This applies wherever the value occurs, including in file headers, search results, summaries and derived products.
+**PERM-03 — Revealing a metadata field.** An activity may reveal a restricted metadata field to a party only when that party has permission to view the field. This applies wherever the value occurs, including in file headers, search results, summaries and derived products. A refusal is the same whether or not the value or the audio exists, so that it does not reveal this.
 
 **PERM-04 — Information in audio.** Permission to listen covers everything that can be heard and the length of the audio, even when the party may not view the same information as metadata. This is the only exception to PERM-03. It does not cover the file header.
 
@@ -197,6 +197,18 @@ Provenance describes what happened, using these relations from [PROV](https://ww
 - It belongs to the use of that entity (`prov:Usage`), not to the whole activity.
 - It does not state that the version permitted the use. The standard does not require a separate record of the decision to permit each activity.
 - Later changes to the agreement leave the reference unchanged.
+
+For example, Jordan listens to a recording for Forest Survey, under version 1 of the agreement. In Turtle, a text format for PROV:
+
+```turtle
+:playback a shb:listen ;
+    prov:startedAtTime "2026-05-10T09:00:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith :jordan ;
+    prov:used :A1-file ;
+    prov:qualifiedUsage [ a prov:Usage ; prov:entity :A1-file ; shb:governedBy terms:1 ] .
+:jordan prov:qualifiedDelegation
+    [ a prov:Delegation ; prov:agent :forest-survey ; prov:hadActivity :playback ] .
+```
 
 ### Document format
 
@@ -254,7 +266,7 @@ The package rejects two versions with the same `issued` time, because their orde
 
 ## Not yet covered
 
-These topics are part of the intended standard. This draft leaves them out until a worked example needs them. An agreement cannot express them yet. If a permission depends on one of them, the agreement leaves out that permission ([PERM-02](#permission)).
+These topics are part of the intended standard. This draft leaves them out until a real case needs them. An agreement cannot express them yet. If a permission depends on one of them, the agreement leaves out that permission ([PERM-02](#permission)).
 
 | Topic | Draft |
 | --- | --- |
@@ -266,10 +278,10 @@ These topics are part of the intended standard. This draft leaves them out until
 | Obligations, such as giving credit, returning results and sharing benefits | [Obligations](later-topics.md#obligations) |
 | Terms for models and other derived results | [Derived results](later-topics.md#derived-results) |
 | Export, onward sharing and reports of later use | [Export](later-topics.md#export) |
-| Copies and results that remain after a withdrawal | [Withdrawal](withdrawal-draft.md) |
+| Copies and results that remain after a withdrawal | [After a withdrawal](later-topics.md#after-a-withdrawal) |
 
 ## Related material
 
-- [Example: correcting an owl identification](../examples/owl-correction.md)
-- Drafts outside this specification: [later topics](later-topics.md), [withdrawal](withdrawal-draft.md) and the [wolf classifier example](../examples/wolf-classifier-draft.md)
+- [Four versions of one agreement](../tests/owl-correction/), and the [answers](../tests/test_owl_correction.py) that the package must give
+- [Later topics](later-topics.md), which are drafts outside this specification
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)

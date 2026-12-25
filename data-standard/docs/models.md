@@ -97,6 +97,6 @@ A **detection** is an [annotation](annotations.md#annotation-record) produced by
 
 ## Related material
 
-- [Example: following an owl identification](../examples/owl-history.md)
+- [Example records](../README.md#example), and the [longer history](../tests/owl-history/) that the tests use
 - [Annotations](annotations.md) · [Taxonomies](taxonomies.md) · [Recordings and audio](recordings.md)
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)

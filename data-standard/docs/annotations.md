@@ -94,7 +94,7 @@ A **non-detection** is a reviewer's conclusion that they checked for a sound and
 
 ##### Verification
 
-**VERIFY-01 — Assessment of an existing annotation.** When a reviewer assesses an existing annotation, they record their judgement in an assessment that refers to it. The annotation stays unchanged. The same rule applies whether a person or a model produced the annotation.
+**VERIFY-01 — Assessment of an existing annotation.** When a reviewer assesses an existing annotation, they record their judgement in an assessment that refers to it. The annotation stays unchanged. The same rule applies whether a person or a model produced the annotation. The assessment applies only to the annotation that it names. If another run finds the same call, that detection has not been assessed.
 
 **VERIFY-02 — Reviewer judgement.** The reviewer can agree, disagree or report uncertainty without supplying a replacement identification or new boundaries.
 
@@ -194,7 +194,7 @@ Without permission for `identification`, a party may not learn that any of these
 
 ## Related material
 
-- [Example: following an owl identification](../examples/owl-history.md)
-- [Later topics](later-topics.md), such as exhaustive reporting, attributes and consensus
+- [Example records](../README.md#example), and the [longer history](../tests/owl-history/) that the tests use
+- [Draft: richer annotations](drafts/richer-annotations.md), such as non-detections, counts and consensus
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)
 - [Recordings and audio](recordings.md) · [Models and detections](models.md) · [Taxonomies](taxonomies.md) · [Governance](../../governance-standard/docs/governance.md)

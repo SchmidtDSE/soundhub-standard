@@ -21,9 +21,39 @@ Pydantic dataclasses define the fields and validate values when you create a Pyt
 - `Timestamp` stores a date and time, its precision and an optional time zone.
 - `TimePrecision` specifies the precision of a timestamp, from minutes to microseconds.
 
+## Example
+
+A model finds a Spotted Owl at seconds 12 to 15. Jordan listens and disagrees. The first record is an annotation and the second is an assessment:
+
+```json
+{
+  "id": "00bb6d28-9199-4c09-97c0-a089378249fa",
+  "recording_id": "3a84e217-6e82-4c90-a154-99e328dc461b",
+  "segment": {"start_seconds": "12.0", "end_seconds": "15.0"},
+  "concept": {
+    "taxonomy_id": "82479fc1-dfd7-45d5-8e56-5a19bf82775a",
+    "taxonomy_version": "2.4",
+    "concept_id": "317392b4-74ac-40bf-a4da-d63ef43b8e47"
+  },
+  "run_id": "86f099e3-a0fa-4cae-8f1b-41101d1cfc84",
+  "score": "0.948"
+}
+```
+
+```json
+{
+  "id": "e1c4f580-5f15-45e5-8c35-61e401e788fe",
+  "assessed_annotation_id": "00bb6d28-9199-4c09-97c0-a089378249fa",
+  "judgement": "disagree",
+  "created_at": {"datetime": "2026-05-10T09:05:00Z"}
+}
+```
+
+The detection does not change. If Jordan identifies a Barred Owl instead, that is a new annotation that names the detection in `in_place_of`. The [test records](tests/owl-history/) hold the whole story, with its dataset, recording, taxonomy, model run and later changes.
+
 ## Reading a history
 
-Each object is checked on its own. These functions read several records together, as the [owl example](examples/owl-history.md) shows:
+Each object is checked on its own. These functions read several records together:
 
 - `find_standing(annotations, assessments, retractions)` returns the identifiers of the annotations and assessments that are neither superseded nor retracted.
 - `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, annotations offered in place of one from another recording, recordings linked to a deployment of another dataset, and detections that [disagree with their run](docs/models.md#model-run). Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.

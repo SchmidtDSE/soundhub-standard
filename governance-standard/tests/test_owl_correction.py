@@ -14,7 +14,7 @@ from soundhub_governance_standard import (
     version_in_effect,
 )
 
-EXAMPLE = Path(__file__).resolve().parents[1] / "examples/owl-correction"
+EXAMPLE = Path(__file__).resolve().parent / "owl-correction"
 DOCUMENTS = [(EXAMPLE / f"version-{number}.json").read_text() for number in (1, 2, 3, 4)]
 FOREST = "urn:uuid:b7a1d3c4-91f2-4e0b-a7d8-1c2e3f4a5b01"
 REGIONAL = "urn:uuid:c8b2e4d5-02a3-4f1c-b8e9-2d3f4a5b6c02"

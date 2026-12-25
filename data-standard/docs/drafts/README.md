@@ -4,7 +4,7 @@
 
 These pages show the whole planned shape of the data standard, so that an engineer can review it before we build more. They are a skeleton, not a specification. No schema or code supports the draft records. Where a choice is open, the page gives options and a recommendation. No recommendation is a decision.
 
-[Diagram](#diagram) · [Records](#records) · [Governance](#where-governance-connects) · [One detection](#one-detection-from-audio-to-training) · [Problems found](#problems-found-in-existing-definitions) · [Questions for the reviewer](#questions-for-the-reviewer)
+[Diagram](#diagram) · [Pages](#pages) · [Governance](#where-governance-connects) · [One detection](#one-detection-from-audio-to-training) · [Problems found](#problems-found-in-existing-definitions) · [Questions for the reviewer](#questions-for-the-reviewer)
 
 ## Diagram
 
@@ -72,53 +72,35 @@ flowchart BT
 
 The diagram leaves out two things. Annotations, assessments and selections can also name other records of their own kind. Records described in words only, other than the stamp, have no links yet.
 
-## Records
+## Pages
 
-| Record | Status | Links to | Needed for |
-| --- | --- | --- | --- |
-| [Dataset](../recordings.md#dataset) | Implemented | None | In use |
-| [Recording](../recordings.md#recording) | Implemented | Dataset, deployment | In use |
-| [Audio resource](../recordings.md#audio-resource) | Implemented | Recording | In use |
-| [Deployment](../recordings.md#deployment) | Implemented | Dataset | In use |
-| [Taxonomy version](../taxonomies.md#taxonomy-version-record) | Implemented | None | In use |
-| [Model run](../models.md#model-run) | Implemented | Recordings, audio resources, taxonomy version | In use |
-| [Annotation](../annotations.md#annotation-record), including a [detection](../models.md#detection) | Implemented | Recording, taxonomy version, model run or protocol, audio examined, other annotations | In use |
-| [Assessment](../annotations.md#assessment-record) | Implemented | Annotation, protocol, audio examined, other assessments | In use |
-| [Retraction](../annotations.md#retraction-record) | Implemented | Annotation or assessment | In use |
-| [Form](form.md) | Draft | Taxonomy version | Checkpoint 5 |
-| [Selection](selections.md), including a frozen collection | Draft | Annotations or recordings, answers, other selections, partition, model | Checkpoint 9, milestone 2 |
-| [Partition](selections.md#partition-fields) | Draft | Recordings | Milestone 2 |
-| [Embedding](embeddings.md) | Draft | Model run, recording, audio resource | Milestone 6 |
-| [Model](models-and-training.md) | Draft | Taxonomy version, training run | Milestones 7 and 8 |
-| [Training run](models-and-training.md#training-run-fields) | Draft | Model, selection, annotations, audio resources, model run | Milestones 7 and 8 |
-| [Workflow](workflow.md) | Draft, outline only | Form | Milestone 3 |
-| [Site](../recordings.md#site), [device](../recordings.md#device) | Words only | | No planned need |
-| [Audio transformation](../recordings.md#audio-transformations) | Words only | | No planned need |
-| [Non-detection](../annotations.md#limits-of-non-detection) | Words only | | See [training, question 1](models-and-training.md#open-questions) |
-| [Governance agreement](../../../governance-standard/docs/governance.md#document-format) | Implemented, in the governance standard | Dataset or other entity | In use |
-| [Stamp](../../../governance-standard/docs/later-topics.md#the-stamp) | Words only, in the governance standard | The exported result and its sources | Checkpoint 11 |
+[What exists and what is planned](../../../STATUS.md) lists every record and its status. These pages hold everything that is planned for the data standard:
+
+| Page | What it adds | How far it is |
+| --- | --- | --- |
+| [Form](form.md) | What a reviewer was asked | Fields proposed |
+| [Workflow](workflow.md) | A review with several stages | Outline |
+| [Selection, collection and partition](selections.md) | What was chosen, and what it is for | Fields proposed |
+| [Embedding](embeddings.md) | Numbers for similarity search | Fields proposed |
+| [Model and training run](models-and-training.md) | What made a model | Fields proposed |
+| [Richer annotations](richer-annotations.md) | Non-detections, counts, uncertain species and consensus | Rules only |
+| [Hierarchies and mappings](hierarchies-and-mappings.md) | Broader groups, and links between taxonomies | Rules only |
+
+Each table of fields says what a field is needed for:
+
+| Need | What a researcher can do |
+| --- | --- |
+| Correcting a detection | Say whether a detection is correct, with a form that has a record |
+| Reviewing a set | Review 100 detections one at a time, leave and return |
+| Exporting | Export answers that someone can read without the App |
+| Frozen collections | Freeze a collection and protect an evaluation set |
+| Protocol design | Design and share a review protocol |
+| Sampling | Draw a stratified sample and review by score |
+| Similarity search | Find similar examples |
+| Probes | Rank the next batch with a small classifier |
+| Training | Train a model and compare it with the old one |
 
 A [segment](../recordings.md#segments), a concept and a concept reference are parts of other records. A **review protocol** is the general name for a form or a workflow.
-
-[Later topics](../later-topics.md) holds draft rules for [hierarchies](../later-topics.md#hierarchies), [mappings](../later-topics.md#mappings), [counts](../later-topics.md#attributes) and [consensus](../later-topics.md#consensus-and-adjudication). These pages do not repeat them.
-
-### What each need is
-
-| Short name | What a researcher can do |
-| --- | --- |
-| Checkpoint 4 | Import detections from ROBIN |
-| Checkpoint 5 | Correct an owl detection on the first research page |
-| Checkpoint 9 | Review 100 detections one at a time, leave and return |
-| Checkpoint 11 | Export answers that someone can read without the App |
-| Milestone 2 | Freeze a collection and protect an evaluation set |
-| Milestone 3 | Design and share a review protocol |
-| Milestone 4 | Draw a stratified sample and review by score |
-| Milestone 5 | Upload recordings and run an existing model |
-| Milestone 6 | Find similar examples |
-| Milestone 7 | Rank the next batch with a probe |
-| Milestone 8 | Train a model and compare it with the old one |
-
-Checkpoint 4 and milestone 5 use existing records, so these pages add none for them. Checkpoint 4 has its own open questions, about the identifiers of an imported detection and results that were left out.
 
 ## Where governance connects
 
@@ -133,7 +115,7 @@ This section says how the parts meet today. It proposes no rules.
 
 ## One detection, from audio to training
 
-The drafts continue the [owl example](../../examples/owl-history.md). They reuse its identifiers and add these records. All are synthetic.
+The drafts continue the story in the [test records](../../tests/owl-history/). BirdNET finds a Spotted Owl and a Great Horned Owl in recording A1 on 9 May. On 10 May, Jordan rejects the Spotted Owl and identifies a Barred Owl. The drafts reuse those identifiers and add these records. All are synthetic.
 
 | Date in 2026 | Event | Record |
 | --- | --- | --- |
@@ -142,7 +124,7 @@ The drafts continue the [owl example](../../examples/owl-history.md). They reuse
 | 13 May | Alex plays seconds 21 to 24, and agrees with the Great Horned Owl detection. Only the drafts have this assessment. | Assessment `ef9520ef-e4d0-4433-baab-37df8a2048d5` of `20cbb351…`, form version 1 |
 | 14 May | The team freezes both items with their answers. | Selection `4e8223db…` |
 | 15 May | Training uses one item and excludes the other. | Training run `35145b2d…`, model `90946667…` |
-| 17 or 25 May | Jordan retracts Barred Owl. The frozen selection and the training run do not change. | The retraction of history A or B |
+| 17 or 25 May | Jordan retracts Barred Owl. The frozen selection and the training run do not change. | The retraction in `history-a.json` or `history-b.json` |
 
 Follow the Spotted Owl detection:
 
@@ -196,8 +178,8 @@ These need a decision. Nothing was changed.
 | How an embedding is identified | There can be many millions of them, and search indexes depend on it. |
 | Which name for permission covers each new field | A change to an existing name [ends permission to view](../../README.md#compatible-versions) until a steward renews it. |
 
-**Decide first** — The checkpoints need these answers soonest:
+**Decide first** — These answers are needed soonest:
 
-1. What should [version 1 of the form](form.md#open-questions) say? Before checkpoint 5.
-2. Is a frozen collection [the same record as a selection](selections.md#open-questions)? Before checkpoint 9.
-3. Should [an answer name its selection](selections.md#open-questions)? Before checkpoint 9.
+1. What should [version 1 of the form](form.md#open-questions) say? Before real answers name it.
+2. Is a frozen collection [the same record as a selection](selections.md#open-questions)? Before the first saved review.
+3. Should [an answer name its selection](selections.md#open-questions)? Before the first saved review.

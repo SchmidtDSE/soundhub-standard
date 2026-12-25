@@ -18,28 +18,28 @@ The same two records describe a **probe**, which is a small classifier that rank
 
 | Property | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `id` | Yes | The UUID of this version of the model. | Milestones 7 and 8 |
-| `name`, `version` | Yes | As in `model_name` and `model_version` of a [model run](../models.md#model-run). | Milestone 8 |
-| `taxonomy_id`, `taxonomy_version` | Yes | The taxonomy version of the output classes. See [CLASS-01](../taxonomies.md#model-output-classes). | Milestone 8 |
-| `training_run_id` | No | The training run that made it. Without it, the training data is unknown. | Milestones 7 and 8 |
+| `id` | Yes | The UUID of this version of the model. | Probes, training |
+| `name`, `version` | Yes | As in `model_name` and `model_version` of a [model run](../models.md#model-run). | Training |
+| `taxonomy_id`, `taxonomy_version` | Yes | The taxonomy version of the output classes. See [CLASS-01](../taxonomies.md#model-output-classes). | Training |
+| `training_run_id` | No | The training run that made it. Without it, the training data is unknown. | Probes, training |
 
 ## Training run fields
 
 | Property | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `id` | Yes | The UUID of the training run. | Milestones 7 and 8 |
-| `started_at` | No | When it started. | Milestone 8 |
-| `base_model_id` | No | The model that it started from, when fine-tuning. | Milestone 8 |
-| `embedding_run_id` | No | The model run whose [embeddings](embeddings.md) it learned from. | Milestone 7 |
-| `selection_id` | Yes | The frozen selection that was submitted. It also names the partition. | Milestones 7 and 8 |
-| `used` | Yes | The items that the training used. The list can be empty. | Milestones 7 and 8 |
-| `excluded` | Yes | The items that it did not use. Each has an `item_id` and a `reason` in words. | Milestone 8 |
+| `id` | Yes | The UUID of the training run. | Probes, training |
+| `started_at` | No | When it started. | Training |
+| `base_model_id` | No | The model that it started from, when fine-tuning. | Training |
+| `embedding_run_id` | No | The model run whose [embeddings](embeddings.md) it learned from. | Probes |
+| `selection_id` | Yes | The frozen selection that was submitted. It also names the partition. | Probes, training |
+| `used` | Yes | The items that the training used. The list can be empty. | Probes, training |
+| `excluded` | Yes | The items that it did not use. Each has an `item_id` and a `reason` in words. | Training |
 
 | Property of a used item | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `item_id` | Yes | The item in the selection. | Milestones 7 and 8 |
-| `label_annotation_ids` | Yes | The annotations whose concepts the training used as labels. | Milestones 7 and 8 |
-| `audio_resource_id` | No | The file that the training read, if known. | Milestone 8 |
+| `item_id` | Yes | The item in the selection. | Probes, training |
+| `label_annotation_ids` | Yes | The annotations whose concepts the training used as labels. | Probes, training |
+| `audio_resource_id` | No | The file that the training read, if known. | Training |
 
 ## Links
 
@@ -103,7 +103,7 @@ On 15 May, the team submitted the frozen selection of 14 May. ROBIN used one ite
 1. **How does the record hold an example that shows what a sound is not?** Jordan's "disagree" does not establish that no Spotted Owl called ([DET-01](../annotations.md#limits-of-non-detection)). A label is an annotation, and an annotation only says what is present.
    - *A* — First define a record for a [non-detection](../annotations.md#limits-of-non-detection), and let a label name it.
    - *B* — Let the training run say that it treated a "disagree" as a negative example.
-   - *Recommendation: B for milestone 8.* It reports what the software did and makes no claim about the sound. Use A when a form asks whether a species is absent.
+   - *Recommendation: B at first.* It reports what the software did and makes no claim about the sound. Use A when a form asks whether a species is absent.
 2. **Should a model run name its model by UUID?** Without that link, a reader cannot follow a training example to later detections, except by matching text.
    - *A* — Add an optional `model_id` to the model run, and keep the name and version.
    - *B* — Require each name and version to be unique.
@@ -114,7 +114,7 @@ On 15 May, the team submitted the frozen selection of 14 May. ROBIN used one ite
    - *Recommendation: A.* It follows the pattern of detections, and one run can make several models.
 4. **What if reviewers disagree about one item?**
    - *A* — The training run names the labels that it used. The selection keeps every answer.
-   - *B* — Require one agreed answer first, as a [consensus result](../later-topics.md#consensus-and-adjudication).
+   - *B* — Require one agreed answer first, as a [consensus result](richer-annotations.md#consensus-and-adjudication).
    - *Recommendation: A.* It records what happened under any method. B can still supply the label.
 5. **What if the software trained on a different interval?** A model may cut the item into its own windows.
    - *A* — Add an optional `segment` to a used item.

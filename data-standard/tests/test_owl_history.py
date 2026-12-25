@@ -21,7 +21,7 @@ from soundhub_data_standard import (
 from soundhub_data_standard.links import REFERENCES
 
 ROOT = Path(__file__).resolve().parents[1]
-EXAMPLE = ROOT / "examples/owl-history"
+EXAMPLE = ROOT / "tests/owl-history"
 SCHEMAS = ROOT / "schemas"
 KINDS = {
     "datasets": Dataset,

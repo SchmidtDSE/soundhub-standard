@@ -2,7 +2,7 @@
 
 [Map of the records](README.md) · **Draft for discussion. This page sets no requirements.**
 
-A **form** holds the questions that a reviewer answers, and the answers that they may choose. It is one kind of [review protocol](../annotations.md#review-protocols). Annotations and assessments can already name a protocol and its version. The owl example names version 1 of protocol `5e993d70…`, but no record says what it asked. Without that record, a reader cannot tell whether a missing replacement means "not asked" or "asked, but not identified".
+A **form** holds the questions that a reviewer answers, and the answers that they may choose. It is one kind of [review protocol](../annotations.md#review-protocols). Annotations and assessments can already name a protocol and its version. The test records name version 1 of protocol `5e993d70…`, but no record says what it asked. Without that record, a reader cannot tell whether a missing replacement means "not asked" or "asked, but not identified".
 
 This draft keeps the existing reference. The form has the same `id` in every version, as a taxonomy does. [PROT-02](../annotations.md#review-protocols) already says that a published version cannot change. Any change to the wording, the answers or the taxonomy therefore needs a new version. Existing answers keep the version that they name.
 
@@ -10,19 +10,19 @@ This draft keeps the existing reference. The form has the same `id` in every ver
 
 | Property | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `id` | Yes | The UUID of the form. It is the same in every version. Answers name it in `protocol.id`. | Checkpoint 5 |
-| `version` | Yes | The version. Answers name it in `protocol.version`. | Checkpoint 5 |
-| `questions` | Yes | The questions, in the order asked. | Checkpoint 5 |
+| `id` | Yes | The UUID of the form. It is the same in every version. Answers name it in `protocol.id`. | Correcting a detection |
+| `version` | Yes | The version. Answers name it in `protocol.version`. | Correcting a detection |
+| `questions` | Yes | The questions, in the order asked. | Correcting a detection |
 
 | Property of a question | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `key` | Yes | A short name, unique in the form. Other questions refer to it. | Checkpoint 5 |
-| `text` | Yes | The exact wording that the reviewer saw. | Checkpoints 5 and 11 |
-| `records` | Yes | What an answer creates: `judgement` for an assessment, or `concept` for an annotation in place of the detection. | Checkpoint 5 |
-| `required` | Yes | Whether the reviewer must answer when asked. | Checkpoint 5 |
-| `answers` | For `judgement` | The allowed values, each with the wording shown. | Checkpoints 5 and 11 |
-| `taxonomy_id`, `taxonomy_version` | For `concept` | The taxonomy version that the reviewer chooses from. | Checkpoint 5 |
-| `ask_when` | No | The earlier question and the answer that leads to this one. Without it, the question is always asked. | Checkpoint 5 |
+| `key` | Yes | A short name, unique in the form. Other questions refer to it. | Correcting a detection |
+| `text` | Yes | The exact wording that the reviewer saw. | Correcting a detection, exporting |
+| `records` | Yes | What an answer creates: `judgement` for an assessment, or `concept` for an annotation in place of the detection. | Correcting a detection |
+| `required` | Yes | Whether the reviewer must answer when asked. | Correcting a detection |
+| `answers` | For `judgement` | The allowed values, each with the wording shown. | Correcting a detection, exporting |
+| `taxonomy_id`, `taxonomy_version` | For `concept` | The taxonomy version that the reviewer chooses from. | Correcting a detection |
+| `ask_when` | No | The earlier question and the answer that leads to this one. Without it, the question is always asked. | Correcting a detection |
 
 ## Links
 
@@ -66,7 +66,7 @@ Jordan's "disagree" answers `correct`. Jordan's Barred Owl answers `replacement`
 
 ## Open questions
 
-1. **What should version 1 say?** The owl example describes the second question as "which class made the sound". The developer page shows only the word "Replacement".
+1. **What should version 1 say?** The test records describe the second question as "which class made the sound". The developer page shows only the word "Replacement".
    - *A* — Version 1 matches the developer page. The first research page publishes version 2.
    - *B* — Leave version 1 without content, and start at version 2.
    - *Recommendation: A.* The synthetic answers then have a readable form. Version 2 can improve the wording and name the full BirdNET taxonomy.
@@ -75,8 +75,8 @@ Jordan's "disagree" answers `correct`. Jordan's Barred Owl answers `replacement`
    - *B* — The form says "the taxonomy of the detection". One form then works for detections from several models.
    - *Recommendation: A.* A reader can list the allowed answers from the form alone. The three-owl taxonomy and the full BirdNET list then need different form versions.
 3. **Should an answer name its question?** Today the kind of record shows which question it answers. That fails when a form has two questions that both create annotations.
-   - *A* — Add the `key` of the question to annotations and assessments before milestone 3.
+   - *A* — Add the `key` of the question to annotations and assessments before anyone can design a form.
    - *B* — Allow at most one question of each kind.
-   - *Recommendation: B now, and A before milestone 3.* Real answers saved before then stay clear, because their forms have one question of each kind.
+   - *Recommendation: B now, and A before anyone can design a form.* Real answers saved before then stay clear, because their forms have one question of each kind.
 
-**Left for milestone 3** — Other kinds of question, a subset of a taxonomy, default answers, marks and written instructions.
+**Left for protocol design** — Other kinds of question, a subset of a taxonomy, default answers, marks and written instructions.

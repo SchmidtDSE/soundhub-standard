@@ -20,45 +20,45 @@ Answers need no separate revision numbers. Annotations and assessments never cha
 
 | Property | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `id` | Yes | The UUID of the selection. | Checkpoint 9 |
-| `created_at` | No | When the selection was made. It shows whether a test sample came before active learning. | Milestone 2 |
-| `items` | Yes | The items, in order. | Checkpoint 9 |
-| `method` | No | How the items were chosen. Without it, the method is unknown. | Checkpoint 9 |
-| `source_selection_ids` | No | Earlier selections that the items came from. | Milestone 2 |
-| `partition` | No | The `id` and `version` of the partition that the selection respected. | Milestone 2 |
+| `id` | Yes | The UUID of the selection. | Reviewing a set |
+| `created_at` | No | When the selection was made. It shows whether a test sample came before active learning. | Frozen collections |
+| `items` | Yes | The items, in order. | Reviewing a set |
+| `method` | No | How the items were chosen. Without it, the method is unknown. | Reviewing a set |
+| `source_selection_ids` | No | Earlier selections that the items came from. | Frozen collections |
+| `partition` | No | The `id` and `version` of the partition that the selection respected. | Frozen collections |
 
 | Property of an item | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `id` | Yes | The UUID of the item. A training report refers to it. | Milestone 8 |
-| `annotation_id` | One of these | The detection or other annotation to review. It already names its recording and segment. | Checkpoint 9 |
-| `recording_id`, with an optional `segment` | One of these | A recording, or part of one, that has no annotation. | Milestone 2 |
-| `answers` | No | The exact annotations and assessments that were frozen with the item. An absent list says nothing about whether answers exist. | Milestone 2 |
+| `id` | Yes | The UUID of the item. A training report refers to it. | Training |
+| `annotation_id` | One of these | The detection or other annotation to review. It already names its recording and segment. | Reviewing a set |
+| `recording_id`, with an optional `segment` | One of these | A recording, or part of one, that has no annotation. | Frozen collections |
+| `answers` | No | The exact annotations and assessments that were frozen with the item. An absent list says nothing about whether answers exist. | Frozen collections |
 
 | Property of the method | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `draw` | Yes | `all`, `first` or `random`. | Checkpoint 9 |
-| `filters` | No | Names and values, as text, as in the settings of a [model run](../models.md#model-run). | Checkpoint 9 |
-| `order` | No | The order used, in words. | Checkpoint 9 |
-| `requested_count` | No | How many items were wanted. Fewer items means a shortfall. | Checkpoint 9 |
-| `seed` | No | The seed of a random draw. | Milestone 2 |
-| `eligible_count` | No | How many items passed the filters. | Milestone 4 |
-| `strata` | No | For each stratum, its name, the eligible count and the requested count. | Milestone 4 |
-| `guided_by` | No | The confirmed example, or the [model](models-and-training.md), that ranked the items. | Milestones 6 and 7 |
+| `draw` | Yes | `all`, `first` or `random`. | Reviewing a set |
+| `filters` | No | Names and values, as text, as in the settings of a [model run](../models.md#model-run). | Reviewing a set |
+| `order` | No | The order used, in words. | Reviewing a set |
+| `requested_count` | No | How many items were wanted. Fewer items means a shortfall. | Reviewing a set |
+| `seed` | No | The seed of a random draw. | Frozen collections |
+| `eligible_count` | No | How many items passed the filters. | Sampling |
+| `strata` | No | For each stratum, its name, the eligible count and the requested count. | Sampling |
+| `guided_by` | No | The confirmed example, or the [model](models-and-training.md), that ranked the items. | Similarity search, probes |
 
 ## Partition fields
 
 | Property | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `id`, `version` | Yes | The UUID, which is the same in every version, and the version. | Milestone 2 |
-| `created_at` | No | When this version was made. | Milestone 2 |
-| `seed` | No | The seed, if the groups were assigned at random. | Milestone 2 |
-| `groups` | Yes | Recordings that must stay together. A recording appears in at most one group. | Milestone 2 |
+| `id`, `version` | Yes | The UUID, which is the same in every version, and the version. | Frozen collections |
+| `created_at` | No | When this version was made. | Frozen collections |
+| `seed` | No | The seed, if the groups were assigned at random. | Frozen collections |
+| `groups` | Yes | Recordings that must stay together. A recording appears in at most one group. | Frozen collections |
 
 | Property of a group | Required? | Meaning | Needed for |
 | --- | --- | --- | --- |
-| `recording_ids` | Yes | The recordings. | Milestone 2 |
-| `role` | No | `training`, `validation` or `test`. Without it, the group is unassigned and nobody uses it for any role. | Milestone 2 |
-| `reason` | No | Why these recordings belong together, such as "same deployment". | Milestone 2 |
+| `recording_ids` | Yes | The recordings. | Frozen collections |
+| `role` | No | `training`, `validation` or `test`. Without it, the group is unassigned and nobody uses it for any role. | Frozen collections |
+| `reason` | No | Why these recordings belong together, such as "same deployment". | Frozen collections |
 
 **Keeping training and test data apart** — Each item leads to one recording, and the partition gives that recording one role. A reader can therefore check a training run without the App. The check covers every clip from the recording, in every selection. It must also cover the items in `guided_by`, because a test example must not steer the search.
 
@@ -143,7 +143,7 @@ On 8 May, before any model ran, the team assigned three recordings. On 9 May, a 
    - *A* — Add an optional link from the answer to the selection item.
    - *B* — Add a record for each review, which lists its answers and says when the reviewer finished.
    - *C* — Keep this in the App.
-   - *Recommendation: A, decided before checkpoint 9.* Nobody can reconstruct this link later with certainty.
+   - *Recommendation: A, decided before the first saved review.* Nobody can reconstruct this link later with certainty.
 4. **Does each item need a UUID?**
    - *A* — Yes. Training reports and answers can then name it.
    - *B* — No. Use the position in the list, because the selection never changes.
@@ -155,4 +155,4 @@ On 8 May, before any model ran, the team assigned three recordings. On 9 May, a 
 6. **How do we find the same sound under two recording identifiers?** Two partners can contribute the same file ([ID-08](../recordings.md#changes-to-a-recording-or-file)), and a clip can become its own recording ([CLIP-02](../recordings.md#clips)). A partition cannot see that they match.
    - *A* — The person who makes the partition puts known copies in one group.
    - *B* — Add a link between recordings that hold the same sound.
-   - *Recommendation: A for milestone 2.* Matching checksums can suggest exact copies. They cannot find clips.
+   - *Recommendation: A at first.* Matching checksums can suggest exact copies. They cannot find clips.
