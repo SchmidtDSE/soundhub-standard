@@ -68,7 +68,7 @@ A **reviewer** is a person who makes an annotation or an assessment.
 
 ##### Review protocols
 
-A **review protocol**, such as a form or workflow, describes a scientific question and the instructions for answering it. The **subject** of the question describes which sounds, organisms or properties the reviewer should assess. The **objective** describes what the reviewer should determine about them.
+A **review protocol**, such as a [form](forms.md) or workflow, describes a scientific question and the instructions for answering it. The **subject** of the question describes which sounds, organisms or properties the reviewer should assess. The **objective** describes what the reviewer should determine about them.
 
 **PROT-01 — Instructions and practice.** The protocol describes what reviewers should do. An annotation or assessment describes what the reviewer actually did.
 
@@ -76,7 +76,15 @@ A **review protocol**, such as a form or workflow, describes a scientific questi
 
 ##### Audio coverage
 
-**Audio coverage** describes the recording or [segments](recordings.md#segments) that the reviewer actually inspected. It can include several separate intervals and needs no separate identity.
+**Audio coverage** describes the recording or [segments](recordings.md#segments) that the reviewer actually inspected. It can include several intervals and needs no separate identity. Intervals can overlap.
+
+An interval can say how the reviewer used the audio:
+
+- `listening` means that the reviewer heard it.
+- `spectrogram` means that a spectrogram of it was shown to the reviewer. It does not mean that they studied it.
+- Without a method, it is unknown.
+
+For example, Jordan sees seconds 9 to 18 as a spectrogram and plays seconds 12 to 15. The answer has one interval for each. The governance activity [Listen](../../governance-standard/docs/governance.md#activities) is wider than the method `listening`. It covers both.
 
 ### Rules across concepts
 
@@ -86,7 +94,7 @@ A **non-detection** is a reviewer's conclusion that they checked for a sound and
 
 **DET-01 — Limits of non-detection.** Missing findings, disagreement and retraction do not establish a non-detection. A non-detection does not establish that the sound did not occur or that the species was absent from the site.
 
-**DET-02 — Examining audio.** [Provenance](../../governance-standard/docs/governance.md#provenance) can say that a person listened to audio, even if they recorded no finding. That does not say which sounds they checked for, so it does not establish a non-detection.
+**DET-02 — Examining audio.** [Provenance](../../governance-standard/docs/governance.md#provenance) can say that a person listened to audio, or saw a picture of its sound, even if they recorded no finding. That does not say which sounds they checked for, so it does not establish a non-detection.
 
 #### Provenance and interpretation
 
@@ -139,13 +147,13 @@ An annotation from a person, and every assessment, can have these properties. Se
 
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
-| `protocol` | Object | No | The `id` and `version` of the [review protocol](#review-protocols), such as a form or workflow. |
+| `protocol` | Object | No | The `id` and `version` of the [review protocol](#review-protocols), such as a form or workflow. For a form, `question` can give the key of the [question](forms.md#decision-notes) that the record answers. |
 | `created_by` | Identifier | No | The reviewer. It identifies the person, not their name. |
 | `acting_for` | Identifier | No | The group that the reviewer acted for. |
 | `created_at` | Timestamp | No | When the reviewer submitted it. |
-| `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `start_seconds` and `end_seconds`, written as in a [segment](recordings.md#segments). It cannot state the channels yet. It can extend beyond the segment of the annotation. |
+| `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `start_seconds` and `end_seconds`, written as in a [segment](recordings.md#segments). It can also have a `method`, which is `listening` or `spectrogram`. It cannot state the channels yet. It can extend beyond the segment of the annotation. |
 
-The content of a protocol has no record yet.
+A [form](forms.md) records what a reviewer was asked. A workflow has no record yet.
 
 #### Assessment record
 
@@ -197,4 +205,4 @@ Without permission for `identification`, a party may not learn that any of these
 - [Example records](../README.md#example), and the [longer history](../tests/owl-history/) that the tests use
 - [Draft: richer annotations](drafts/richer-annotations.md), such as non-detections, counts and consensus
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)
-- [Recordings and audio](recordings.md) · [Models and detections](models.md) · [Taxonomies](taxonomies.md) · [Governance](../../governance-standard/docs/governance.md)
+- [Recordings and audio](recordings.md) · [Forms](forms.md) · [Models and detections](models.md) · [Taxonomies](taxonomies.md) · [Governance](../../governance-standard/docs/governance.md)

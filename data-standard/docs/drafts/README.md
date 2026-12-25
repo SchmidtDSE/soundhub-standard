@@ -37,7 +37,6 @@ flowchart BT
     RET[Retraction] -->|withdraws| ANN
     RET -->|withdraws| ASM
 
-    FORM --> TAX
     WF[Workflow] --> FORM
 
     SEL["Selection, including a frozen collection"] -->|items and answers| ANN
@@ -65,9 +64,9 @@ flowchart BT
     classDef done fill:#d5ecd4,stroke:#2f6b2f,color:#111
     classDef words fill:#fbeeb8,stroke:#8a6d00,color:#111
     classDef draft fill:#d9e6f7,stroke:#2b5797,color:#111,stroke-dasharray:5 3
-    class DS,REC,DEP,AR,RUN,ANN,ASM,RET,TAX,AG done
+    class DS,REC,DEP,AR,RUN,ANN,ASM,RET,TAX,AG,FORM done
     class STAMP words
-    class FORM,WF,SEL,PART,EMB,TR,MOD draft
+    class WF,SEL,PART,EMB,TR,MOD draft
 ```
 
 The diagram leaves out two things. Annotations, assessments and selections can also name other records of their own kind. Records described in words only, other than the stamp, have no links yet.
@@ -78,7 +77,7 @@ The diagram leaves out two things. Annotations, assessments and selections can a
 
 | Page | What it adds | How far it is |
 | --- | --- | --- |
-| [Form](form.md) | What a reviewer was asked | Fields proposed |
+| [Form design](form.md) | What a [form](../forms.md) cannot express yet | Questions only |
 | [Workflow](workflow.md) | A review with several stages | Outline |
 | [Selection, collection and partition](selections.md) | What was chosen, and what it is for | Fields proposed |
 | [Embedding](embeddings.md) | Numbers for similarity search | Fields proposed |
@@ -108,7 +107,7 @@ This section says how the parts meet today. It proposes no rules.
 
 - **Agreements cover datasets** — By default, the agreement for a dataset also covers its recordings, deployments, audio files, detections, annotations and assessments ([ENT-01 to ENT-03](../../../governance-standard/docs/governance.md#entities)).
 - **A selection can cross datasets** — Its items can therefore fall under different agreements. A list of detections also reveals that they exist. Without permission for `identification`, a party may not learn that ([FIELD-01](../annotations.md#metadata-fields)).
-- **Nothing covers the draft records yet** — No text says which terms apply to a form, selection, partition or embedding. A model is not part of a recording. An agreement cannot yet express terms for derived results ([ENT-04](../../../governance-standard/docs/governance.md#entities)).
+- **Nothing covers forms or the draft records yet** — No text says which terms apply to a form, selection, partition or embedding. A model is not part of a recording. An agreement cannot yet express terms for derived results ([ENT-04](../../../governance-standard/docs/governance.md#entities)).
 - **Some activities have no permission yet** — An agreement can permit a party to view, listen or annotate. It cannot yet permit a party to train, run a model or export.
 - **Provenance** — An activity uses records in a role, such as training example, under one agreement version ([provenance](../../../governance-standard/docs/governance.md#provenance)). The model run and training run supply the scientific half of that history.
 - **The stamp** — It travels with an export and names the sources of a result. It can name a form, a selection or a training run only if they have records.
@@ -135,7 +134,7 @@ Follow the Spotted Owl detection:
 | 3 | Detection `00bb6d28…`, Spotted Owl | Its `run_id` names the run | Implemented |
 | 4 | Selection `134909a5…`, first item | The item names the detection | Draft |
 | 5 | Jordan's "disagree" `e1c4f580…` and Barred Owl `f099ef01…` | Both name the detection. **Neither names the selection.** | Implemented |
-| 6 | Form `5e993d70…`, version 1 | Both answers name it in `protocol` | Draft form, implemented link |
+| 6 | Form `5e993d70…`, version 1 | Both answers name it in `protocol` | Implemented |
 | 7 | Frozen selection `4e8223db…`, first item | The item names the detection and both answers | Draft |
 | 8 | Training run `35145b2d…` | `used` names the item, the label `f099ef01…` and the audio | Draft |
 | 9 | Model `90946667…`, the owl classifier | It names the training run | Draft |
@@ -147,7 +146,6 @@ Follow the Spotted Owl detection:
 | --- | --- | --- |
 | Answer to selection | If a detection is in two reviews, a reader cannot tell which review an answer belongs to. | [Selections, question 3](selections.md#open-questions) |
 | Model run to model | The trace from a training clip to later detections stops, except by matching text. | [Training, question 2](models-and-training.md#open-questions) |
-| Answer to question | It is clear only while a form has one question of each kind. | [Form, question 3](form.md#open-questions) |
 | Recording to a copy or clip of it | The same sound can be in both training and test data. | [Selections, question 6](selections.md#open-questions) |
 
 In these drafts, each link points from the later record to the earlier one, so nobody edits an earlier record. The one open case is [training run and model](models-and-training.md#open-questions), question 3.
@@ -180,6 +178,5 @@ These need a decision. Nothing was changed.
 
 **Decide first** — These answers are needed soonest:
 
-1. What should [version 1 of the form](form.md#open-questions) say? Before real answers name it.
-2. Is a frozen collection [the same record as a selection](selections.md#open-questions)? Before the first saved review.
-3. Should [an answer name its selection](selections.md#open-questions)? Before the first saved review.
+1. Is a frozen collection [the same record as a selection](selections.md#open-questions)? Before the first saved review.
+2. Should [an answer name its selection](selections.md#open-questions)? Before the first saved review.

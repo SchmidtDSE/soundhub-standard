@@ -10,6 +10,7 @@ from .timestamps import Timestamp
 
 ELAPSED_PATTERN = r"^(?:0|[1-9][0-9]*)(?:\.[0-9]{1,6})?" + END_OF_STRING
 ElapsedTime = Annotated[DecimalValue, create_decimal_validator(ELAPSED_PATTERN)]
+Judgement = Literal["agree", "disagree", "uncertain"]
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
@@ -30,6 +31,9 @@ class Segment:
 class ProtocolReference:
     id: Identifier = Field(description="The UUID of the review protocol.")
     version: Text = Field(description="The version that the reviewer used.")
+    question: OptionalValue[Text] = optional_field(
+        "The key of the question in the form that this record answers."
+    )
 
 
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
@@ -40,6 +44,9 @@ class ExaminedAudio:
     )
     end_seconds: OptionalValue[ElapsedTime] = optional_field(
         "Elapsed time from the start of the recording. It is later than the start."
+    )
+    method: OptionalValue[Literal["listening", "spectrogram"]] = optional_field(
+        "How the reviewer used the audio. For `spectrogram`, it was shown to the reviewer."
     )
 
     @model_validator(mode="after")
@@ -122,7 +129,7 @@ class Assessment(_ReviewedRecord):
     assessed_annotation_id: Identifier = Field(
         description="The UUID of the annotation that the reviewer assessed."
     )
-    judgement: Literal["agree", "disagree", "uncertain"] = Field(
+    judgement: Judgement = Field(
         description="Whether the reviewer considers the annotation correct."
     )
 

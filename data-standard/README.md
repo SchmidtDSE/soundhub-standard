@@ -4,7 +4,7 @@
 
 ## Python reference implementation
 
-Pydantic dataclasses define the fields and validate values when you create a Python object. SoundHub generates [JSON Schemas](schemas/) from those definitions. Applications in any language can use a JSON Schema Draft 2020-12 validator to check the structure of each object. The specification defines what the fields mean and how records relate to each other. It covers [recordings](docs/recordings.md), [taxonomies](docs/taxonomies.md), [model runs](docs/models.md) and [annotations](docs/annotations.md).
+Pydantic dataclasses define the fields and validate values when you create a Python object. SoundHub generates [JSON Schemas](schemas/) from those definitions. Applications in any language can use a JSON Schema Draft 2020-12 validator to check the structure of each object. The specification defines what the fields mean and how records relate to each other. It covers [recordings](docs/recordings.md), [taxonomies](docs/taxonomies.md), [model runs](docs/models.md), [annotations](docs/annotations.md) and [forms](docs/forms.md).
 
 ## Public types
 
@@ -18,6 +18,7 @@ Pydantic dataclasses define the fields and validate values when you create a Pyt
 - `Annotation` says which concept a person or a model run identified, and where. `Segment` gives the part of the recording.
 - `Assessment` gives a reviewer's judgement of an annotation. Like an annotation from a person, it can say who made it, when, with which protocol and after examining which audio.
 - `Retraction` records that a contributor no longer stands by an annotation or assessment.
+- `Form` holds the questions that a reviewer answered, with the exact wording and the answers offered.
 - `Timestamp` stores a date and time, its precision and an optional time zone.
 - `TimePrecision` specifies the precision of a timestamp, from minutes to microseconds.
 
@@ -56,7 +57,7 @@ The detection does not change. If Jordan identifies a Barred Owl instead, that i
 Each object is checked on its own. These functions read several records together:
 
 - `find_standing(annotations, assessments, retractions)` returns the identifiers of the annotations and assessments that are neither superseded nor retracted.
-- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, annotations offered in place of one from another recording, recordings linked to a deployment of another dataset, and detections that [disagree with their run](docs/models.md#model-run). Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people, groups or review protocols, because the standard has no records for them.
+- `find_broken_links(records)` returns a `BrokenLink` for each reference to a record that is absent or of the wrong kind. It also reports different records that share an identifier, records that supersede each other, annotations offered in place of one from another recording, recordings linked to a deployment of another dataset, detections that [disagree with their run](docs/models.md#model-run), and answers that do not fit the [question](docs/forms.md#decision-notes) that they name. Each `BrokenLink` gives the record, the field, the identifier and the problem. The function does not check references to people or groups, because the standard has no records for them. It does not report an absent review protocol either, because a protocol can be a workflow, which has no record.
 
 ## Checking a period
 

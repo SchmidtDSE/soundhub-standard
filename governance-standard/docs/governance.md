@@ -96,7 +96,7 @@ The vocabulary defines these activities so far:
 | Activity | Identifier | Meaning | What permission covers |
 | --- | --- | --- | --- |
 | View | `https://example.org/soundhub/view` | A person reads an entity's metadata. | The listed metadata fields, including when they are sorted, filtered or summarised. |
-| Listen | `https://example.org/soundhub/listen` | A person hears an entity's audio. | The audio, and what it reveals under [PERM-04](#permission). |
+| Listen | `https://example.org/soundhub/listen` | A person hears an entity's audio, or sees a picture of its sound, such as a spectrogram. | The audio, and what it reveals under [PERM-04](#permission). |
 | Annotate | `https://example.org/soundhub/annotate` | A person records an [annotation or an assessment](../../data-standard/docs/annotations.md#annotations). | Adding annotations and assessments, including [corrections](../../data-standard/docs/annotations.md#corrections-and-retraction). |
 | Retract | `https://example.org/soundhub/retract` | A contributor records that they no longer stand by their own annotation or assessment. See [RET-01](../../data-standard/docs/annotations.md#retraction). | Needs no permission. See [PERM-06](#permission). |
 
@@ -146,7 +146,7 @@ A **condition** specifies when a permission applies. The draft can express only 
 
 **PERM-03 — Revealing a metadata field.** An activity may reveal a restricted metadata field to a party only when that party has permission to view the field. This applies wherever the value occurs, including in file headers, search results, summaries and derived products. A refusal is the same whether or not the value or the audio exists, so that it does not reveal this.
 
-**PERM-04 — Information in audio.** Permission to listen covers everything that can be heard and the length of the audio, even when the party may not view the same information as metadata. This is the only exception to PERM-03. It does not cover the file header.
+**PERM-04 — Information in audio.** Permission to listen covers everything that can be heard in the audio or seen in a picture of its sound, and the length of the audio, even when the party may not view the same information as metadata. This is the only exception to PERM-03. It does not cover the file header.
 
 **PERM-05 — Location information.** When known, preserve the distinction between an unknown location, a location that a party withheld and a location shared at reduced precision.
 

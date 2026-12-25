@@ -1,6 +1,50 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "The judgement that the assessment records.",
+          "enum": [
+            "agree",
+            "disagree",
+            "uncertain"
+          ],
+          "title": "Value",
+          "type": "string"
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The exact wording that the reviewer saw."
+        }
+      },
+      "required": [
+        "value",
+        "text"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "AskWhen": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The key of an earlier question."
+        },
+        "answer": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The value of the answer to it that leads to this question."
+        }
+      },
+      "required": [
+        "question",
+        "answer"
+      ],
+      "title": "AskWhen",
+      "type": "object"
+    },
     "Concept": {
       "additionalProperties": false,
       "properties": {
@@ -31,6 +75,82 @@
         "labels"
       ],
       "title": "Concept",
+      "type": "object"
+    },
+    "ConceptQuestion": {
+      "additionalProperties": false,
+      "dependentRequired": {
+        "taxonomy_id": [
+          "taxonomy_version"
+        ],
+        "taxonomy_version": [
+          "taxonomy_id"
+        ]
+      },
+      "oneOf": [
+        {
+          "required": [
+            "taxonomy_of"
+          ]
+        },
+        {
+          "required": [
+            "taxonomy_id"
+          ]
+        }
+      ],
+      "properties": {
+        "key": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "A short name, unique in the form."
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The exact wording that the reviewer saw."
+        },
+        "required": {
+          "description": "Whether the reviewer must answer when asked.",
+          "title": "Required",
+          "type": "boolean"
+        },
+        "ask_when": {
+          "$ref": "common.schema.json#/$defs/AskWhen",
+          "description": "When to ask this question. Without it, the question is always asked."
+        },
+        "records": {
+          "const": "concept",
+          "description": "An answer creates an annotation.",
+          "title": "Records",
+          "type": "string"
+        },
+        "taxonomy_of": {
+          "const": "assessed_annotation",
+          "description": "The reviewer chooses from the taxonomy version of the assessed annotation.",
+          "title": "Taxonomy Of",
+          "type": "string"
+        },
+        "taxonomy_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the taxonomy that the reviewer chooses from."
+        },
+        "taxonomy_version": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The version of that taxonomy."
+        },
+        "offered_in_place_of": {
+          "const": "assessed_annotation",
+          "description": "The reviewer offers the new annotation in place of the assessed one. Without it, the new annotation replaces nothing.",
+          "title": "Offered In Place Of",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "text",
+        "required",
+        "records"
+      ],
+      "title": "ConceptQuestion",
       "type": "object"
     },
     "ConceptReference": {
@@ -119,6 +239,15 @@
           "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,6})?(?![\\s\\S])",
           "title": "End Seconds",
           "type": "string"
+        },
+        "method": {
+          "description": "How the reviewer used the audio. For `spectrogram`, it was shown to the reviewer.",
+          "enum": [
+            "listening",
+            "spectrogram"
+          ],
+          "title": "Method",
+          "type": "string"
         }
       },
       "required": [
@@ -163,6 +292,52 @@
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])",
       "type": "string"
     },
+    "JudgementQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "A short name, unique in the form."
+        },
+        "text": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The exact wording that the reviewer saw."
+        },
+        "required": {
+          "description": "Whether the reviewer must answer when asked.",
+          "title": "Required",
+          "type": "boolean"
+        },
+        "ask_when": {
+          "$ref": "common.schema.json#/$defs/AskWhen",
+          "description": "When to ask this question. Without it, the question is always asked."
+        },
+        "records": {
+          "const": "judgement",
+          "description": "An answer creates an assessment.",
+          "title": "Records",
+          "type": "string"
+        },
+        "answers": {
+          "description": "The answers that the reviewer can choose, in the order shown.",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Answer"
+          },
+          "minItems": 1,
+          "title": "Answers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "text",
+        "required",
+        "records",
+        "answers"
+      ],
+      "title": "JudgementQuestion",
+      "type": "object"
+    },
     "Label": {
       "additionalProperties": false,
       "properties": {
@@ -195,6 +370,10 @@
         "version": {
           "$ref": "common.schema.json#/$defs/Text",
           "description": "The version that the reviewer used."
+        },
+        "question": {
+          "$ref": "common.schema.json#/$defs/Text",
+          "description": "The key of the question in the form that this record answers."
         }
       },
       "required": [

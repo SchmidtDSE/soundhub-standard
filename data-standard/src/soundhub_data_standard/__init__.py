@@ -7,6 +7,7 @@ from .annotations import (
     Segment,
 )
 from .coordinates import Coordinates
+from .forms import Answer, AskWhen, ConceptQuestion, Form, JudgementQuestion
 from .links import BrokenLink, find_broken_links
 from .models import DetectionRule, ModelRun, RunInput
 from .permissions import ANNOTATION_FIELDS, RECORDING_FIELDS
@@ -18,10 +19,13 @@ from .timestamps import TimePrecision, Timestamp
 __all__ = [
     "ANNOTATION_FIELDS",
     "Annotation",
+    "Answer",
+    "AskWhen",
     "Assessment",
     "AudioResource",
     "BrokenLink",
     "Concept",
+    "ConceptQuestion",
     "ConceptReference",
     "Coordinates",
     "Dataset",
@@ -29,6 +33,8 @@ __all__ = [
     "DetectionRule",
     "ExaminedAudio",
     "ExternalIdentifier",
+    "Form",
+    "JudgementQuestion",
     "Label",
     "ModelRun",
     "ProtocolReference",

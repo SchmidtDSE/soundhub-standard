@@ -110,6 +110,19 @@ def test_scores_and_segments_keep_their_precision():
     assert json.loads(adapter.dump_json(adapter.validate_json(json.dumps(data)))) == data
 
 
+def test_an_answer_keeps_its_question_and_each_method_of_examining_audio(validators):
+    protocol = example("assessments")["protocol"] | {"question": "correct"}
+    data = example("assessments") | {"protocol": protocol, "audio_examined": [
+        {"audio_resource_id": AUDIO, "start_seconds": "9.0", "end_seconds": "18.0",
+         "method": "spectrogram"},
+        {"audio_resource_id": AUDIO, "start_seconds": "12.0", "end_seconds": "15.0",
+         "method": "listening"},
+    ]}
+    validators["assessments"].validate(data)
+    adapter = TypeAdapter(Assessment)
+    assert json.loads(adapter.dump_json(adapter.validate_json(json.dumps(data)))) == data
+
+
 @pytest.mark.parametrize(("kind", "changes"), [
     ("annotations", {"run_id": ...}),
     ("annotations", {"concept": ...}),
@@ -118,6 +131,7 @@ def test_scores_and_segments_keep_their_precision():
     ("annotations", {"segment": {"start_seconds": "-1", "end_seconds": "15"}}),
     ("annotations", {"segment": {"start_seconds": "12", "end_seconds": "15.0000001"}}),
     ("assessments", {"judgement": "incorrect"}),
+    ("assessments", {"audio_examined": [{"audio_resource_id": AUDIO, "method": "played"}]}),
     ("model_runs", {"rule": {}}),
     ("model_runs", {"inputs": []}),
     ("model_runs", {"settings": {"window_overlap": 0.0}}),

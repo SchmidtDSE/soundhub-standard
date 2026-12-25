@@ -5,6 +5,7 @@ from typing import Any
 from uuid import UUID
 
 from .annotations import Annotation, Assessment
+from .forms import ConceptQuestion, Form
 from .models import ModelRun
 from .recordings import AudioResource, Dataset, Deployment, Recording
 from .taxonomies import ConceptReference, TaxonomyVersion
@@ -41,7 +42,8 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
 
     Also find different records that share an identifier, records that supersede each other,
     annotations offered in place of one from another recording, recordings linked to a deployment of
-    another dataset, and detections that disagree with their run.
+    another dataset, detections that disagree with their run, and answers that do not fit the
+    question that they name.
     """
     # Several files can repeat the same record.
     records = list(dict.fromkeys(records))
@@ -53,6 +55,7 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
         *_find_other_recordings(records),
         *_find_other_datasets(records),
         *_find_conflicts_with_runs(records),
+        *_find_conflicts_with_forms(records),
     ]
 
 
@@ -66,8 +69,9 @@ def _find_shared_identifiers(records: list) -> Iterator[BrokenLink]:
 
 
 def _are_different_versions(record, other) -> bool:
-    both_taxonomies = isinstance(record, TaxonomyVersion) and isinstance(other, TaxonomyVersion)
-    return both_taxonomies and record.version != other.version
+    # Every version of a taxonomy or a form has the same identifier.
+    versioned = type(record) is type(other) and isinstance(record, (TaxonomyVersion, Form))
+    return versioned and record.version != other.version
 
 
 def _find_broken_references(records: list) -> Iterator[BrokenLink]:
@@ -112,7 +116,10 @@ def _find_broken_concepts(records: list) -> Iterator[BrokenLink]:
             concepts[record.id, record.version].update(concept.id for concept in record.concepts)
     for record in records:
         for part in _list_parts(record):
-            if not isinstance(part, (ModelRun, ConceptReference)):
+            if not isinstance(part, (ModelRun, ConceptReference, ConceptQuestion)):
+                continue
+            # A question can use the taxonomy of the assessed annotation instead.
+            if part.taxonomy_id is None:
                 continue
             known = concepts.get((part.taxonomy_id, part.taxonomy_version))
             if known is None:
@@ -174,3 +181,23 @@ def _find_conflicts_with_runs(records: list) -> Iterator[BrokenLink]:
         if (concept.taxonomy_id, concept.taxonomy_version) != (run.taxonomy_id, run.taxonomy_version):
             problem = f"version {concept.taxonomy_version} is not the taxonomy version of its run"
             yield BrokenLink(record, "taxonomy_id", concept.taxonomy_id, problem)
+
+
+def _find_conflicts_with_forms(records: list) -> Iterator[BrokenLink]:
+    # An absent form is not a problem, because a protocol can be a workflow.
+    forms = {(record.id, record.version): record for record in records if isinstance(record, Form)}
+    for record in records:
+        protocol = getattr(record, "protocol", None)
+        form = forms.get((protocol.id, protocol.version)) if protocol is not None else None
+        if form is None or protocol.question is None:
+            continue
+        kinds = {question.key: question.records for question in form.questions}
+        if protocol.question not in kinds:
+            yield BrokenLink(record, "protocol", form.id, f"has no question {protocol.question}")
+        elif kinds[protocol.question] != _name_kind_of_answer(record):
+            problem = f"has a question {protocol.question} that creates another kind of record"
+            yield BrokenLink(record, "protocol", form.id, problem)
+
+
+def _name_kind_of_answer(record: Annotation | Assessment) -> str:
+    return "judgement" if isinstance(record, Assessment) else "concept"

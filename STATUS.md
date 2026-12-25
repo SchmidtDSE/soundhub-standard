@@ -17,7 +17,8 @@ Both standards are drafts, and partners have not agreed to them. Any development
 | [Taxonomy version](data-standard/docs/taxonomies.md#taxonomy-version-record) | Exists | What each species or sound name means |
 | [Model run](data-standard/docs/models.md#model-run) and [detection](data-standard/docs/models.md#detection) | Exists | What a model found, and how it ran |
 | [Annotation](data-standard/docs/annotations.md#annotation-record), [assessment](data-standard/docs/annotations.md#assessment-record), [retraction](data-standard/docs/annotations.md#retraction-record) | Exists | What a person identified, judged or no longer stands by |
-| [Form](data-standard/docs/drafts/form.md) | Draft | The questions that a reviewer answered |
+| [Form](data-standard/docs/forms.md) | Exists. SoundHub App does not use it yet. | The questions that a reviewer answered |
+| [Form design](data-standard/docs/drafts/form.md) | Draft | Questions about the type of a call, counts and notes |
 | [Workflow](data-standard/docs/drafts/workflow.md) | Draft, outline only | A review with several stages |
 | [Selection](data-standard/docs/drafts/selections.md) and frozen collection | Draft | Which items were chosen for review, and how |
 | [Partition](data-standard/docs/drafts/selections.md#partition-fields) | Draft | Which recordings are for training, validation or test |
@@ -35,7 +36,7 @@ The [map of the records](data-standard/docs/drafts/README.md) shows how the exis
 | Part | Status |
 | --- | --- |
 | [Agreements](governance-standard/docs/governance.md#document-format) with versions, withdrawal and an effective date | Exists |
-| Permission to view named fields, listen or annotate | Exists |
+| Permission to view named fields, listen (which includes seeing a spectrogram) or annotate | Exists |
 | [Retracting](governance-standard/docs/governance.md#permission) your own work, which needs no permission | Rule exists. The application checks who made the record. |
 | [Provenance relations](governance-standard/docs/governance.md#provenance) | Rules exist. The package does not write or read them. |
 | [Permission to run a model, train or export](governance-standard/docs/later-topics.md#kinds-of-activity) | Idea |

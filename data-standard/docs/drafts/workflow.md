@@ -2,7 +2,7 @@
 
 [Map of the records](README.md) · **Draft for discussion. This page sets no requirements.**
 
-A **workflow** describes a review with one or more stages. It says which form each stage uses and what decides the next stage. It is needed for protocol design. This page is only an outline, because a workflow depends on the [form](form.md).
+A **workflow** describes a review with one or more stages. It says which form each stage uses and what decides the next stage. It is needed for protocol design. This page is only an outline, because a workflow depends on the [form](../forms.md).
 
 ## Outline
 
