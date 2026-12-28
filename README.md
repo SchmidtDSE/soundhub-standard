@@ -9,6 +9,22 @@ A field team can use the data standard to share recordings with a lab while keep
 
 The governance standard builds on two existing web standards, PROV and ODRL. See [how they fit together](governance-standard/README.md#built-on-prov-and-odrl).
 
+## What the standard is
+
+The core of the data standard is a set of [Pydantic](https://docs.pydantic.dev/) classes, and the [JSON Schemas](data-standard/schemas/) that a script exports from them. There is one class and one schema for each kind of record, such as a recording, an annotation or a model run. Each class gives the fields of the record, their types and the values that they accept.
+
+- **In Python**, install the package and create the objects. Pydantic checks the values and reads and writes JSON.
+- **In any other language**, use the JSON Schemas to check the structure of the same JSON. You do not need Python.
+
+Two more parts complete the data standard:
+
+- **The specifications** in [`data-standard/docs/`](data-standard/docs/) say what the fields mean and how records relate to each other. A schema cannot say this.
+- **A few Python functions** read several records together. For example, they [find broken links](data-standard/README.md#reading-a-history) between records.
+
+The governance standard also has Pydantic classes, which define the form of an agreement, and functions that say what an agreement permits. It does not export JSON Schemas. An agreement is a JSON document that uses terms from ODRL, as its [specification](governance-standard/docs/governance.md#document-format) describes.
+
+Neither standard includes a database, an API or a user interface. Each application chooses its own, and exchanges records in the standard form.
+
 ## Why these are standards and not part of an application
 
 A detection or a reviewer's answer can outlive the application that made it. Another team must be able to read it, and say which recording, model and species list it refers to, without that application. The definitions are therefore separate from any database, API or page.

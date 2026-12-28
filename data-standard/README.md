@@ -2,7 +2,7 @@
 
 `soundhub-data-standard` defines how to represent bioacoustic recordings, taxonomies, model runs, annotations and assessments so different applications can exchange them.
 
-## Python reference implementation
+## Classes and schemas
 
 Pydantic dataclasses define the fields and validate values when you create a Python object. SoundHub generates [JSON Schemas](schemas/) from those definitions. Applications in any language can use a JSON Schema Draft 2020-12 validator to check the structure of each object. The specification defines what the fields mean and how records relate to each other. It covers [recordings](docs/recordings.md), [taxonomies](docs/taxonomies.md), [model runs](docs/models.md), [annotations](docs/annotations.md) and [forms](docs/forms.md).
 
