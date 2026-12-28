@@ -91,7 +91,7 @@ Each table of fields says what a field is needed for:
 | --- | --- |
 | Correcting a detection | Say whether a detection is correct, with a form that has a record |
 | Reviewing a set | Review 100 detections one at a time, leave and return |
-| Exporting | Export answers that someone can read without the App |
+| Exporting | Export answers that someone can read without the original application |
 | Frozen collections | Freeze a collection and protect an evaluation set |
 | Protocol design | Design and share a review protocol |
 | Sampling | Draw a stratified sample and review by score |
@@ -162,7 +162,7 @@ These need a decision. Nothing was changed.
 
 ## Questions for the reviewer
 
-1. **Can you follow one detection from the audio to a training example using only these records?** Try the [steps above](#one-detection-from-audio-to-training) without the App. Then go back from the owl classifier to the audio. Where did you have to guess?
+1. **Can you follow one detection from the audio to a training example using only these records?** Try the [steps above](#one-detection-from-audio-to-training) without any application. Then go back from the owl classifier to the audio. Where did you have to guess?
 2. **Which links are missing or point the wrong way?** The [list above](#missing-links) is our own. What did it miss?
 3. **What would be expensive to change after real data arrives?** These are our candidates. Which would you add or remove?
 

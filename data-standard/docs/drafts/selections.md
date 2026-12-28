@@ -10,7 +10,7 @@ These three ideas overlap, so this page designs them together. All three say som
 | **Frozen collection** | Which items and which exact answers did this experiment use? | No |
 | **Partition** | Which recordings are for training, validation or test? | Only as a new version |
 
-A frozen collection has everything that a selection has, plus the answers. This draft therefore uses one record, `Selection`, for both. An item in a frozen collection also lists its answers. The collection that a researcher edits from day to day is working state in the App, and has no record here.
+A frozen collection has everything that a selection has, plus the answers. This draft therefore uses one record, `Selection`, for both. An item in a frozen collection also lists its answers. The collection that a researcher edits from day to day is working state in an application, and has no record here.
 
 A partition is a separate record. It covers recordings, not items, and it can exist before anyone chooses an item. One partition can protect many selections.
 
@@ -60,7 +60,7 @@ Answers need no separate revision numbers. Annotations and assessments never cha
 | `role` | No | `training`, `validation` or `test`. Without it, the group is unassigned and nobody uses it for any role. | Frozen collections |
 | `reason` | No | Why these recordings belong together, such as "same deployment". | Frozen collections |
 
-**Keeping training and test data apart** — Each item leads to one recording, and the partition gives that recording one role. A reader can therefore check a training run without the App. The check covers every clip from the recording, in every selection. It must also cover the items in `guided_by`, because a test example must not steer the search.
+**Keeping training and test data apart** — Each item leads to one recording, and the partition gives that recording one role. A reader can therefore check a training run without the original application. The check covers every clip from the recording, in every selection. It must also cover the items in `guided_by`, because a test example must not steer the search.
 
 ## Links
 
@@ -142,7 +142,7 @@ On 8 May, before any model ran, the team assigned three recordings. On 9 May, a 
 3. **Should an answer name the selection that it was given in?** If one detection is in two reviews, today's records cannot say which review an answer belongs to.
    - *A* — Add an optional link from the answer to the selection item.
    - *B* — Add a record for each review, which lists its answers and says when the reviewer finished.
-   - *C* — Keep this in the App.
+   - *C* — Leave this to each application.
    - *Recommendation: A, decided before the first saved review.* Nobody can reconstruct this link later with certainty.
 4. **Does each item need a UUID?**
    - *A* — Yes. Training reports and answers can then name it.

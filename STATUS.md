@@ -4,7 +4,7 @@ Both standards are drafts, and partners have not agreed to them. Any development
 
 | Word | Meaning |
 | --- | --- |
-| **Exists** | The definition, the Python package and its tests support it. SoundHub App uses it. |
+| **Exists** | The definition, the Python package and its tests support it. |
 | **Draft** | A page proposes fields and lists open questions. No code supports it. |
 | **Idea** | Described in words only. |
 
@@ -17,7 +17,7 @@ Both standards are drafts, and partners have not agreed to them. Any development
 | [Taxonomy version](data-standard/docs/taxonomies.md#taxonomy-version-record) | Exists | What each species or sound name means |
 | [Model run](data-standard/docs/models.md#model-run) and [detection](data-standard/docs/models.md#detection) | Exists | What a model found, and how it ran |
 | [Annotation](data-standard/docs/annotations.md#annotation-record), [assessment](data-standard/docs/annotations.md#assessment-record), [retraction](data-standard/docs/annotations.md#retraction-record) | Exists | What a person identified, judged or no longer stands by |
-| [Form](data-standard/docs/forms.md) | Exists. SoundHub App does not use it yet. | The questions that a reviewer answered |
+| [Form](data-standard/docs/forms.md) | Exists | The questions that a reviewer answered |
 | [Form design](data-standard/docs/drafts/form.md) | Draft | Questions about the type of a call, counts and notes |
 | [Workflow](data-standard/docs/drafts/workflow.md) | Draft, outline only | A review with several stages |
 | [Selection](data-standard/docs/drafts/selections.md) and frozen collection | Draft | Which items were chosen for review, and how |

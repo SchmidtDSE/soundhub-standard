@@ -56,23 +56,17 @@ A **dataset** is a collection of recordings that the contributor defines. Each d
 
 **DATA-03 — Minimum information.** Only the dataset identifier is required. Renaming a dataset preserves its identifier.
 
-<!-- BEGIN GENERATED: dataset -->
-
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
 | `id` | Identifier | Yes | The stable, globally unique UUID of the dataset. |
 | `name` | Text | No | A label for the dataset. |
 | `description` | Text | No | Text that describes the collection. |
 
-<!-- END GENERATED: dataset -->
-
 ### Recording
 
 A **recording** represents a continuous interval of captured audio. One original audio file normally defines its boundaries, even when capture is continuous. See [Clips](#clips) for the case where the source recording is unknown.
 
 **REC-01 — Minimum information.** Each recording has its own globally unique identifier and refers to exactly one source dataset by UUID. Partners can exchange a recording without including the dataset itself. Applications decide what additional information they need.
-
-<!-- BEGIN GENERATED: recording -->
 
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
@@ -84,8 +78,6 @@ A **recording** represents a continuous interval of captured audio. One original
 | `duration_seconds` | string | No | The best available estimate of the captured interval in seconds. |
 | `coordinates` | Coordinates | No | Capture coordinates in WGS 84 decimal degrees. |
 | `deployment_id` | Identifier | No | The UUID of the deployment that the recording comes from. |
-
-<!-- END GENERATED: recording -->
 
 **REC-02 — Contributor references.** Preserve the contributor's reference even if it repeats within a dataset.
 

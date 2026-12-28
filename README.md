@@ -9,10 +9,52 @@ A field team can use the data standard to share recordings with a lab while keep
 
 The governance standard builds on two existing web standards, PROV and ODRL. See [how they fit together](governance-standard/README.md#built-on-prov-and-odrl).
 
+## Why these are standards and not part of an application
+
+A detection or a reviewer's answer can outlive the application that made it. Another team must be able to read it, and say which recording, model and species list it refers to, without that application. The definitions are therefore separate from any database, API or page.
+
+The two standards are separate because each is useful alone. They are in one repository because they still change together.
+
+## Where to start
+
+1. Read the [example](data-standard/README.md#example): a model finds a Spotted Owl, and a person disagrees.
+2. See [what exists and what is planned](STATUS.md).
+3. Read [how an agreement works](governance-standard/README.md#how-they-fit-together).
+4. Read [decisions to revisit](DECISIONS.md) for the main choices, and the reason for each.
+5. Look up exact rules in the specifications when you need them: [recordings](data-standard/docs/recordings.md), [taxonomies](data-standard/docs/taxonomies.md), [models](data-standard/docs/models.md), [annotations](data-standard/docs/annotations.md), [forms](data-standard/docs/forms.md) and [governance](governance-standard/docs/governance.md). [What sets a requirement](data-standard/README.md#what-sets-a-requirement) says how to read them.
+
+To use or change the Python packages, see [Python packages](#python-packages).
+
 ## Status
 
-Both standards are drafts. SoundHub App uses the parts that exist.
+Both standards are drafts.
 
 - [What exists and what is planned](STATUS.md)
 - [Decisions to revisit](DECISIONS.md), if something gets in your way
 - [Open questions](QUESTIONS.md)
+
+## Python packages
+
+Each standard has a Python package, which needs Python 3.12 or later. The packages are not on PyPI. Install one from a Git tag, for example with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv add "soundhub-data-standard @ git+https://github.com/SchmidtDSE/soundhub-standard@data-standard-v0.1.0.dev7#subdirectory=data-standard"
+```
+
+For the governance package, use its own name, tag and folder.
+
+### Change a definition
+
+Each package has its own environment. Run its tests from its folder, `data-standard/` or `governance-standard/`:
+
+```bash
+uv run pytest
+```
+
+In the data standard, the Python classes define the fields, and a script writes the JSON Schemas from them. After you change a class, run this in `data-standard/`:
+
+```bash
+uv run python scripts/generate.py
+```
+
+A test fails if the schemas are out of date. The tables in `docs/` are written by hand, so change them too. Then check whether the change needs a [new version](data-standard/README.md#versions), and update [STATUS.md](STATUS.md).

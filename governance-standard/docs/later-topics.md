@@ -186,7 +186,7 @@ The word "withdraw" has been used for several events. This section covers the fi
 | Event | What it means | Where it is defined |
 | --- | --- | --- |
 | **Withdrawal of permission** | A party ends a permission that it gave. | This section, and [WITH-01](governance.md#withdrawal) |
-| Withdrawal of a recording or dataset | A steward excludes it from new work in every project. | SoundHub App. The standard does not define it. |
+| Withdrawal of a recording or dataset | A steward excludes it from new work in every project. | The standard does not define it. |
 | Scientific retraction | A contributor no longer stands by an annotation or assessment. | [RET-01](../../data-standard/docs/annotations.md#retraction) |
 | Expiry | A permission reaches its end date. | [Conditions](#conditions) |
 
@@ -209,7 +209,7 @@ An agreement answers these questions with permissions and duties for kinds of ac
 
 1. **Existing results.** May a new agreement version reduce what a party may do with a result that already exists, such as a model? For example, a community lets a lab keep a model trained with its recordings, but no longer run it.
 2. **Authority.** Who may withdraw permission, and how does a recipient check that?
-3. **Effective time.** The standard lets a withdrawal take effect on a later date. The App design says that access stops immediately when a steward withdraws permission. Do these agree when the date is in the future?
+3. **Effective time.** The standard lets a withdrawal take effect on a later date. An application may stop access immediately when a steward withdraws permission. Do these agree when the date is in the future?
 4. **Chains.** If a model was trained with withdrawn data, and a second model was trained from it, how far do the terms reach?
 5. **Mixed sources.** What happens to a result that depends on data from two partners when only one withdraws?
 6. **Deletion.** If a party requires deletion, may the provenance record remain? What may it still reveal?

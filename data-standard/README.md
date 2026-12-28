@@ -6,6 +6,18 @@
 
 Pydantic dataclasses define the fields and validate values when you create a Python object. SoundHub generates [JSON Schemas](schemas/) from those definitions. Applications in any language can use a JSON Schema Draft 2020-12 validator to check the structure of each object. The specification defines what the fields mean and how records relate to each other. It covers [recordings](docs/recordings.md), [taxonomies](docs/taxonomies.md), [model runs](docs/models.md), [annotations](docs/annotations.md) and [forms](docs/forms.md).
 
+## What sets a requirement
+
+The specifications mix rules with explanations. Only some parts set requirements, and all of them are still draft decisions:
+
+| Page | What sets a requirement |
+| --- | --- |
+| [Taxonomies](docs/taxonomies.md), [models](docs/models.md), [annotations](docs/annotations.md), [forms](docs/forms.md) | Only the section "Decision notes" |
+| [Recordings](docs/recordings.md) | The definitions, and the rules with an identifier such as REC-01. This page has no "Decision notes". |
+| [Drafts](docs/drafts/README.md) | Nothing |
+
+Examples, review guidance and open questions never set requirements.
+
 ## Public types
 
 - `Dataset` identifies a collection of recordings.
