@@ -4,7 +4,7 @@
 
 A **training run** is an activity that uses examples to make a new model. A **model** here means one version of a model, such as BirdNET 2.4. Together, the two records let a reader trace a model back to the exact clips and answers that shaped it. They also let a reader trace a clip forward to every model that used it.
 
-What a researcher submits and what the software uses can differ. For example, a file may fail to load. The [selection](selections.md) says what was submitted. The training run says what happened to each item. Three outcomes are possible:
+What a researcher submits and what the software uses can differ. For example, a file may fail to load. The [selection](../selections.md) says what was submitted. The training run says what happened to each item. Three outcomes are possible:
 
 | The item is in | Meaning |
 | --- | --- |
@@ -45,7 +45,7 @@ The same two records describe a **probe**, which is a small classifier that rank
 
 - **From a model** — To its taxonomy version and its training run. The result names the activity, as a detection names its run.
 - **From a training run** — To a base model, a selection, labels, audio resources and, for a probe, a model run.
-- **To a model** — From a later training run, or from a selection that it guided. A model run names its model only by name and version. See question 2.
+- **To a model** — From a later training run, or, if a field is added, from a selection that it guided. A model run names its model only by name and version. See question 2.
 
 ## Example
 

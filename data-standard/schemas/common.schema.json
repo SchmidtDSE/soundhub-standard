@@ -424,6 +424,42 @@
       "title": "Segment",
       "type": "object"
     },
+    "SelectionItem": {
+      "additionalProperties": false,
+      "dependentRequired": {
+        "segment": [
+          "recording_id"
+        ]
+      },
+      "oneOf": [
+        {
+          "required": [
+            "annotation_id"
+          ]
+        },
+        {
+          "required": [
+            "recording_id"
+          ]
+        }
+      ],
+      "properties": {
+        "annotation_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the annotation, such as a detection."
+        },
+        "recording_id": {
+          "$ref": "common.schema.json#/$defs/Identifier",
+          "description": "The UUID of the recording, for an item without an annotation."
+        },
+        "segment": {
+          "$ref": "common.schema.json#/$defs/Segment",
+          "description": "The part of the recording. Without it, the item is the whole recording."
+        }
+      },
+      "title": "SelectionItem",
+      "type": "object"
+    },
     "Text": {
       "pattern": "^\\s*[^\\s\\u0000][^\\u0000]*$",
       "type": "string"

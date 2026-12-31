@@ -14,7 +14,7 @@ A **workflow** describes a review with one or more stages. It says which form ea
 | What the reviewer may see | Such as the predicted species, the score or earlier answers. A workflow can only hide what the terms permit a person to see. |
 | Sequence | Stage by stage, item by item or batch by batch. |
 
-A workflow names no recordings and no [selection](selections.md). A colleague can then use it on their own recordings, without access to the original ones.
+A workflow names no recordings and no [selection](../selections.md). A colleague can then use it on their own recordings, without access to the original ones.
 
 **In the owl story** — Stage 1 uses the owl form. Stage 2 receives only the detections marked "Incorrect", and asks a second reviewer to identify the sound.
 
@@ -24,4 +24,4 @@ A workflow names no recordings and no [selection](selections.md). A colleague ca
    - *A* — `protocol` always names the form. A second link leads to the workflow and stage.
    - *B* — `protocol` names the workflow, and the reader finds the form through the stage.
    - *Recommendation: A.* An answer then leads directly to its question. Answers saved before workflows exist need no change.
-2. **Does each use of a workflow need a record?** Someone must be able to say which version was used on which selection. This is the same question as [question 3 about selections](selections.md#open-questions). *Recommendation:* decide both together.
+2. **Does each use of a workflow need a record?** Someone must be able to say which version was used on which selection. An answer already names its [selection](../selections.md), but nothing names the workflow used on it.

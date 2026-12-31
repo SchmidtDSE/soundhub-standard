@@ -71,6 +71,9 @@ class _ReviewedRecord:
     audio_examined: OptionalValue[tuple[ExaminedAudio, ...]] = optional_field(
         "The audio that the reviewer is known to have inspected."
     )
+    selection_id: OptionalValue[Identifier] = optional_field(
+        "The UUID of the selection that the reviewer was working through."
+    )
     supersedes: OptionalValue[tuple[Identifier, ...]] = optional_field(
         "The UUIDs of earlier records of the same kind that this one replaces."
     )
@@ -82,7 +85,9 @@ class _ReviewedRecord:
         return self
 
 
-REVIEWER_PROPERTIES = ("protocol", "created_by", "acting_for", "created_at", "audio_examined")
+REVIEWER_PROPERTIES = (
+    "protocol", "created_by", "acting_for", "created_at", "audio_examined", "selection_id",
+)
 
 
 @dataclass(

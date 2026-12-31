@@ -38,8 +38,8 @@ class RunInput:
 @dataclass(frozen=True, kw_only=True, config=DATACLASS_CONFIG)
 class ModelRun:
     id: Identifier = Field(description="The UUID of the run.")
-    model_name: Text = Field(description="The name of the model, such as BirdNET.")
-    model_version: Text = Field(description="The version of the model, such as 2.4.")
+    model_name: OptionalValue[Text] = optional_field("The name of the model, such as BirdNET.")
+    model_version: OptionalValue[Text] = optional_field("The version of the model, such as 2.4.")
     settings: OptionalValue[Frozen[Text, Text]] = optional_field(
         "The known settings that can change the scores or segments, by the names that the software uses."
     )

@@ -8,6 +8,7 @@ from .annotations import Annotation, Assessment
 from .forms import ConceptQuestion, Form
 from .models import ModelRun
 from .recordings import AudioResource, Dataset, Deployment, Recording
+from .selections import Selection
 from .taxonomies import ConceptReference, TaxonomyVersion
 
 # The kinds of record that each field can refer to, in any record that has the field.
@@ -20,6 +21,8 @@ REFERENCES = {
     "in_place_of": (Annotation,),
     "assessed_annotation_id": (Annotation,),
     "retracted_id": (Annotation, Assessment),
+    "annotation_id": (Annotation,),
+    "selection_id": (Selection,),
 }
 
 
@@ -42,8 +45,8 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
 
     Also find different records that share an identifier, records that supersede each other,
     annotations offered in place of one from another recording, recordings linked to a deployment of
-    another dataset, detections that disagree with their run, and answers that do not fit the
-    question that they name.
+    another dataset, detections that disagree with their run, answers that do not fit the question
+    that they name, and answers about nothing in the selection that they name.
     """
     # Several files can repeat the same record.
     records = list(dict.fromkeys(records))
@@ -56,6 +59,7 @@ def find_broken_links(records: Iterable) -> list[BrokenLink]:
         *_find_other_datasets(records),
         *_find_conflicts_with_runs(records),
         *_find_conflicts_with_forms(records),
+        *_find_answers_outside_selections(records),
     ]
 
 
@@ -201,3 +205,57 @@ def _find_conflicts_with_forms(records: list) -> Iterator[BrokenLink]:
 
 def _name_kind_of_answer(record: Annotation | Assessment) -> str:
     return "judgement" if isinstance(record, Assessment) else "concept"
+
+
+@dataclass(frozen=True)
+class _ListedItems:
+    """What the items of one selection name."""
+
+    annotations: set[UUID]
+    recordings: set[UUID]
+    # The recordings of the annotations, with None for an annotation that is absent.
+    annotated_recordings: set[UUID | None]
+
+
+def _find_answers_outside_selections(records: list) -> Iterator[BrokenLink]:
+    recordings = {
+        record.id: record.recording_id for record in records if isinstance(record, Annotation)
+    }
+    listed = {
+        record.id: _list_items(record, recordings)
+        for record in records if isinstance(record, Selection)
+    }
+    for record in records:
+        items = listed.get(getattr(record, "selection_id", None))
+        if items is not None and not _is_about_an_item(record, items, recordings):
+            yield BrokenLink(record, "selection_id", record.selection_id, "has no item for this answer")
+
+
+def _list_items(selection: Selection, recordings: Mapping[UUID, UUID]) -> _ListedItems:
+    annotations = {item.annotation_id for item in selection.items} - {None}
+    return _ListedItems(
+        annotations=annotations,
+        recordings={item.recording_id for item in selection.items} - {None},
+        annotated_recordings={recordings.get(identifier) for identifier in annotations},
+    )
+
+
+def _is_about_an_item(
+    answer: Annotation | Assessment, items: _ListedItems, recordings: Mapping[UUID, UUID]
+) -> bool:
+    if isinstance(answer, Assessment):
+        judged = answer.assessed_annotation_id
+        recording_id = recordings.get(judged)
+    else:
+        judged = answer.in_place_of
+        recording_id = answer.recording_id
+    # A correction names the listed annotation that it supersedes.
+    if not items.annotations.isdisjoint({judged, *(answer.supersedes or ())}):
+        return True
+    if recording_id in items.recordings:
+        return True
+    if judged is None:
+        # A further sound needs only to be in the recording of a listed annotation.
+        return not items.annotated_recordings.isdisjoint({recording_id, None})
+    # The recording of an absent annotation is unknown, so it could be a listed one.
+    return recording_id is None and bool(items.recordings)

@@ -18,9 +18,11 @@ Both standards are drafts, and partners have not agreed to them. Any development
 | [Model run](data-standard/docs/models.md#model-run) and [detection](data-standard/docs/models.md#detection) | Exists | What a model found, and how it ran |
 | [Annotation](data-standard/docs/annotations.md#annotation-record), [assessment](data-standard/docs/annotations.md#assessment-record), [retraction](data-standard/docs/annotations.md#retraction-record) | Exists | What a person identified, judged or no longer stands by |
 | [Form](data-standard/docs/forms.md) | Exists | The questions that a reviewer answered |
+| [Selection](data-standard/docs/selections.md) | Exists | Which items were chosen for review, and in what order |
 | [Form design](data-standard/docs/drafts/form.md) | Draft | Questions about the type of a call, counts and notes |
 | [Workflow](data-standard/docs/drafts/workflow.md) | Draft, outline only | A review with several stages |
-| [Selection](data-standard/docs/drafts/selections.md) and frozen collection | Draft | Which items were chosen for review, and how |
+| [How items were chosen](data-standard/docs/selections.md#not-yet-covered) | Idea | Whether a sample was random, and the query behind it |
+| [Frozen collection](data-standard/docs/drafts/selections.md) | Draft | Which items and exact answers an experiment used |
 | [Partition](data-standard/docs/drafts/selections.md#partition-fields) | Draft | Which recordings are for training, validation or test |
 | [Embedding](data-standard/docs/drafts/embeddings.md) | Draft | Similarity search |
 | [Model and training run](data-standard/docs/drafts/models-and-training.md) | Draft | Which examples made a model |

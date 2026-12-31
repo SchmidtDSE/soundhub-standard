@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the selection."
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/Timestamp",
+      "description": "When it was made."
+    },
+    "created_by": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the person who made it."
+    },
+    "acting_for": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the group that the person acted for."
+    },
+    "items": {
+      "description": "The items, in the order chosen. Each appears once.",
+      "items": {
+        "$ref": "common.schema.json#/$defs/SelectionItem"
+      },
+      "minItems": 1,
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "items"
+  ],
+  "title": "Selection",
+  "type": "object"
+}

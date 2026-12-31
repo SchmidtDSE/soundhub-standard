@@ -17,6 +17,7 @@ from soundhub_data_standard import (
     ModelRun,
     Recording,
     Retraction,
+    Selection,
     TaxonomyVersion,
 )
 
@@ -33,6 +34,7 @@ ENTITIES = {
     "annotation": Annotation,
     "assessment": Assessment,
     "retraction": Retraction,
+    "selection": Selection,
 }
 
 

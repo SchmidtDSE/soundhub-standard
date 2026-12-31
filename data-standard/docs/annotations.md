@@ -152,6 +152,7 @@ An annotation from a person, and every assessment, can have these properties. Se
 | `acting_for` | Identifier | No | The group that the reviewer acted for. |
 | `created_at` | Timestamp | No | When the reviewer submitted it. |
 | `audio_examined` | List | No | The known [audio coverage](#audio-coverage). Each entry has an `audio_resource_id`, and can have `start_seconds` and `end_seconds`, written as in a [segment](recordings.md#segments). It can also have a `method`, which is `listening` or `spectrogram`. It cannot state the channels yet. It can extend beyond the segment of the annotation. |
+| `selection_id` | Identifier | No | The [selection](selections.md) that the reviewer was working through. See [SEL-04](selections.md#decision-notes). |
 
 A [form](forms.md) records what a reviewer was asked. A workflow has no record yet.
 
@@ -195,6 +196,7 @@ An assessment can also describe [the reviewer's work](#the-reviewers-work).
 | `score` | Annotation | `score` |
 | `reviewer` | Annotation, Assessment | `created_by`, `acting_for`, `audio_examined` |
 | | Retraction | `retracted_by`, `reason` |
+| `selection` | Annotation, Assessment | `selection_id` |
 
 Without permission for `identification`, a party may not learn that any of these records exists. [Compatible versions](../README.md#compatible-versions) do not add properties to these names.
 
@@ -205,4 +207,4 @@ Without permission for `identification`, a party may not learn that any of these
 - [Example records](../README.md#example), and the [longer history](../tests/owl-history/) that the tests use
 - [Draft: richer annotations](drafts/richer-annotations.md), such as non-detections, counts and consensus
 - [Open questions across domains](../../QUESTIONS.md#questions-across-domains)
-- [Recordings and audio](recordings.md) · [Forms](forms.md) · [Models and detections](models.md) · [Taxonomies](taxonomies.md) · [Governance](../../governance-standard/docs/governance.md)
+- [Recordings and audio](recordings.md) · [Forms](forms.md) · [Selections](selections.md) · [Models and detections](models.md) · [Taxonomies](taxonomies.md) · [Governance](../../governance-standard/docs/governance.md)

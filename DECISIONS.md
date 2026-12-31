@@ -32,7 +32,6 @@ These are gaps, not choices against the idea. A prototype can store them in its 
 | Record "Spotted or Barred Owl" | An annotation names exactly one concept. |
 | Record "I checked, and heard none" | No record says this. [No annotation does not mean absence](data-standard/docs/annotations.md#limits-of-non-detection). |
 | Save counts, call types or notes with an answer | An annotation has no field for them. |
-| Know which review an answer belongs to | An answer names its form, but not its [selection](data-standard/docs/drafts/selections.md#open-questions). |
 | Run a model only for embeddings | A [run](data-standard/docs/models.md#model-run) needs a taxonomy, and has no place for embeddings. |
 | Say that a recording failed to process | A run lists only the recordings that it finished. |
 | Follow a model from its training to its detections | A run names its model [only as text](data-standard/docs/drafts/README.md#missing-links). |

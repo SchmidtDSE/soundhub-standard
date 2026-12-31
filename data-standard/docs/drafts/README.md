@@ -34,23 +34,28 @@ flowchart BT
     ASM[Assessment] -->|judges| ANN
     ASM -->|protocol| FORM
     ASM -->|audio examined| AR
+    ANN -->|given in| SEL
+    ASM -->|given in| SEL
     RET[Retraction] -->|withdraws| ANN
     RET -->|withdraws| ASM
 
     WF[Workflow] --> FORM
 
-    SEL["Selection, including a frozen collection"] -->|items and answers| ANN
+    SEL[Selection] -->|items| ANN
     SEL -->|items| REC
-    SEL -->|answers| ASM
-    SEL --> PART[Partition]
+    FROZEN[Frozen collection] -->|items and answers| ANN
+    FROZEN -->|items| REC
+    FROZEN -->|answers| ASM
+    FROZEN --> PART[Partition]
     PART --> REC
-    SEL -->|guided by| MOD[Model]
+    FROZEN -->|made from| SEL
+    MOD[Model]
 
     EMB[Embedding] --> RUN
     EMB --> AR
     EMB --> REC
 
-    TR[Training run] -->|submitted| SEL
+    TR[Training run] -->|submitted| FROZEN
     TR -->|labels| ANN
     TR -->|audio read| AR
     TR -->|embeddings from| RUN
@@ -64,9 +69,9 @@ flowchart BT
     classDef done fill:#d5ecd4,stroke:#2f6b2f,color:#111
     classDef words fill:#fbeeb8,stroke:#8a6d00,color:#111
     classDef draft fill:#d9e6f7,stroke:#2b5797,color:#111,stroke-dasharray:5 3
-    class DS,REC,DEP,AR,RUN,ANN,ASM,RET,TAX,AG,FORM done
+    class DS,REC,DEP,AR,RUN,ANN,ASM,RET,TAX,AG,FORM,SEL done
     class STAMP words
-    class WF,SEL,PART,EMB,TR,MOD draft
+    class WF,FROZEN,PART,EMB,TR,MOD draft
 ```
 
 The diagram leaves out two things. Annotations, assessments and selections can also name other records of their own kind. Records described in words only, other than the stamp, have no links yet.
@@ -79,7 +84,7 @@ The diagram leaves out two things. Annotations, assessments and selections can a
 | --- | --- | --- |
 | [Form design](form.md) | What a [form](../forms.md) cannot express yet | Questions only |
 | [Workflow](workflow.md) | A review with several stages | Outline |
-| [Selection, collection and partition](selections.md) | What was chosen, and what it is for | Fields proposed |
+| [Frozen collection and partition](selections.md) | What an experiment used, and what each recording is for | Fields proposed |
 | [Embedding](embeddings.md) | Numbers for similarity search | Fields proposed |
 | [Model and training run](models-and-training.md) | What made a model | Fields proposed |
 | [Richer annotations](richer-annotations.md) | Non-detections, counts, uncertain species and consensus | Rules only |
@@ -107,10 +112,10 @@ This section says how the parts meet today. It proposes no rules.
 
 - **Agreements cover datasets** — By default, the agreement for a dataset also covers its recordings, deployments, audio files, detections, annotations and assessments ([ENT-01 to ENT-03](../../../governance-standard/docs/governance.md#entities)).
 - **A selection can cross datasets** — Its items can therefore fall under different agreements. A list of detections also reveals that they exist. Without permission for `identification`, a party may not learn that ([FIELD-01](../annotations.md#metadata-fields)).
-- **Nothing covers forms or the draft records yet** — No text says which terms apply to a form, selection, partition or embedding. A model is not part of a recording. An agreement cannot yet express terms for derived results ([ENT-04](../../../governance-standard/docs/governance.md#entities)).
+- **Nothing covers forms, selections or the draft records yet** — No text says which terms apply to a form, selection, partition or embedding. A model is not part of a recording. An agreement cannot yet express terms for derived results ([ENT-04](../../../governance-standard/docs/governance.md#entities)).
 - **Some activities have no permission yet** — An agreement can permit a party to view, listen or annotate. It cannot yet permit a party to train, run a model or export.
 - **Provenance** — An activity uses records in a role, such as training example, under one agreement version ([provenance](../../../governance-standard/docs/governance.md#provenance)). The model run and training run supply the scientific half of that history.
-- **The stamp** — It travels with an export and names the sources of a result. It can name a form, a selection or a training run only if they have records.
+- **The stamp** — It travels with an export and names the sources of a result. It can name a training run only if that has a record.
 
 ## One detection, from audio to training
 
@@ -132,8 +137,8 @@ Follow the Spotted Owl detection:
 | 1 | Audio resource `c1f5e0a7…` of recording A1 | Start here | Implemented |
 | 2 | Model run `86f099e3…` | Its `inputs` name the audio and A1 | Implemented |
 | 3 | Detection `00bb6d28…`, Spotted Owl | Its `run_id` names the run | Implemented |
-| 4 | Selection `134909a5…`, first item | The item names the detection | Draft |
-| 5 | Jordan's "disagree" `e1c4f580…` and Barred Owl `f099ef01…` | Both name the detection. **Neither names the selection.** | Implemented |
+| 4 | Selection `134909a5…`, first item | The item names the detection | Implemented |
+| 5 | Jordan's "disagree" `e1c4f580…` and Barred Owl `f099ef01…` | Both name the detection. An answer given in a review can also name its [selection](../selections.md). | Implemented |
 | 6 | Form `5e993d70…`, version 1 | Both answers name it in `protocol` | Implemented |
 | 7 | Frozen selection `4e8223db…`, first item | The item names the detection and both answers | Draft |
 | 8 | Training run `35145b2d…` | `used` names the item, the label `f099ef01…` and the audio | Draft |
@@ -144,9 +149,8 @@ Follow the Spotted Owl detection:
 
 | Link | Effect today | Where discussed |
 | --- | --- | --- |
-| Answer to selection | If a detection is in two reviews, a reader cannot tell which review an answer belongs to. | [Selections, question 3](selections.md#open-questions) |
 | Model run to model | The trace from a training clip to later detections stops, except by matching text. | [Training, question 2](models-and-training.md#open-questions) |
-| Recording to a copy or clip of it | The same sound can be in both training and test data. | [Selections, question 6](selections.md#open-questions) |
+| Recording to a copy or clip of it | The same sound can be in both training and test data. | [Frozen collections, question 4](selections.md#open-questions) |
 
 In these drafts, each link points from the later record to the earlier one, so nobody edits an earlier record. The one open case is [training run and model](models-and-training.md#open-questions), question 3.
 
@@ -169,14 +173,12 @@ These need a decision. Nothing was changed.
 | Choice | Why it is hard to change later |
 | --- | --- |
 | The content of the form that real answers name first | Answers keep the version that they name. |
-| Whether an answer names its selection | Nobody can add the missing link with certainty later. |
 | The UUID and version of the published BirdNET taxonomy | Every detection names them. |
 | Whether a model run names its model by UUID | Old runs could only be matched by name. |
 | What a partition assigns, and whether a role can change | A model cannot forget a recording that it trained on. |
 | How an embedding is identified | There can be many millions of them, and search indexes depend on it. |
 | Which name for permission covers each new field | A change to an existing name [ends permission to view](../../README.md#compatible-versions) until a steward renews it. |
 
-**Decide first** — These answers are needed soonest:
+**Decide first** — This answer is needed soonest:
 
-1. Is a frozen collection [the same record as a selection](selections.md#open-questions)? Before the first saved review.
-2. Should [an answer name its selection](selections.md#open-questions)? Before the first saved review.
+1. Is a frozen collection [the same record as a selection](selections.md#open-questions)? Before the first frozen collection.

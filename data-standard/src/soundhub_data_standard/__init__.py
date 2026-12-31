@@ -12,6 +12,7 @@ from .links import BrokenLink, find_broken_links
 from .models import DetectionRule, ModelRun, RunInput
 from .permissions import ANNOTATION_FIELDS, RECORDING_FIELDS
 from .recordings import AudioResource, Dataset, Deployment, Recording, starts_outside_period
+from .selections import Selection, SelectionItem
 from .standing import find_standing
 from .taxonomies import Concept, ConceptReference, ExternalIdentifier, Label, TaxonomyVersion
 from .timestamps import TimePrecision, Timestamp
@@ -43,6 +44,8 @@ __all__ = [
     "Retraction",
     "RunInput",
     "Segment",
+    "Selection",
+    "SelectionItem",
     "TaxonomyVersion",
     "TimePrecision",
     "Timestamp",

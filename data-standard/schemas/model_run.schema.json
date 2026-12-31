@@ -53,8 +53,6 @@
   },
   "required": [
     "id",
-    "model_name",
-    "model_version",
     "taxonomy_id",
     "taxonomy_version",
     "inputs"

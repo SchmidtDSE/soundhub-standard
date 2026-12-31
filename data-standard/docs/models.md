@@ -45,6 +45,10 @@ A **model run** is an activity in which one version of a model processes one or 
 
 **RUN-01 — One configuration.** Everything in a run uses the same model version, settings, taxonomy version and detection rule. A change to any of them is a different run.
 
+- If the name or version of the model is unknown, leave it out. Do not invent one.
+- A reader then cannot conclude that two runs used the same model, even if every known value matches. Do not compare or combine their scores as if one model gave them.
+- For example, two files of toad detections name "ToadNet" without a version. A person who knows that one model with one configuration made both can describe them as one run.
+
 **RUN-02 — Settings.** The same version of a model can give different results with different settings.
 
 - The settings are the choices beyond the model version that can change its scores or segments. Examples are the overlap between windows, how the audio was resampled and the saved embeddings that the model read.
@@ -57,8 +61,8 @@ The [model run schema](../schemas/model_run.schema.json) checks this record. It 
 | Property | Type | Required? | Meaning |
 | --- | --- | --- | --- |
 | `id` | Identifier | Yes | The UUID of the run. |
-| `model_name` | Text | Yes | The name of the model, such as `BirdNET`. |
-| `model_version` | Text | Yes | The version of the model, such as `2.4`. |
+| `model_name` | Text | No | The name of the model, such as `BirdNET`. |
+| `model_version` | Text | No | The version of the model, such as `2.4`. |
 | `settings` | Object | No | The known settings. Each property is the name of a setting, and its value is text. Write numbers as [decimal strings](recordings.md#decimal-strings). |
 | `taxonomy_id`, `taxonomy_version` | Identifier, text | Yes | The taxonomy version that defines the model's output classes. See [CLASS-01](taxonomies.md#model-output-classes). |
 | `rule` | Object | No | How the run selected detections from the scores. It has a `minimum_score`, `highest_scores_per_window` or both. A score must meet every limit given. Without a `rule`, the reader does not know how the run selected them. |

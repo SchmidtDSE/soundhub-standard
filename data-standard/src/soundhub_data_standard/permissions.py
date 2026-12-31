@@ -27,6 +27,7 @@ ANNOTATION_FIELDS: Mapping[str, Mapping[type, tuple[str, ...]]] = {
         Assessment: ("created_by", "acting_for", "audio_examined"),
         Retraction: ("retracted_by", "reason"),
     },
+    "selection": {Annotation: ("selection_id",), Assessment: ("selection_id",)},
 }
 
 RECORDING_FIELDS: Mapping[str, Mapping[type, tuple[str, ...]]] = {

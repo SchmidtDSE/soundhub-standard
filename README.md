@@ -37,7 +37,7 @@ The two standards are separate because each is useful alone. They are in one rep
 2. See [what exists and what is planned](STATUS.md).
 3. Read [how an agreement works](governance-standard/README.md#how-they-fit-together).
 4. Read [decisions to revisit](DECISIONS.md) for the main choices, and the reason for each.
-5. Look up exact rules in the specifications when you need them: [recordings](data-standard/docs/recordings.md), [taxonomies](data-standard/docs/taxonomies.md), [models](data-standard/docs/models.md), [annotations](data-standard/docs/annotations.md), [forms](data-standard/docs/forms.md) and [governance](governance-standard/docs/governance.md). [What sets a requirement](data-standard/README.md#what-sets-a-requirement) says how to read them.
+5. Look up exact rules in the specifications when you need them: [recordings](data-standard/docs/recordings.md), [taxonomies](data-standard/docs/taxonomies.md), [models](data-standard/docs/models.md), [annotations](data-standard/docs/annotations.md), [forms](data-standard/docs/forms.md), [selections](data-standard/docs/selections.md) and [governance](governance-standard/docs/governance.md). [What sets a requirement](data-standard/README.md#what-sets-a-requirement) says how to read them.
 
 To use or change the Python packages, see [Python packages](#python-packages).
 
@@ -54,7 +54,7 @@ Both standards are drafts.
 Each standard has a Python package, which needs Python 3.12 or later. The packages are not on PyPI. Install one from a Git tag, for example with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv add "soundhub-data-standard @ git+https://github.com/SchmidtDSE/soundhub-standard@data-standard-v0.1.0.dev7#subdirectory=data-standard"
+uv add "soundhub-data-standard @ git+https://github.com/SchmidtDSE/soundhub-standard@data-standard-v0.1.0.dev8#subdirectory=data-standard"
 ```
 
 For the governance package, use its own name, tag and folder.

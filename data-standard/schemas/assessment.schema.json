@@ -30,6 +30,10 @@
       "title": "Audio Examined",
       "type": "array"
     },
+    "selection_id": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "The UUID of the selection that the reviewer was working through."
+    },
     "supersedes": {
       "description": "The UUIDs of earlier records of the same kind that this one replaces.",
       "items": {

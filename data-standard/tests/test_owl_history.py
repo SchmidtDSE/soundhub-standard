@@ -102,6 +102,14 @@ def example(kind, index=0):
     return [data for name, data in read_json("first-review") if name == kind][index]
 
 
+@pytest.mark.parametrize("name", ["model_name", "model_version"])
+def test_a_run_can_have_an_unknown_model(name, validators):
+    data = {key: value for key, value in example("model_runs").items() if key != name}
+    validators["model_runs"].validate(data)
+    adapter = TypeAdapter(ModelRun)
+    assert json.loads(adapter.dump_json(adapter.validate_json(json.dumps(data)))) == data
+
+
 def test_scores_and_segments_keep_their_precision():
     data = example("annotations") | {
         "score": "-0.9480", "segment": {"start_seconds": "0", "end_seconds": "15.000000"}
@@ -133,6 +141,8 @@ def test_an_answer_keeps_its_question_and_each_method_of_examining_audio(validat
     ("assessments", {"judgement": "incorrect"}),
     ("assessments", {"audio_examined": [{"audio_resource_id": AUDIO, "method": "played"}]}),
     ("model_runs", {"rule": {}}),
+    ("model_runs", {"model_version": None}),
+    ("model_runs", {"model_version": ""}),
     ("model_runs", {"inputs": []}),
     ("model_runs", {"settings": {"window_overlap": 0.0}}),
     ("taxonomy_versions", {"concepts": []}),
@@ -174,10 +184,11 @@ def test_python_rejects_what_a_schema_cannot_express(kind, changes):
 
 
 @pytest.mark.parametrize("name", [
-    "protocol", "created_by", "acting_for", "created_at", "audio_examined",
+    "protocol", "created_by", "acting_for", "created_at", "audio_examined", "selection_id",
 ])
 def test_a_detection_has_no_reviewer(name, validators):
-    data = example("annotations") | {name: example("annotations", 2)[name]}
+    reviewed = example("annotations", 2) | {"selection_id": OTHER_ID}
+    data = example("annotations") | {name: reviewed[name]}
     assert not validators["annotations"].is_valid(data)
     with pytest.raises(ValidationError):
         TypeAdapter(Annotation).validate_json(json.dumps(data))
